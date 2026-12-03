@@ -2,6 +2,8 @@
   'use strict';
   const data=window.ROBOTUTOR_FILMS, root=document.getElementById('cards'), params=new URLSearchParams(location.search);
   if(!data||!root)return;
+  const tracks=window.ROBOTUTOR_TRACKS?.cases||{},players=new Map();
+  let showTrails=false;
   const fns=['coverage','earlier','handback'], tasks={peg:'Peg insertion',cable:'Cable clipping'};
   const text={
     coverage:['Correction augmentation','Follow the same local start and destination, but take a different path in between. The two command traces should open up mid-window, then meet at frame 12.'],
@@ -31,11 +33,57 @@
       prev.disabled=i===0;next.disabled=i===rows.length-1;
       const vid=el('video');vid.controls=true;vid.playsInline=true;vid.preload='none';vid.poster=r.poster;vid.src=r.movie;vid.setAttribute('aria-label',tasks[task]+' · '+text[f][0]+' · '+r.label);
       const fig=el('figure','player');fig.append(vid);content.append(fig);
+      const tracked=tracks[r.id],status=el('p','caption');status.hidden=true;status.setAttribute('aria-live','polite');content.append(status);
       const links=el('div','media-links');links.append(asset(r.movie,'Download comparison MP4',true));
       for(const [role,label] of [['real','Recorded video'],['factual','Original-action prediction'],['constructed','Constructed-action prediction']]){
         if(r.downloads?.[role])links.append(asset(r.downloads[role],label+' · download',true));
       }
       content.append(links);
+      const trackedLinks=el('div','media-links');trackedLinks.hidden=true;
+      if(tracked){
+        trackedLinks.append(asset(tracked.movie,'Tracked comparison MP4',true));
+        for(const [role,label] of [['real','Tracked recording'],['factual','Tracked original-action prediction'],['constructed','Tracked constructed-action prediction']]){
+          if(tracked.downloads?.[role])trackedLinks.append(asset(tracked.downloads[role],label+' · download',true));
+        }
+      }
+      content.append(trackedLinks);
+      let swapRevision=0,pendingPlayback=null,detachSwap=()=>{};
+      function setVersion(preserve=true){
+        const active=Boolean(showTrails&&tracked),desired=active?tracked.movie:r.movie;
+        trackedLinks.hidden=!active;status.hidden=!showTrails;
+        status.textContent=active?'Gripper trail view · each dot is an image-based tip-center estimate in the fixed camera.':'A reviewed gripper track is not available for this segment; showing the original video.';
+        card.dataset.view=active?'tracked':'original';
+        const currentPath=new URL(vid.getAttribute('src'),location.href).href;
+        if(currentPath===new URL(desired,location.href).href)return;
+        const playback=preserve?(pendingPlayback||{at:Number.isFinite(vid.currentTime)?vid.currentTime:0,playing:!vid.paused&&!vid.ended,rate:vid.playbackRate}):{at:0,playing:false,rate:vid.playbackRate};
+        pendingPlayback=preserve?playback:null;
+        const {at,playing,rate}=playback;
+        const revision=++swapRevision;
+        detachSwap();vid.dataset.switching=preserve?'true':'false';
+        vid.pause();vid.src=desired;vid.poster=active?tracked.poster:r.poster;
+        const expectedDuration=(tracked?.frame_count||13)/(tracked?.fps||2);
+        let restoring=false;
+        const finish=()=>{
+          if(revision!==swapRevision||!content.contains(vid))return;
+          detachSwap();pendingPlayback=null;vid.dataset.switching='false';
+          if(playing)vid.play().catch(()=>{if(revision!==swapRevision)return;status.hidden=false;status.textContent='Video version selected. Press play to continue.';});
+        };
+        const restore=()=>{
+          if(restoring||revision!==swapRevision||!content.contains(vid))return;
+          // Some browsers briefly expose a one-second duration while reading the MP4.
+          // Wait for the complete 13-frame clock before restoring the saved playhead.
+          if(vid.readyState<2||!Number.isFinite(vid.duration)||vid.duration<expectedDuration-.03)return;
+          restoring=true;vid.playbackRate=rate;
+          const target=Math.min(at,expectedDuration-.001);
+          if(Math.abs(vid.currentTime-target)>.001){vid.addEventListener('seeked',finish,{once:true});vid.currentTime=target;}
+          else finish();
+        };
+        const loadEvents=['loadedmetadata','loadeddata','durationchange','canplay'];
+        detachSwap=()=>{for(const event of loadEvents)vid.removeEventListener(event,restore);vid.removeEventListener('seeked',finish);};
+        for(const event of loadEvents)vid.addEventListener(event,restore);
+        if(preserve){vid.preload='auto';vid.load();}
+      }
+      players.set(f,setVersion);setVersion(false);
       const strip=el('details','strip'),summary=el('summary','','Frame-by-frame comparison · 3 rows × 13 instants'),scroll=el('div','scroll');
       strip.open=true;
       strip.append(summary,el('p','caption','Top: recorded video. Middle: prediction with recorded actions. Bottom: prediction with constructed actions. Columns align frames 0–12; each image keeps both camera views.'));
@@ -49,8 +97,14 @@
     }
     select.onchange=()=>update(true);prev.onclick=()=>{select.selectedIndex--;update(true)};next.onclick=()=>{select.selectedIndex++;update(true)};update();return card;
   }
-  function show(){root.querySelectorAll('video').forEach(v=>v.pause());root.replaceChildren();const d=data[task];fns.forEach(f=>root.append(block(f,d[f])));
+  function show(){root.querySelectorAll('video').forEach(v=>v.pause());players.clear();root.replaceChildren();const d=data[task];fns.forEach(f=>root.append(block(f,d[f])));
     document.querySelectorAll('[data-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.task===task)));document.getElementById('count').textContent=fns.reduce((n,f)=>n+d[f].length,0)+' matched video comparisons · '+tasks[task];}
   document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{if(task===b.dataset.task)return;task=b.dataset.task;const u=new URL(location.href);u.search='?task='+task;u.hash='gallery';history.replaceState(null,'',u);show()});show();
+  document.getElementById('toggle-trails').onclick=()=>{
+    showTrails=!showTrails;
+    const button=document.getElementById('toggle-trails');button.setAttribute('aria-pressed',String(showTrails));button.textContent=showTrails?'Show original videos':'Show gripper trails';
+    document.getElementById('trail-legend').hidden=!showTrails;
+    for(const change of players.values())change(true);
+  };
   if(fns.includes(location.hash.slice(1)))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
 })();

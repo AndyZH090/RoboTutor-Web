@@ -5,7 +5,7 @@
   <meta name="referrer" content="no-referrer"><meta name="description" content="RoboTutor: human interventions as practice for an interactive world model and a real-robot policy.">
   <title>RoboTutor · Interactive World Model Practice</title>
   <link rel="icon" href="figures/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
-  <script defer src="catalog_reviewed_20261203.js"></script><script defer src="gallery.js?v=20261203"></script>
+  <script defer src="catalog_reviewed_20261203.js"></script><script defer src="tracking_catalog_20261203.js"></script><script defer src="gallery.js?v=20261203-trails"></script>
 </head>
 <body id="top">
 <a class="skip" href="#gallery">Skip to the videos</a>
@@ -34,7 +34,8 @@
 <section class="filmroom" id="gallery"><div class="wrap">
   <p class="kicker">03 / Paired world-model rollouts</p><h2>One intervention, three kinds of practice.</h2>
   <p class="intro">Watch what changes when the world model sees the same real starting observation and the same diffusion seed, but gets a different sequence of 12 actions. Each film keeps both camera views intact.</p>
-  <div class="toolbar"><div role="group" aria-label="Choose the task" class="tabs"><button data-task="peg" type="button">Peg insertion</button><button data-task="cable" type="button">Cable clipping</button></div><span id="count" aria-live="polite"></span></div>
+  <div class="toolbar"><div role="group" aria-label="Choose the task" class="tabs"><button data-task="peg" type="button">Peg insertion</button><button data-task="cable" type="button">Cable clipping</button></div><div class="tabs"><button id="toggle-trails" type="button" aria-pressed="false" aria-controls="cards">Show gripper trails</button></div><span id="count" aria-live="polite"></span></div>
+  <p id="trail-legend" class="caption" hidden>Bright dots track the visible gripper-tip center in the fixed-camera image. Trails accumulate from frame 0 to the current frame. Each recording and prediction is tracked independently. These are 2D image estimates, not calibrated 3D TCP measurements; uncertain points are omitted. The frame sequences below remain unannotated.</p>
   <p class="links"><a href="#coverage">Correction augmentation</a><a href="#earlier">Earlier correction</a><a href="#handback">Handback</a></p>
   <div id="cards" aria-label="Three practice families"></div>
   <noscript><p>Enable JavaScript to select examples. The comparisons are also available as ordinary MP4 files in the repository’s media directory.</p></noscript>
