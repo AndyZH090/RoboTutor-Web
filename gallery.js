@@ -6,10 +6,12 @@
   const text={
     coverage:['Correction augmentation','Follow the same local start and destination, but take a different path in between. The two command traces should open up mid-window, then meet at frame 12.'],
     earlier:['Earlier correction','At A, six actions remain before the recorded takeover B. In the new branch B′ is closer to the A–C line, so there is less lateral motion to undo after takeover. C is the end of this window, not a task-success label.'],
-    handback:['Human–policy handback','Keep the last two human actions identical. At frame 2, hand control back to the policy with a gentler velocity change, without stopping the continuation.']
+    handback:['Human–policy handback','Keep the last two human actions identical. At frame 2, compare a short transition into the policy continuation, followed by the original policy suffix. Handback means returning control to the policy; it does not mean opening the gripper.']
   };
   let task=Object.hasOwn(tasks,params.get('task'))?params.get('task'):'peg';
-  const state={peg:{coverage:'peg_coverage_t71_f39c97e9'},cable:{earlier:'cable_visible013_0e5c159'}}; if(fns.includes(params.get('family')))state[task][params.get('family')]=params.get('segment');
+  const aliases={cable_handback_raw054_ee6d358a:'cable_handback_ee6d358ada12_bridge4',cable_handback_t44_5b5b10e2_vis4:'cable_handback_5b5b10e250e6_bridge4',cable_handback_t24_10f058c7_carry5:'cable_handback_10f058c7b121_bridge4'};
+  const state={peg:{coverage:'peg_coverage_t71_f39c97e9',handback:'peg_handback_t69_8fafdee2_arc4'},cable:{coverage:'cable_coverage_t15_3d00e213',earlier:'cable_visible013_0e5c159',handback:'cable_handback_ee6d358ada12_bridge4'}};
+  if(fns.includes(params.get('family'))){const requested=params.get('segment');state[task][params.get('family')]=aliases[requested]||requested;}
   const peek=data.peg.earlier[0];if(peek){const anchor=document.getElementById('peek-link');anchor.href='?task=peg&family=earlier&segment='+encodeURIComponent(peek.id)+'#earlier';document.getElementById('peek-note').append(' '+peek.note);}
   const el=(tag,cl,content)=>{const n=document.createElement(tag);if(cl)n.className=cl;if(content!=null)n.textContent=content;return n};
   function asset(a,label,download=false){const n=el('a','',label);n.href=a;if(download)n.download='';else{n.target='_blank';n.rel='noopener'}return n;}
@@ -24,17 +26,26 @@
     tools.append(lab,prev,select,next);card.append(tools);
     const content=el('div');card.append(content);
     function update(push=false){
-      content.querySelector('video')?.pause();content.replaceChildren();const i=select.selectedIndex,r=rows[i];state[task][f]=r.id;
+      content.querySelector('video')?.pause();content.replaceChildren();const i=select.selectedIndex,r=rows[i];state[task][f]=r.id;card.dataset.case=r.id;
       if(push){const u=new URL(location.href);u.searchParams.set('task',task);u.searchParams.set('family',f);u.searchParams.set('segment',r.id);u.hash=f;history.replaceState(null,'',u)}
       prev.disabled=i===0;next.disabled=i===rows.length-1;
       const vid=el('video');vid.controls=true;vid.playsInline=true;vid.preload='none';vid.poster=r.poster;vid.src=r.movie;vid.setAttribute('aria-label',tasks[task]+' · '+text[f][0]+' · '+r.label);
       const fig=el('figure','player');fig.append(vid);content.append(fig);
+      const links=el('div','media-links');links.append(asset(r.movie,'Download comparison MP4',true));
+      for(const [role,label] of [['real','Recorded video'],['factual','Original-action prediction'],['constructed','Constructed-action prediction']]){
+        if(r.downloads?.[role])links.append(asset(r.downloads[role],label+' · download',true));
+      }
+      content.append(links);
+      const strip=el('details','strip'),summary=el('summary','','Frame-by-frame comparison · 3 rows × 13 instants'),scroll=el('div','scroll');
+      strip.open=true;
+      strip.append(summary,el('p','caption','Top: recorded video. Middle: prediction with recorded actions. Bottom: prediction with constructed actions. Columns align frames 0–12; each image keeps both camera views.'));
+      const im=el('img');im.alt='Three aligned rows: real recording, original-action prediction, constructed-action prediction. Thirteen instants from left to right, each showing both cameras.';im.loading='lazy';im.decoding='async';im.width=6966;im.height=943;im.src=r.strip;
+      scroll.append(im);strip.append(scroll);
+      const sequenceLinks=el('div','media-links');sequenceLinks.append(asset(r.strip,'Open full-resolution sequence'),asset(r.strip,'Download sequence PNG',true));strip.append(sequenceLinks);content.append(strip);
       const facts=el('div','fact');r.metrics.forEach(t=>facts.append(el('span','',t)));content.append(facts);
       content.append(el('p','finding',r.note));
-      const links=el('div','media-links');links.append(asset(r.movie,'Download standalone MP4',true),asset(r.strip,'Open full-resolution frame strip'));content.append(links);
-      const strip=el('details','strip'),summary=el('summary','','Compare individual frames · 3 rows × 13 instants'),scroll=el('div','scroll');
-      const im=el('img');im.alt='Real recording, original-action prediction, and constructed-action prediction; each column shows the same frame';im.loading='eager';
-      scroll.append(im);strip.append(summary,scroll);strip.addEventListener('toggle',()=>{if(strip.open&&!im.hasAttribute('src'))im.src=r.strip});content.append(strip);
+      if(r.sourceSplit)content.append(el('p','caption',r.sourceSplit==='train'?'Source trajectory used during continued training; shown here to explain the action construction.':'Source trajectory held out from this continued-training dataset.'));
+      if(r.limitations)content.append(el('p','caption',Array.isArray(r.limitations)?r.limitations.join(' '):r.limitations));
     }
     select.onchange=()=>update(true);prev.onclick=()=>{select.selectedIndex--;update(true)};next.onclick=()=>{select.selectedIndex++;update(true)};update();return card;
   }
