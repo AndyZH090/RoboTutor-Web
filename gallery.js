@@ -3,6 +3,7 @@
   const data=window.ROBOTUTOR_FILMS, root=document.getElementById('cards'), params=new URLSearchParams(location.search);
   if(!data||!root)return;
   const tracks=window.ROBOTUTOR_TRACKS?.cases||{},players=new Map();
+  const playbackFiles=window.ROBOTUTOR_PLAYBACK||{},previews=window.ROBOTUTOR_PREVIEWS||{};
   let showTrails=false;
   const fns=['coverage','earlier','handback'], tasks={peg:'Peg insertion',cable:'Cable clipping'};
   const text={
@@ -28,12 +29,14 @@
     tools.append(lab,prev,select,next);card.append(tools);
     const content=el('div');card.append(content);
     function update(push=false){
-      content.querySelector('video')?.pause();content.replaceChildren();const i=select.selectedIndex,r=rows[i];state[task][f]=r.id;card.dataset.case=r.id;
+      players.get(f)?.dispose();content.replaceChildren();const i=select.selectedIndex,r=rows[i];state[task][f]=r.id;card.dataset.case=r.id;
       if(push){const u=new URL(location.href);u.searchParams.set('task',task);u.searchParams.set('family',f);u.searchParams.set('segment',r.id);u.hash=f;history.replaceState(null,'',u)}
       prev.disabled=i===0;next.disabled=i===rows.length-1;
-      const vid=el('video');vid.controls=true;vid.playsInline=true;vid.preload='none';vid.poster=r.poster;vid.src=r.movie;vid.setAttribute('aria-label',tasks[task]+' · '+text[f][0]+' · '+r.label);
+      const preview=previews[r.id]||{},originalMovie=playbackFiles[r.id]?.movie||r.movie;
+      const vid=el('video');vid.controls=true;vid.playsInline=true;vid.preload='metadata';vid.poster=preview.poster||r.poster;vid.src=originalMovie;vid.setAttribute('aria-label',tasks[task]+' · '+text[f][0]+' · '+r.label);
       const fig=el('figure','player');fig.append(vid);content.append(fig);
       const tracked=tracks[r.id],status=el('p','caption');status.hidden=true;status.setAttribute('aria-live','polite');content.append(status);
+      const feedback=el('p','caption'),message=el('span'),retry=el('button','step','Retry video');feedback.hidden=true;feedback.setAttribute('aria-live','polite');retry.type='button';retry.hidden=true;feedback.append(message,' ',retry);content.append(feedback);
       const links=el('div','media-links');links.append(asset(r.movie,'Download comparison MP4',true));
       for(const [role,label] of [['real','Recorded video'],['factual','Original-action prediction'],['constructed','Constructed-action prediction']]){
         if(r.downloads?.[role])links.append(asset(r.downloads[role],label+' · download',true));
@@ -47,57 +50,73 @@
         }
       }
       content.append(trackedLinks);
-      let swapRevision=0,pendingPlayback=null,detachSwap=()=>{};
-      function setVersion(preserve=true){
-        const active=Boolean(showTrails&&tracked),desired=active?tracked.movie:r.movie;
+      let swapRevision=0,pendingPlayback=null,detachSwap=()=>{},stallTimer=0,disposed=false;
+      function clearFeedback(){clearTimeout(stallTimer);feedback.hidden=true;retry.hidden=true;}
+      function waiting(){
+        if(disposed||(vid.paused&&!pendingPlayback?.playing))return;
+        feedback.hidden=false;message.textContent='Loading video…';clearTimeout(stallTimer);
+        stallTimer=setTimeout(()=>{if(disposed)return;message.textContent='Video is still loading. You can retry if it does not start.';retry.hidden=false;},8000);
+      }
+      vid.addEventListener('waiting',waiting);
+      vid.addEventListener('stalled',waiting);
+      vid.addEventListener('play',()=>{if(vid.readyState<3)waiting();});
+      vid.addEventListener('playing',clearFeedback);
+      vid.addEventListener('canplay',clearFeedback);
+      vid.addEventListener('error',()=>{if(disposed)return;clearTimeout(stallTimer);feedback.hidden=false;message.textContent='The video could not load. Retry, or use the download link below.';retry.hidden=false;});
+      function setVersion(preserve=true,force=false){
+        const active=Boolean(showTrails&&tracked),desired=active?tracked.movie:originalMovie;
         trackedLinks.hidden=!active;status.hidden=!showTrails;
         status.textContent=active?'Gripper trail view · each dot is an image-based tip-center estimate in the fixed camera.':'A reviewed gripper track is not available for this segment; showing the original video.';
         card.dataset.view=active?'tracked':'original';
         const currentPath=new URL(vid.getAttribute('src'),location.href).href;
-        if(currentPath===new URL(desired,location.href).href)return;
+        if(!force&&currentPath===new URL(desired,location.href).href)return;
         const playback=preserve?(pendingPlayback||{at:Number.isFinite(vid.currentTime)?vid.currentTime:0,playing:!vid.paused&&!vid.ended,rate:vid.playbackRate}):{at:0,playing:false,rate:vid.playbackRate};
         pendingPlayback=preserve?playback:null;
         const {at,playing,rate}=playback;
         const revision=++swapRevision;
-        detachSwap();vid.dataset.switching=preserve?'true':'false';
-        vid.pause();vid.src=desired;vid.poster=active?tracked.poster:r.poster;
-        const expectedDuration=(tracked?.frame_count||13)/(tracked?.fps||2);
+        detachSwap();clearFeedback();vid.dataset.switching=preserve?'true':'false';
         let restoring=false;
         const finish=()=>{
-          if(revision!==swapRevision||!content.contains(vid))return;
+          if(disposed||revision!==swapRevision||!content.contains(vid))return;
           detachSwap();pendingPlayback=null;vid.dataset.switching='false';
-          if(playing)vid.play().catch(()=>{if(revision!==swapRevision)return;status.hidden=false;status.textContent='Video version selected. Press play to continue.';});
         };
         const restore=()=>{
-          if(restoring||revision!==swapRevision||!content.contains(vid))return;
-          // Some browsers briefly expose a one-second duration while reading the MP4.
-          // Wait for the complete 13-frame clock before restoring the saved playhead.
-          if(vid.readyState<2||!Number.isFinite(vid.duration)||vid.duration<expectedDuration-.03)return;
+          if(disposed||restoring||revision!==swapRevision||!content.contains(vid))return;
+          // Playback copies expose their full duration in the initial MP4 header.
+          // Restore from metadata without waiting for all video frames to download.
+          if(vid.readyState<1||!Number.isFinite(vid.duration)||vid.duration<=0)return;
           restoring=true;vid.playbackRate=rate;
-          const target=Math.min(at,expectedDuration-.001);
+          const target=Math.min(at,Math.max(0,vid.duration-.001));
           if(Math.abs(vid.currentTime-target)>.001){vid.addEventListener('seeked',finish,{once:true});vid.currentTime=target;}
           else finish();
         };
         const loadEvents=['loadedmetadata','loadeddata','durationchange','canplay'];
         detachSwap=()=>{for(const event of loadEvents)vid.removeEventListener(event,restore);vid.removeEventListener('seeked',finish);};
         for(const event of loadEvents)vid.addEventListener(event,restore);
-        if(preserve){vid.preload='auto';vid.load();}
+        vid.pause();vid.preload=playing||at>0?'auto':'metadata';vid.src=desired;vid.poster=active?(preview.trackedPoster||tracked.poster):(preview.poster||r.poster);vid.load();
+        if(playing){
+          // Request play within the user's click, including on mobile browsers.
+          waiting();
+          vid.play().catch(error=>{if(disposed||revision!==swapRevision||error.name==='AbortError')return;clearTimeout(stallTimer);feedback.hidden=false;message.textContent='Press play to continue this video.';retry.hidden=false;});
+        }
       }
+      retry.onclick=()=>{pendingPlayback={...(pendingPlayback||{at:Number.isFinite(vid.currentTime)?vid.currentTime:0,rate:vid.playbackRate}),playing:true};setVersion(true,true);};
+      setVersion.dispose=()=>{disposed=true;++swapRevision;detachSwap();clearTimeout(stallTimer);vid.pause();vid.removeAttribute('src');vid.load();};
       players.set(f,setVersion);setVersion(false);
       const strip=el('details','strip'),summary=el('summary','','Frame-by-frame comparison · 3 rows × 13 instants'),scroll=el('div','scroll');
       strip.open=true;
       strip.append(summary,el('p','caption','Top: recorded video. Middle: prediction with recorded actions. Bottom: prediction with constructed actions. Columns align frames 0–12; each image keeps both camera views.'));
-      const im=el('img');im.alt='Three aligned rows: real recording, original-action prediction, constructed-action prediction. Thirteen instants from left to right, each showing both cameras.';im.loading='lazy';im.decoding='async';im.width=6966;im.height=943;im.src=r.strip;
+      const im=el('img');im.alt='Three aligned rows: real recording, original-action prediction, constructed-action prediction. Thirteen instants from left to right, each showing both cameras.';im.loading='lazy';im.decoding='async';im.fetchPriority='low';im.width=6966;im.height=943;im.src=preview.strip||r.strip;
       scroll.append(im);strip.append(scroll);
       const sequenceLinks=el('div','media-links');sequenceLinks.append(asset(r.strip,'Open full-resolution sequence'),asset(r.strip,'Download sequence PNG',true));strip.append(sequenceLinks);content.append(strip);
       const facts=el('div','fact');r.metrics.forEach(t=>facts.append(el('span','',t)));content.append(facts);
       content.append(el('p','finding',r.note));
-      if(r.sourceSplit)content.append(el('p','caption',r.sourceSplit==='train'?'Source trajectory used during continued training; shown here to explain the action construction.':'Source trajectory held out from this continued-training dataset.'));
+      if(r.sourceSplit){const source=r.sourceSplit;content.append(el('p','caption',source==='train'||source==='training'?'Source trajectory used during continued training; shown here to explain the action construction.':source==='held-out trajectory'?'Source trajectory held out from this continued-training dataset.':source));}
       if(r.limitations)content.append(el('p','caption',Array.isArray(r.limitations)?r.limitations.join(' '):r.limitations));
     }
     select.onchange=()=>update(true);prev.onclick=()=>{select.selectedIndex--;update(true)};next.onclick=()=>{select.selectedIndex++;update(true)};update();return card;
   }
-  function show(){root.querySelectorAll('video').forEach(v=>v.pause());players.clear();root.replaceChildren();const d=data[task];fns.forEach(f=>root.append(block(f,d[f])));
+  function show(){for(const player of players.values())player.dispose();players.clear();root.replaceChildren();const d=data[task];fns.forEach(f=>root.append(block(f,d[f])));
     document.querySelectorAll('[data-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.task===task)));document.getElementById('count').textContent=fns.reduce((n,f)=>n+d[f].length,0)+' matched video comparisons · '+tasks[task];}
   document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{if(task===b.dataset.task)return;task=b.dataset.task;const u=new URL(location.href);u.search='?task='+task;u.hash='gallery';history.replaceState(null,'',u);show()});show();
   document.getElementById('toggle-trails').onclick=()=>{
