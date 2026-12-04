@@ -64,7 +64,7 @@
       vid.addEventListener('canplay',clearFeedback);
       vid.addEventListener('error',()=>{if(disposed)return;clearTimeout(stallTimer);feedback.hidden=false;message.textContent='The video could not load. Retry, or use the download link below.';retry.hidden=false;});
       function setVersion(preserve=true,force=false){
-        const active=Boolean(showTrails&&tracked),desired=active?tracked.movie:originalMovie;
+        const active=Boolean(showTrails&&tracked),desired=active?(playbackFiles[r.id]?.tracked_movie||tracked.movie):originalMovie;
         trackedLinks.hidden=!active;status.hidden=!showTrails;
         status.textContent=active?'Gripper trail view · each dot is an image-based tip-center estimate in the fixed camera.':'A reviewed gripper track is not available for this segment; showing the original video.';
         card.dataset.view=active?'tracked':'original';
