@@ -13,7 +13,7 @@
   };
   let task=Object.hasOwn(tasks,params.get('task'))?params.get('task'):'peg';
   const aliases={cable_handback_raw054_ee6d358a:'cable_handback_ee6d358ada12_bridge4',cable_handback_t44_5b5b10e2_vis4:'cable_handback_5b5b10e250e6_bridge4',cable_handback_t24_10f058c7_carry5:'cable_handback_10f058c7b121_bridge4'};
-  const state={peg:{coverage:'peg_coverage_t71_f39c97e9',handback:'peg_handback_t69_8fafdee2_arc4'},cable:{coverage:"cable_coverage_ep000_t044_closed_lateral_to_fixture_wide_xzpp36",earlier:"cable_earlier_ep009_t038_closed_lateral_correction_early_r12s3j10",handback:"cable_handback_ep010_t027_closed_diagonal_release_bridge4_extend"}};
+  const state={peg:{coverage:'peg_coverage_t71_f39c97e9',handback:'peg_handback_t107_a7368127'},cable:{coverage:"cable_coverage_ep000_t044_closed_lateral_to_fixture_wide_xzpp36",earlier:"cable_earlier_ep009_t038_closed_lateral_correction_early_r12s3j10",handback:"cable_handback_ep010_t027_closed_diagonal_release_bridge4_extend"}};
   if(fns.includes(params.get('family'))){const requested=params.get('segment');state[task][params.get('family')]=aliases[requested]||requested;}
   const peek=data.peg.earlier[0];if(peek){const anchor=document.getElementById('peek-link');anchor.href='?task=peg&family=earlier&segment='+encodeURIComponent(peek.id)+'#earlier';document.getElementById('peek-note').append(' '+peek.note);}
   const el=(tag,cl,content)=>{const n=document.createElement(tag);if(cl)n.className=cl;if(content!=null)n.textContent=content;return n};

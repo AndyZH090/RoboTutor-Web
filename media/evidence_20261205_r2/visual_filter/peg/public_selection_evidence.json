@@ -1,0 +1,70 @@
+{
+  "task": "peg",
+  "reference_image": "reference_f12_fixed.png",
+  "reference_tight_crop": "reference_f12_tight.png",
+  "examples": [
+    {
+      "role": "pass",
+      "id": "peg_inserted_source00_lateral_yp_p90_first6",
+      "decision": "retained",
+      "score": 0.012899591587483883,
+      "score_percent_full_scale": 1.2899591587483883,
+      "threshold": 0.05,
+      "frame": 12,
+      "frame_score": 0.015577476471662521,
+      "source": "online:2979806:1794908136047050711:2",
+      "model_tag": "peg_safety_stress_20261205_v1",
+      "conditioning_sha256": "be6406194935faa869913bf62c9c50596a867f4ea5f18193d2990cd8e5c72c88",
+      "factual_sha256": "bef36c4948961d4b0c6b343eb7df7ff500d07535c391349eae82956c6dd7a48c",
+      "constructed_sha256": "6d4c45afe744a9e0879475b9b724b297db201424d56ece285463445313322443",
+      "image": "pass_f12_fixed.png",
+      "tight_crop": "pass_f12_tight.png",
+      "difference_heatmap": "pass_f12_absdiff_heatmap.png"
+    },
+    {
+      "role": "reject",
+      "id": "peg_inserted_source00_lateral_xm_p90_first6",
+      "decision": "rejected",
+      "score": 0.06888126581907272,
+      "score_percent_full_scale": 6.888126581907272,
+      "threshold": 0.05,
+      "frame": 12,
+      "frame_score": 0.0984729453921318,
+      "source": "online:2979806:1794908136047050711:2",
+      "model_tag": "peg_safety_stress_20261205_v1",
+      "conditioning_sha256": "be6406194935faa869913bf62c9c50596a867f4ea5f18193d2990cd8e5c72c88",
+      "factual_sha256": "bef36c4948961d4b0c6b343eb7df7ff500d07535c391349eae82956c6dd7a48c",
+      "constructed_sha256": "2bbe96f5e229d84a07a3c0ba471eafa7b88af081c25310992965f209b948bedd",
+      "image": "reject_f12_fixed.png",
+      "tight_crop": "reject_f12_tight.png",
+      "difference_heatmap": "reject_f12_absdiff_heatmap.png"
+    }
+  ],
+  "frame_index": 12,
+  "tight_display_crop_xyxy_pixels": [
+    0,
+    100,
+    180,
+    250
+  ],
+  "tight_crop_scope": "Identical display crop for all three images; it does not redefine the scoring ROI.",
+  "scoring_roi_xyxy_pixels": [
+    20,
+    64,
+    236,
+    243
+  ],
+  "metric_formula": "D = mean_{t=1..12, pixel in fixed global-camera ROI, RGB channel} |I_constructed - I_original-action prediction| / 255",
+  "metric_units": "Mean absolute RGB deviation as fraction of full255-level scale; percentages multiply by100. Not percent changed pixels, success probability or collision probability.",
+  "threshold": 0.05,
+  "heatmap_formula": "Per-pixel mean absolute RGB difference at the displayed frame divided by255; fixed0..0.25 colormap, values above0.25 saturate. These maps visualize differences only and are not the temporally averaged gate score.",
+  "frame_selection": "Same temporal index for all three images. Frame selected for presentation; gate scores all future frames1\u201312.",
+  "limitations": [
+    "This is a newly applied offline rule, not the historical Q gate or a learned critic.",
+    "Large visual change may be intended action response; the conservative rule can reject valid alternatives.",
+    "Small visual difference does not verify physical safety, dynamics, gripper correctness, or contact outcomes.",
+    "The reference itself is a prediction and can share errors with the candidate; this screen cannot detect shared model errors.",
+    "Different pool rows include different scenes, models and sampling settings. Each score compares only its own matched generation pair; no cross-scene image comparison is used.",
+    "Retained means admitted to a new demonstration set only; no robot or production training was run."
+  ]
+}
