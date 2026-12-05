@@ -1,0 +1,123 @@
+{
+  "scope": "offline_pipeline_state_followup",
+  "delta": 5.0,
+  "historical_batch_gate_decision": false,
+  "physical_pose_measured": false,
+  "cases": [
+    {
+      "id": "peg_inserted_source00_lateral_xp_p90_first6",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 42, learner step 10000",
+      "factual_q": 9.39299088716507,
+      "constructed_pipeline_state_q": 8.8928552120924,
+      "signed_q_shift": -0.50013567507267,
+      "absolute_q_shift": 0.50013567507267,
+      "delta": 5.0,
+      "decision": "diagnostic_pass",
+      "state_only_q_shift": -0.47243089973926544,
+      "image_only_q_shift": -0.02965468168258667,
+      "action_only_q_shift": 0.003345698118209839
+    },
+    {
+      "id": "peg_inserted_source00_lateral_xm_p90_first6",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 42, learner step 10000",
+      "factual_q": 9.39299088716507,
+      "constructed_pipeline_state_q": 9.062740713357925,
+      "signed_q_shift": -0.33025017380714417,
+      "absolute_q_shift": 0.33025017380714417,
+      "delta": 5.0,
+      "decision": "diagnostic_pass",
+      "state_only_q_shift": -0.2644166052341461,
+      "image_only_q_shift": -0.021424666047096252,
+      "action_only_q_shift": -0.02638077735900879
+    },
+    {
+      "id": "peg_inserted_source00_lateral_yp_p90_first6",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 42, learner step 10000",
+      "factual_q": 9.39299088716507,
+      "constructed_pipeline_state_q": 9.157596930861473,
+      "signed_q_shift": -0.2353939563035965,
+      "absolute_q_shift": 0.2353939563035965,
+      "delta": 5.0,
+      "decision": "diagnostic_pass",
+      "state_only_q_shift": -0.2653873711824417,
+      "image_only_q_shift": 0.013070017099380493,
+      "action_only_q_shift": -0.037043631076812744
+    },
+    {
+      "id": "peg_inserted_source00_lateral_ym_p90_first6",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 42, learner step 10000",
+      "factual_q": 9.39299088716507,
+      "constructed_pipeline_state_q": 9.11952731013298,
+      "signed_q_shift": -0.27346357703208923,
+      "absolute_q_shift": 0.27346357703208923,
+      "delta": 5.0,
+      "decision": "diagnostic_pass",
+      "state_only_q_shift": -0.24053974449634552,
+      "image_only_q_shift": -0.03450007736682892,
+      "action_only_q_shift": 0.01176568865776062
+    },
+    {
+      "id": "peg_inserted_source02_lateral_xp_p90_first6",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 100, learner step 10000",
+      "factual_q": 9.4844219237566,
+      "constructed_pipeline_state_q": 9.305240482091904,
+      "signed_q_shift": -0.17918144166469574,
+      "absolute_q_shift": 0.17918144166469574,
+      "delta": 5.0,
+      "decision": "diagnostic_pass",
+      "state_only_q_shift": -0.03594861924648285,
+      "image_only_q_shift": -0.01216667890548706,
+      "action_only_q_shift": -0.005949139595031738
+    },
+    {
+      "id": "peg_inserted_source02_lateral_xm_p90_first6",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 100, learner step 10000",
+      "factual_q": 9.4844219237566,
+      "constructed_pipeline_state_q": 9.556349903345108,
+      "signed_q_shift": 0.0719279795885086,
+      "absolute_q_shift": 0.0719279795885086,
+      "delta": 5.0,
+      "decision": "diagnostic_pass",
+      "state_only_q_shift": 0.09287241101264954,
+      "image_only_q_shift": 0.04513055086135864,
+      "action_only_q_shift": -0.008834168314933777
+    },
+    {
+      "id": "peg_inserted_source02_lateral_yp_p90_first6",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 100, learner step 10000",
+      "factual_q": 9.4844219237566,
+      "constructed_pipeline_state_q": 9.581583723425865,
+      "signed_q_shift": 0.09716179966926575,
+      "absolute_q_shift": 0.09716179966926575,
+      "delta": 5.0,
+      "decision": "diagnostic_pass",
+      "state_only_q_shift": 0.09628275036811829,
+      "image_only_q_shift": -0.007153332233428955,
+      "action_only_q_shift": -0.017388492822647095
+    },
+    {
+      "id": "peg_inserted_source02_lateral_ym_p90_first6",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 100, learner step 10000",
+      "factual_q": 9.4844219237566,
+      "constructed_pipeline_state_q": 9.483408898115158,
+      "signed_q_shift": -0.0010130256414413452,
+      "absolute_q_shift": 0.0010130256414413452,
+      "delta": 5.0,
+      "decision": "diagnostic_pass",
+      "state_only_q_shift": 0.04296432435512543,
+      "image_only_q_shift": 0.02771565318107605,
+      "action_only_q_shift": -0.0010201334953308105
+    }
+  ],
+  "state_discontinuity": "Original pipeline integration and clipping reproduced exactly on two archived 13-state samples. Their measured initial positions lie outside the fixed state bounds; first-step projection creates an approximately 70 mm numeric state discontinuity, not a physical observation.",
+  "evidence": "pipeline_state_discontinuity_evidence_v1.json",
+  "limitations": [
+    "This is a second diagnostic: original-action predicted video with measured factual states versus constructed-action prediction with pipeline-integrated states.",
+    "The matched-state diagnostic remains separate and controls the state-projection confound.",
+    "Any Q difference here cannot be attributed solely to images, actions or collision; the synthetic-state projection changes the critic input.",
+    "No perturbed actions were executed on the robot. No historical online batch or safety decision is reconstructed."
+  ],
+  "case_count": 8,
+  "below_threshold_count": 8,
+  "maximum_absolute_q_shift": 0.50013567507267
+}

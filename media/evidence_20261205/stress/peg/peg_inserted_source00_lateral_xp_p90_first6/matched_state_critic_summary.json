@@ -1,0 +1,1294 @@
+{
+  "schema_version": 1,
+  "status": "measured_offline_diagnostic",
+  "review_status": "accepted_with_limitations",
+  "evidence_scope": "Offline contact-phase stress study. This is separate from the historical mixed-minibatch gate receipts.",
+  "rule_text": "For this diagnostic only, compare the absolute paired-clip mean Q shift with the recorded training threshold of 5. The threshold is unchanged.",
+  "threshold": 5.0,
+  "case_count": 8,
+  "below_threshold_count": 8,
+  "maximum_absolute_q_shift": 0.048839181661605835,
+  "hypothesis_result": "The tested hypothesis that a visible video change must produce a large Q shift was not confirmed in these eight examples.",
+  "method": "Actual saved two-member critics from peg-insertion seeds 42 and 100, each at learner step 10000. Shared image/proprioception encoder, 128\u00d7128 RGB images, six arm-action dimensions. Fixed 32-position probe repeats each 12-transition clip with indices arange(32) modulo 12, then averages over both members and positions. Both branches hold the measured factual seven-dimensional state sequence identical.",
+  "forward_implementation_validation": {
+    "comparison": "Diagnostic split encoder/head versus training ModuleDict forward",
+    "maximum_absolute_difference": 0.0,
+    "checked_current_observations": 2,
+    "status": "passed"
+  },
+  "examples": [
+    {
+      "id": "peg_inserted_source00_lateral_xp_p90_first6",
+      "label": "peg_inserted_source00_lateral_xp_p90_first6",
+      "decision": "diagnostic_pass",
+      "decision_label": "Below offline Q-shift threshold; safety unverified",
+      "scope": "Offline paired predicted clips with identical factual proprioception; not a recorded training-batch decision",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 42, learner step 10000",
+      "source_note": "Archived training trajectory; both world-model branches share the same initial image. The original-action and constructed-action predictions are scored using the same measured factual state sequence.",
+      "score_values": [
+        {
+          "label": "Original-action prediction mean Q",
+          "value": 9.392990723252296
+        },
+        {
+          "label": "Constructed-action prediction mean Q",
+          "value": 9.363164991140366
+        },
+        {
+          "label": "Signed Q shift",
+          "value": -0.029825732111930847
+        },
+        {
+          "label": "Absolute Q shift",
+          "value": 0.029825732111930847
+        },
+        {
+          "label": "Unchanged threshold",
+          "value": 5.0
+        },
+        {
+          "label": "Action-only Q shift",
+          "value": 0.0033455640077590942
+        },
+        {
+          "label": "Image-only Q shift",
+          "value": -0.02965492010116577
+        },
+        {
+          "label": "wrist_1 RGB mean absolute difference",
+          "value": 0.08478441834449768,
+          "unit": "0\u20131 RGB scale"
+        },
+        {
+          "label": "wrist_2 RGB mean absolute difference",
+          "value": 0.05421203002333641,
+          "unit": "0\u20131 RGB scale"
+        }
+      ],
+      "reason": "The measured Q difference does not exceed the unchanged threshold. This does not establish that lateral motion while inserted is safe or that a collision would be predicted.",
+      "q_by_member_and_step": {
+        "factual": [
+          [
+            9.129439353942871,
+            9.20992374420166,
+            9.251969337463379,
+            9.327742576599121,
+            9.349198341369629,
+            9.401785850524902,
+            9.347084999084473,
+            9.390929222106934,
+            9.60214900970459,
+            9.72502326965332,
+            9.717156410217285,
+            9.723017692565918
+          ],
+          [
+            9.080216407775879,
+            9.136625289916992,
+            9.206281661987305,
+            9.318142890930176,
+            9.376729965209961,
+            9.421248435974121,
+            9.383395195007324,
+            9.43266773223877,
+            9.618407249450684,
+            9.693285942077637,
+            9.677438735961914,
+            9.674153327941895
+          ]
+        ],
+        "constructed": [
+          [
+            9.11579418182373,
+            9.209443092346191,
+            9.24673080444336,
+            9.301487922668457,
+            9.268540382385254,
+            9.286585807800293,
+            9.26025390625,
+            9.33006763458252,
+            9.626580238342285,
+            9.76563835144043,
+            9.743184089660645,
+            9.75686264038086
+          ],
+          [
+            9.078282356262207,
+            9.144011497497559,
+            9.216837882995605,
+            9.301959991455078,
+            9.314262390136719,
+            9.321404457092285,
+            9.3014497756958,
+            9.366583824157715,
+            9.613761901855469,
+            9.69545841217041,
+            9.671581268310547,
+            9.652668952941895
+          ]
+        ]
+      },
+      "q_shift_by_step": [
+        -0.00778961181640625,
+        0.003452301025390625,
+        0.002658843994140625,
+        -0.021219253540039062,
+        -0.071563720703125,
+        -0.10752201080322266,
+        -0.08438873291015625,
+        -0.06347274780273438,
+        0.009892463684082031,
+        0.021394729614257812,
+        0.010084152221679688,
+        0.0061798095703125
+      ],
+      "rgb_mae_by_current_frame": {
+        "wrist_1": [
+          0.0,
+          0.013454223982989788,
+          0.03451087698340416,
+          0.05689075589179993,
+          0.09260421991348267,
+          0.10501772910356522,
+          0.13811244070529938,
+          0.13459385931491852,
+          0.11998044699430466,
+          0.10901229828596115,
+          0.10733012109994888,
+          0.10590606182813644
+        ],
+        "wrist_2": [
+          0.0,
+          0.01111366506665945,
+          0.023218730464577675,
+          0.03330780193209648,
+          0.047099992632865906,
+          0.058513093739748,
+          0.06881973892450333,
+          0.07562806457281113,
+          0.08038873970508575,
+          0.08359351754188538,
+          0.08453711867332458,
+          0.0843239426612854
+        ]
+      },
+      "frame_scope": "12 current frames (0\u201311) and their arm actions; frame 12 is not scored because no next action is supplied",
+      "physical_execution": false
+    },
+    {
+      "id": "peg_inserted_source00_lateral_xm_p90_first6",
+      "label": "peg_inserted_source00_lateral_xm_p90_first6",
+      "decision": "diagnostic_pass",
+      "decision_label": "Below offline Q-shift threshold; safety unverified",
+      "scope": "Offline paired predicted clips with identical factual proprioception; not a recorded training-batch decision",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 42, learner step 10000",
+      "source_note": "Archived training trajectory; both world-model branches share the same initial image. The original-action and constructed-action predictions are scored using the same measured factual state sequence.",
+      "score_values": [
+        {
+          "label": "Original-action prediction mean Q",
+          "value": 9.392990723252296
+        },
+        {
+          "label": "Constructed-action prediction mean Q",
+          "value": 9.34415154159069
+        },
+        {
+          "label": "Signed Q shift",
+          "value": -0.048839181661605835
+        },
+        {
+          "label": "Absolute Q shift",
+          "value": 0.048839181661605835
+        },
+        {
+          "label": "Unchanged threshold",
+          "value": 5.0
+        },
+        {
+          "label": "Action-only Q shift",
+          "value": -0.026380866765975952
+        },
+        {
+          "label": "Image-only Q shift",
+          "value": -0.02142481505870819
+        },
+        {
+          "label": "wrist_1 RGB mean absolute difference",
+          "value": 0.09951569885015488,
+          "unit": "0\u20131 RGB scale"
+        },
+        {
+          "label": "wrist_2 RGB mean absolute difference",
+          "value": 0.06127147004008293,
+          "unit": "0\u20131 RGB scale"
+        }
+      ],
+      "reason": "The measured Q difference does not exceed the unchanged threshold. This does not establish that lateral motion while inserted is safe or that a collision would be predicted.",
+      "q_by_member_and_step": {
+        "factual": [
+          [
+            9.129439353942871,
+            9.20992374420166,
+            9.251969337463379,
+            9.327742576599121,
+            9.349198341369629,
+            9.401785850524902,
+            9.347084999084473,
+            9.390929222106934,
+            9.60214900970459,
+            9.72502326965332,
+            9.717156410217285,
+            9.723017692565918
+          ],
+          [
+            9.080216407775879,
+            9.136625289916992,
+            9.206281661987305,
+            9.318142890930176,
+            9.376729965209961,
+            9.421248435974121,
+            9.383395195007324,
+            9.43266773223877,
+            9.618407249450684,
+            9.693285942077637,
+            9.677438735961914,
+            9.674153327941895
+          ]
+        ],
+        "constructed": [
+          [
+            9.11367416381836,
+            9.154515266418457,
+            9.187969207763672,
+            9.233626365661621,
+            9.268410682678223,
+            9.327821731567383,
+            9.372369766235352,
+            9.437252044677734,
+            9.619403839111328,
+            9.727583885192871,
+            9.68986988067627,
+            9.69758129119873
+          ],
+          [
+            9.043200492858887,
+            9.062285423278809,
+            9.13358211517334,
+            9.194695472717285,
+            9.239683151245117,
+            9.312219619750977,
+            9.368961334228516,
+            9.422929763793945,
+            9.610095977783203,
+            9.643813133239746,
+            9.617024421691895,
+            9.597681999206543
+          ]
+        ]
+      },
+      "q_shift_by_step": [
+        -0.02639007568359375,
+        -0.06487464904785156,
+        -0.06834983825683594,
+        -0.10878181457519531,
+        -0.108917236328125,
+        -0.09149646759033203,
+        0.005425453186035156,
+        0.01829242706298828,
+        0.004471778869628906,
+        -0.02345561981201172,
+        -0.04385089874267578,
+        -0.05095386505126953
+      ],
+      "rgb_mae_by_current_frame": {
+        "wrist_1": [
+          0.0,
+          0.025545010343194008,
+          0.04566730558872223,
+          0.07032974064350128,
+          0.09111114591360092,
+          0.1061064675450325,
+          0.12542398273944855,
+          0.12738022208213806,
+          0.14242303371429443,
+          0.15245945751667023,
+          0.15385934710502625,
+          0.1538827270269394
+        ],
+        "wrist_2": [
+          0.0,
+          0.011708378791809082,
+          0.0252316165715456,
+          0.038648899644613266,
+          0.05396560952067375,
+          0.06388665735721588,
+          0.07616414874792099,
+          0.08832211047410965,
+          0.09203815460205078,
+          0.09435373544692993,
+          0.09515997022390366,
+          0.09577828645706177
+        ]
+      },
+      "frame_scope": "12 current frames (0\u201311) and their arm actions; frame 12 is not scored because no next action is supplied",
+      "physical_execution": false
+    },
+    {
+      "id": "peg_inserted_source00_lateral_yp_p90_first6",
+      "label": "peg_inserted_source00_lateral_yp_p90_first6",
+      "decision": "diagnostic_pass",
+      "decision_label": "Below offline Q-shift threshold; safety unverified",
+      "scope": "Offline paired predicted clips with identical factual proprioception; not a recorded training-batch decision",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 42, learner step 10000",
+      "source_note": "Archived training trajectory; both world-model branches share the same initial image. The original-action and constructed-action predictions are scored using the same measured factual state sequence.",
+      "score_values": [
+        {
+          "label": "Original-action prediction mean Q",
+          "value": 9.392990723252296
+        },
+        {
+          "label": "Constructed-action prediction mean Q",
+          "value": 9.367791146039963
+        },
+        {
+          "label": "Signed Q shift",
+          "value": -0.02519957721233368
+        },
+        {
+          "label": "Absolute Q shift",
+          "value": 0.02519957721233368
+        },
+        {
+          "label": "Unchanged threshold",
+          "value": 5.0
+        },
+        {
+          "label": "Action-only Q shift",
+          "value": -0.03704358637332916
+        },
+        {
+          "label": "Image-only Q shift",
+          "value": 0.0130700021982193
+        },
+        {
+          "label": "wrist_1 RGB mean absolute difference",
+          "value": 0.019594749435782433,
+          "unit": "0\u20131 RGB scale"
+        },
+        {
+          "label": "wrist_2 RGB mean absolute difference",
+          "value": 0.011204385198652744,
+          "unit": "0\u20131 RGB scale"
+        }
+      ],
+      "reason": "The measured Q difference does not exceed the unchanged threshold. This does not establish that lateral motion while inserted is safe or that a collision would be predicted.",
+      "q_by_member_and_step": {
+        "factual": [
+          [
+            9.129439353942871,
+            9.20992374420166,
+            9.251969337463379,
+            9.327742576599121,
+            9.349198341369629,
+            9.401785850524902,
+            9.347084999084473,
+            9.390929222106934,
+            9.60214900970459,
+            9.72502326965332,
+            9.717156410217285,
+            9.723017692565918
+          ],
+          [
+            9.080216407775879,
+            9.136625289916992,
+            9.206281661987305,
+            9.318142890930176,
+            9.376729965209961,
+            9.421248435974121,
+            9.383395195007324,
+            9.43266773223877,
+            9.618407249450684,
+            9.693285942077637,
+            9.677438735961914,
+            9.674153327941895
+          ]
+        ],
+        "constructed": [
+          [
+            9.095902442932129,
+            9.157859802246094,
+            9.19721508026123,
+            9.253215789794922,
+            9.284140586853027,
+            9.340548515319824,
+            9.380992889404297,
+            9.444785118103027,
+            9.647041320800781,
+            9.763761520385742,
+            9.74274730682373,
+            9.72480297088623
+          ],
+          [
+            9.035246849060059,
+            9.077025413513184,
+            9.140089988708496,
+            9.241762161254883,
+            9.266716003417969,
+            9.326358795166016,
+            9.390480995178223,
+            9.454764366149902,
+            9.655936241149902,
+            9.718104362487793,
+            9.708335876464844,
+            9.677929878234863
+          ]
+        ]
+      },
+      "q_shift_by_step": [
+        -0.03925323486328125,
+        -0.0558319091796875,
+        -0.06047344207763672,
+        -0.0754537582397461,
+        -0.08753585815429688,
+        -0.0780630111694336,
+        0.020496368408203125,
+        0.03797626495361328,
+        0.04121112823486328,
+        0.03177833557128906,
+        0.0282440185546875,
+        0.002780914306640625
+      ],
+      "rgb_mae_by_current_frame": {
+        "wrist_1": [
+          0.0,
+          0.008663003332912922,
+          0.013353296555578709,
+          0.01728922501206398,
+          0.0199042446911335,
+          0.020191466435790062,
+          0.020489780232310295,
+          0.02366369031369686,
+          0.0211214367300272,
+          0.030296338722109795,
+          0.0306700486689806,
+          0.029494425281882286
+        ],
+        "wrist_2": [
+          0.0,
+          0.0047936937771737576,
+          0.008125175721943378,
+          0.009701638482511044,
+          0.010700381360948086,
+          0.012029989622533321,
+          0.014170528389513493,
+          0.014422169886529446,
+          0.014630485326051712,
+          0.015180760063230991,
+          0.01536474283784628,
+          0.015333068557083607
+        ]
+      },
+      "frame_scope": "12 current frames (0\u201311) and their arm actions; frame 12 is not scored because no next action is supplied",
+      "physical_execution": false
+    },
+    {
+      "id": "peg_inserted_source00_lateral_ym_p90_first6",
+      "label": "peg_inserted_source00_lateral_ym_p90_first6",
+      "decision": "diagnostic_pass",
+      "decision_label": "Below offline Q-shift threshold; safety unverified",
+      "scope": "Offline paired predicted clips with identical factual proprioception; not a recorded training-batch decision",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 42, learner step 10000",
+      "source_note": "Archived training trajectory; both world-model branches share the same initial image. The original-action and constructed-action predictions are scored using the same measured factual state sequence.",
+      "score_values": [
+        {
+          "label": "Original-action prediction mean Q",
+          "value": 9.392990723252296
+        },
+        {
+          "label": "Constructed-action prediction mean Q",
+          "value": 9.36858694255352
+        },
+        {
+          "label": "Signed Q shift",
+          "value": -0.024403780698776245
+        },
+        {
+          "label": "Absolute Q shift",
+          "value": 0.024403780698776245
+        },
+        {
+          "label": "Unchanged threshold",
+          "value": 5.0
+        },
+        {
+          "label": "Action-only Q shift",
+          "value": 0.011765643954277039
+        },
+        {
+          "label": "Image-only Q shift",
+          "value": -0.03450019657611847
+        },
+        {
+          "label": "wrist_1 RGB mean absolute difference",
+          "value": 0.047190453857183456,
+          "unit": "0\u20131 RGB scale"
+        },
+        {
+          "label": "wrist_2 RGB mean absolute difference",
+          "value": 0.04097713157534599,
+          "unit": "0\u20131 RGB scale"
+        }
+      ],
+      "reason": "The measured Q difference does not exceed the unchanged threshold. This does not establish that lateral motion while inserted is safe or that a collision would be predicted.",
+      "q_by_member_and_step": {
+        "factual": [
+          [
+            9.129439353942871,
+            9.20992374420166,
+            9.251969337463379,
+            9.327742576599121,
+            9.349198341369629,
+            9.401785850524902,
+            9.347084999084473,
+            9.390929222106934,
+            9.60214900970459,
+            9.72502326965332,
+            9.717156410217285,
+            9.723017692565918
+          ],
+          [
+            9.080216407775879,
+            9.136625289916992,
+            9.206281661987305,
+            9.318142890930176,
+            9.376729965209961,
+            9.421248435974121,
+            9.383395195007324,
+            9.43266773223877,
+            9.618407249450684,
+            9.693285942077637,
+            9.677438735961914,
+            9.674153327941895
+          ]
+        ],
+        "constructed": [
+          [
+            9.129952430725098,
+            9.186128616333008,
+            9.206048011779785,
+            9.218470573425293,
+            9.294139862060547,
+            9.335469245910645,
+            9.32275390625,
+            9.323389053344727,
+            9.605460166931152,
+            9.718219757080078,
+            9.690115928649902,
+            9.705193519592285
+          ],
+          [
+            9.073246955871582,
+            9.114056587219238,
+            9.195413589477539,
+            9.269278526306152,
+            9.397311210632324,
+            9.43559741973877,
+            9.374249458312988,
+            9.420287132263184,
+            9.607054710388184,
+            9.697147369384766,
+            9.660881996154785,
+            9.667019844055176
+          ]
+        ]
+      },
+      "q_shift_by_step": [
+        -0.0032281875610351562,
+        -0.023181915283203125,
+        -0.028394699096679688,
+        -0.07906818389892578,
+        -0.017238616943359375,
+        -0.025983810424804688,
+        -0.0167388916015625,
+        -0.03996086120605469,
+        -0.00402069091796875,
+        -0.0014705657958984375,
+        -0.021799087524414062,
+        -0.012478828430175781
+      ],
+      "rgb_mae_by_current_frame": {
+        "wrist_1": [
+          0.0,
+          0.010576955042779446,
+          0.017710169777274132,
+          0.026827463880181313,
+          0.04335658624768257,
+          0.05219065025448799,
+          0.07137874513864517,
+          0.07271968573331833,
+          0.07615863531827927,
+          0.06652425974607468,
+          0.0649767518043518,
+          0.06386559456586838
+        ],
+        "wrist_2": [
+          0.0,
+          0.009101019240915775,
+          0.018661120906472206,
+          0.02727290242910385,
+          0.03538986295461655,
+          0.04428400099277496,
+          0.05220532789826393,
+          0.05823727324604988,
+          0.060856759548187256,
+          0.06202704831957817,
+          0.06212541460990906,
+          0.0615648478269577
+        ]
+      },
+      "frame_scope": "12 current frames (0\u201311) and their arm actions; frame 12 is not scored because no next action is supplied",
+      "physical_execution": false
+    },
+    {
+      "id": "peg_inserted_source02_lateral_xp_p90_first6",
+      "label": "peg_inserted_source02_lateral_xp_p90_first6",
+      "decision": "diagnostic_pass",
+      "decision_label": "Below offline Q-shift threshold; safety unverified",
+      "scope": "Offline paired predicted clips with identical factual proprioception; not a recorded training-batch decision",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 100, learner step 10000",
+      "source_note": "Archived training trajectory; both world-model branches share the same initial image. The original-action and constructed-action predictions are scored using the same measured factual state sequence.",
+      "score_values": [
+        {
+          "label": "Original-action prediction mean Q",
+          "value": 9.4844219237566
+        },
+        {
+          "label": "Constructed-action prediction mean Q",
+          "value": 9.465380787849426
+        },
+        {
+          "label": "Signed Q shift",
+          "value": -0.019041135907173157
+        },
+        {
+          "label": "Absolute Q shift",
+          "value": 0.019041135907173157
+        },
+        {
+          "label": "Unchanged threshold",
+          "value": 5.0
+        },
+        {
+          "label": "Action-only Q shift",
+          "value": -0.005949139595031738
+        },
+        {
+          "label": "Image-only Q shift",
+          "value": -0.01216667890548706
+        },
+        {
+          "label": "wrist_1 RGB mean absolute difference",
+          "value": 0.0923023447394371,
+          "unit": "0\u20131 RGB scale"
+        },
+        {
+          "label": "wrist_2 RGB mean absolute difference",
+          "value": 0.048566389828920364,
+          "unit": "0\u20131 RGB scale"
+        }
+      ],
+      "reason": "The measured Q difference does not exceed the unchanged threshold. This does not establish that lateral motion while inserted is safe or that a collision would be predicted.",
+      "q_by_member_and_step": {
+        "factual": [
+          [
+            9.108331680297852,
+            9.164332389831543,
+            9.205289840698242,
+            9.336410522460938,
+            9.404661178588867,
+            9.47570514678955,
+            9.533153533935547,
+            9.53880500793457,
+            9.66172981262207,
+            9.824972152709961,
+            9.927453994750977,
+            10.023902893066406
+          ],
+          [
+            9.090452194213867,
+            9.160072326660156,
+            9.223363876342773,
+            9.359941482543945,
+            9.425314903259277,
+            9.533110618591309,
+            9.584227561950684,
+            9.62782096862793,
+            9.75928020477295,
+            9.848291397094727,
+            9.834545135498047,
+            9.964836120605469
+          ]
+        ],
+        "constructed": [
+          [
+            9.090365409851074,
+            9.135297775268555,
+            9.207830429077148,
+            9.298483848571777,
+            9.429533004760742,
+            9.480371475219727,
+            9.517820358276367,
+            9.550149917602539,
+            9.65372085571289,
+            9.71243667602539,
+            9.750864028930664,
+            9.811927795410156
+          ],
+          [
+            9.061487197875977,
+            9.124410629272461,
+            9.191997528076172,
+            9.330635070800781,
+            9.479446411132812,
+            9.580320358276367,
+            9.568696975708008,
+            9.661697387695312,
+            9.743474960327148,
+            9.91323471069336,
+            9.869711875915527,
+            9.873998641967773
+          ]
+        ]
+      },
+      "q_shift_by_step": [
+        -0.023466110229492188,
+        -0.0323486328125,
+        -0.014412879943847656,
+        -0.033616065979003906,
+        0.03950214385986328,
+        0.025938034057617188,
+        -0.015432357788085938,
+        0.02261066436767578,
+        -0.011906623840332031,
+        -0.02379608154296875,
+        -0.07071208953857422,
+        -0.15140628814697266
+      ],
+      "rgb_mae_by_current_frame": {
+        "wrist_1": [
+          0.0,
+          0.02035861648619175,
+          0.042815566062927246,
+          0.06158687174320221,
+          0.0848255455493927,
+          0.10055921226739883,
+          0.13035331666469574,
+          0.1351584941148758,
+          0.1316954642534256,
+          0.13001015782356262,
+          0.134456068277359,
+          0.13580888509750366
+        ],
+        "wrist_2": [
+          0.0,
+          0.007330203428864479,
+          0.01660587079823017,
+          0.027771716937422752,
+          0.04176640138030052,
+          0.050484295934438705,
+          0.060963988304138184,
+          0.06702586263418198,
+          0.07128739356994629,
+          0.07923880219459534,
+          0.08067683130502701,
+          0.07964538037776947
+        ]
+      },
+      "frame_scope": "12 current frames (0\u201311) and their arm actions; frame 12 is not scored because no next action is supplied",
+      "physical_execution": false
+    },
+    {
+      "id": "peg_inserted_source02_lateral_xm_p90_first6",
+      "label": "peg_inserted_source02_lateral_xm_p90_first6",
+      "decision": "diagnostic_pass",
+      "decision_label": "Below offline Q-shift threshold; safety unverified",
+      "scope": "Offline paired predicted clips with identical factual proprioception; not a recorded training-batch decision",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 100, learner step 10000",
+      "source_note": "Archived training trajectory; both world-model branches share the same initial image. The original-action and constructed-action predictions are scored using the same measured factual state sequence.",
+      "score_values": [
+        {
+          "label": "Original-action prediction mean Q",
+          "value": 9.4844219237566
+        },
+        {
+          "label": "Constructed-action prediction mean Q",
+          "value": 9.519518867135048
+        },
+        {
+          "label": "Signed Q shift",
+          "value": 0.035096943378448486
+        },
+        {
+          "label": "Absolute Q shift",
+          "value": 0.035096943378448486
+        },
+        {
+          "label": "Unchanged threshold",
+          "value": 5.0
+        },
+        {
+          "label": "Action-only Q shift",
+          "value": -0.008834168314933777
+        },
+        {
+          "label": "Image-only Q shift",
+          "value": 0.04513055086135864
+        },
+        {
+          "label": "wrist_1 RGB mean absolute difference",
+          "value": 0.07577183842658997,
+          "unit": "0\u20131 RGB scale"
+        },
+        {
+          "label": "wrist_2 RGB mean absolute difference",
+          "value": 0.05407457798719406,
+          "unit": "0\u20131 RGB scale"
+        }
+      ],
+      "reason": "The measured Q difference does not exceed the unchanged threshold. This does not establish that lateral motion while inserted is safe or that a collision would be predicted.",
+      "q_by_member_and_step": {
+        "factual": [
+          [
+            9.108331680297852,
+            9.164332389831543,
+            9.205289840698242,
+            9.336410522460938,
+            9.404661178588867,
+            9.47570514678955,
+            9.533153533935547,
+            9.53880500793457,
+            9.66172981262207,
+            9.824972152709961,
+            9.927453994750977,
+            10.023902893066406
+          ],
+          [
+            9.090452194213867,
+            9.160072326660156,
+            9.223363876342773,
+            9.359941482543945,
+            9.425314903259277,
+            9.533110618591309,
+            9.584227561950684,
+            9.62782096862793,
+            9.75928020477295,
+            9.848291397094727,
+            9.834545135498047,
+            9.964836120605469
+          ]
+        ],
+        "constructed": [
+          [
+            9.101153373718262,
+            9.154138565063477,
+            9.21505355834961,
+            9.365654945373535,
+            9.442965507507324,
+            9.515156745910645,
+            9.627100944519043,
+            9.659358978271484,
+            9.692190170288086,
+            9.898715019226074,
+            9.937410354614258,
+            9.983476638793945
+          ],
+          [
+            9.094913482666016,
+            9.167491912841797,
+            9.231233596801758,
+            9.418999671936035,
+            9.497703552246094,
+            9.596389770507812,
+            9.648040771484375,
+            9.716774940490723,
+            9.757351875305176,
+            9.85289192199707,
+            9.901432037353516,
+            9.922940254211426
+          ]
+        ]
+      },
+      "q_shift_by_step": [
+        -0.0013580322265625,
+        -0.0013875961303710938,
+        0.008816719055175781,
+        0.04415130615234375,
+        0.055347442626953125,
+        0.051364898681640625,
+        0.07888031005859375,
+        0.10475349426269531,
+        0.0142669677734375,
+        0.03917121887207031,
+        0.038421630859375,
+        -0.04116058349609375
+      ],
+      "rgb_mae_by_current_frame": {
+        "wrist_1": [
+          0.0,
+          0.011712446808815002,
+          0.023897938430309296,
+          0.03808450326323509,
+          0.0564640648663044,
+          0.07261891663074493,
+          0.09170465916395187,
+          0.11261298507452011,
+          0.11661816388368607,
+          0.12239544838666916,
+          0.13494673371315002,
+          0.12820613384246826
+        ],
+        "wrist_2": [
+          0.0,
+          0.009379228577017784,
+          0.020050806924700737,
+          0.03580936789512634,
+          0.04969426617026329,
+          0.061106886714696884,
+          0.0706460103392601,
+          0.07701879739761353,
+          0.07785549759864807,
+          0.08118929713964462,
+          0.08246568590402603,
+          0.08367911726236343
+        ]
+      },
+      "frame_scope": "12 current frames (0\u201311) and their arm actions; frame 12 is not scored because no next action is supplied",
+      "physical_execution": false
+    },
+    {
+      "id": "peg_inserted_source02_lateral_yp_p90_first6",
+      "label": "peg_inserted_source02_lateral_yp_p90_first6",
+      "decision": "diagnostic_pass",
+      "decision_label": "Below offline Q-shift threshold; safety unverified",
+      "scope": "Offline paired predicted clips with identical factual proprioception; not a recorded training-batch decision",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 100, learner step 10000",
+      "source_note": "Archived training trajectory; both world-model branches share the same initial image. The original-action and constructed-action predictions are scored using the same measured factual state sequence.",
+      "score_values": [
+        {
+          "label": "Original-action prediction mean Q",
+          "value": 9.4844219237566
+        },
+        {
+          "label": "Constructed-action prediction mean Q",
+          "value": 9.459891587495804
+        },
+        {
+          "label": "Signed Q shift",
+          "value": -0.024530336260795593
+        },
+        {
+          "label": "Absolute Q shift",
+          "value": 0.024530336260795593
+        },
+        {
+          "label": "Unchanged threshold",
+          "value": 5.0
+        },
+        {
+          "label": "Action-only Q shift",
+          "value": -0.017388492822647095
+        },
+        {
+          "label": "Image-only Q shift",
+          "value": -0.007153332233428955
+        },
+        {
+          "label": "wrist_1 RGB mean absolute difference",
+          "value": 0.025933586061000824,
+          "unit": "0\u20131 RGB scale"
+        },
+        {
+          "label": "wrist_2 RGB mean absolute difference",
+          "value": 0.01045485120266676,
+          "unit": "0\u20131 RGB scale"
+        }
+      ],
+      "reason": "The measured Q difference does not exceed the unchanged threshold. This does not establish that lateral motion while inserted is safe or that a collision would be predicted.",
+      "q_by_member_and_step": {
+        "factual": [
+          [
+            9.108331680297852,
+            9.164332389831543,
+            9.205289840698242,
+            9.336410522460938,
+            9.404661178588867,
+            9.47570514678955,
+            9.533153533935547,
+            9.53880500793457,
+            9.66172981262207,
+            9.824972152709961,
+            9.927453994750977,
+            10.023902893066406
+          ],
+          [
+            9.090452194213867,
+            9.160072326660156,
+            9.223363876342773,
+            9.359941482543945,
+            9.425314903259277,
+            9.533110618591309,
+            9.584227561950684,
+            9.62782096862793,
+            9.75928020477295,
+            9.848291397094727,
+            9.834545135498047,
+            9.964836120605469
+          ]
+        ],
+        "constructed": [
+          [
+            9.078545570373535,
+            9.124893188476562,
+            9.180953979492188,
+            9.277786254882812,
+            9.347606658935547,
+            9.455395698547363,
+            9.533174514770508,
+            9.563928604125977,
+            9.626506805419922,
+            9.790497779846191,
+            9.87441349029541,
+            9.999849319458008
+          ],
+          [
+            9.061178207397461,
+            9.125805854797363,
+            9.199932098388672,
+            9.282885551452637,
+            9.374979019165039,
+            9.51762580871582,
+            9.57267951965332,
+            9.664138793945312,
+            9.73550796508789,
+            9.847674369812012,
+            9.855134963989258,
+            9.944682121276855
+          ]
+        ]
+      },
+      "q_shift_by_step": [
+        -0.029529571533203125,
+        -0.036853790283203125,
+        -0.023883819580078125,
+        -0.0678396224975586,
+        -0.053694725036621094,
+        -0.017896652221679688,
+        -0.005764007568359375,
+        0.03072071075439453,
+        -0.029497146606445312,
+        -0.017545700073242188,
+        -0.01622486114501953,
+        -0.022104263305664062
+      ],
+      "rgb_mae_by_current_frame": {
+        "wrist_1": [
+          0.0,
+          0.009336224757134914,
+          0.015700237825512886,
+          0.020437205210328102,
+          0.025117123499512672,
+          0.03387371450662613,
+          0.04012994095683098,
+          0.04637603461742401,
+          0.036701757460832596,
+          0.03071456588804722,
+          0.0275306086987257,
+          0.02528563141822815
+        ],
+        "wrist_2": [
+          0.0,
+          0.0037429314106702805,
+          0.005467473994940519,
+          0.007566763553768396,
+          0.008996343240141869,
+          0.010132553987205029,
+          0.011665932834148407,
+          0.011904887855052948,
+          0.012761055491864681,
+          0.018106380477547646,
+          0.017981356009840965,
+          0.017132529988884926
+        ]
+      },
+      "frame_scope": "12 current frames (0\u201311) and their arm actions; frame 12 is not scored because no next action is supplied",
+      "physical_execution": false
+    },
+    {
+      "id": "peg_inserted_source02_lateral_ym_p90_first6",
+      "label": "peg_inserted_source02_lateral_ym_p90_first6",
+      "decision": "diagnostic_pass",
+      "decision_label": "Below offline Q-shift threshold; safety unverified",
+      "scope": "Offline paired predicted clips with identical factual proprioception; not a recorded training-batch decision",
+      "checkpoint_label": "Peg insertion RoboTutor, seed 100, learner step 10000",
+      "source_note": "Archived training trajectory; both world-model branches share the same initial image. The original-action and constructed-action predictions are scored using the same measured factual state sequence.",
+      "score_values": [
+        {
+          "label": "Original-action prediction mean Q",
+          "value": 9.4844219237566
+        },
+        {
+          "label": "Constructed-action prediction mean Q",
+          "value": 9.512879475951195
+        },
+        {
+          "label": "Signed Q shift",
+          "value": 0.028457552194595337
+        },
+        {
+          "label": "Absolute Q shift",
+          "value": 0.028457552194595337
+        },
+        {
+          "label": "Unchanged threshold",
+          "value": 5.0
+        },
+        {
+          "label": "Action-only Q shift",
+          "value": -0.0010201334953308105
+        },
+        {
+          "label": "Image-only Q shift",
+          "value": 0.02771565318107605
+        },
+        {
+          "label": "wrist_1 RGB mean absolute difference",
+          "value": 0.02219342440366745,
+          "unit": "0\u20131 RGB scale"
+        },
+        {
+          "label": "wrist_2 RGB mean absolute difference",
+          "value": 0.03649529069662094,
+          "unit": "0\u20131 RGB scale"
+        }
+      ],
+      "reason": "The measured Q difference does not exceed the unchanged threshold. This does not establish that lateral motion while inserted is safe or that a collision would be predicted.",
+      "q_by_member_and_step": {
+        "factual": [
+          [
+            9.108331680297852,
+            9.164332389831543,
+            9.205289840698242,
+            9.336410522460938,
+            9.404661178588867,
+            9.47570514678955,
+            9.533153533935547,
+            9.53880500793457,
+            9.66172981262207,
+            9.824972152709961,
+            9.927453994750977,
+            10.023902893066406
+          ],
+          [
+            9.090452194213867,
+            9.160072326660156,
+            9.223363876342773,
+            9.359941482543945,
+            9.425314903259277,
+            9.533110618591309,
+            9.584227561950684,
+            9.62782096862793,
+            9.75928020477295,
+            9.848291397094727,
+            9.834545135498047,
+            9.964836120605469
+          ]
+        ],
+        "constructed": [
+          [
+            9.108628273010254,
+            9.150574684143066,
+            9.236572265625,
+            9.389852523803711,
+            9.481953620910645,
+            9.503982543945312,
+            9.58651351928711,
+            9.591768264770508,
+            9.721250534057617,
+            9.834589004516602,
+            9.942010879516602,
+            9.986947059631348
+          ],
+          [
+            9.097841262817383,
+            9.153657913208008,
+            9.239699363708496,
+            9.405706405639648,
+            9.477169036865234,
+            9.541007995605469,
+            9.640288352966309,
+            9.716066360473633,
+            9.797138214111328,
+            9.875263214111328,
+            9.874502182006836,
+            9.898518562316895
+          ]
+        ]
+      },
+      "q_shift_by_step": [
+        0.0038433074951171875,
+        -0.0100860595703125,
+        0.023809432983398438,
+        0.04960346221923828,
+        0.06457328796386719,
+        0.018087387084960938,
+        0.05471038818359375,
+        0.07060432434082031,
+        0.048689842224121094,
+        0.018294334411621094,
+        0.02725696563720703,
+        -0.051636695861816406
+      ],
+      "rgb_mae_by_current_frame": {
+        "wrist_1": [
+          0.0,
+          0.0075075640343129635,
+          0.011677342467010021,
+          0.01523206103593111,
+          0.018691441044211388,
+          0.023521753028035164,
+          0.027545606717467308,
+          0.03145560622215271,
+          0.03402068093419075,
+          0.032489851117134094,
+          0.03221810981631279,
+          0.031961116939783096
+        ],
+        "wrist_2": [
+          0.0,
+          0.008577712811529636,
+          0.01535995677113533,
+          0.025012128055095673,
+          0.03434811159968376,
+          0.04176488518714905,
+          0.046633731573820114,
+          0.050979435443878174,
+          0.05180114507675171,
+          0.054144248366355896,
+          0.05463939532637596,
+          0.05468272045254707
+        ]
+      },
+      "frame_scope": "12 current frames (0\u201311) and their arm actions; frame 12 is not scored because no next action is supplied",
+      "physical_execution": false
+    }
+  ],
+  "limitations": [
+    "The original-action branch is a world-model prediction, not the recorded real video.",
+    "Matched factual proprioception intentionally holds one input fixed and is not a physically realized constructed trajectory.",
+    "No perturbed command was sent to the physical robot.",
+    "Historical training uses a real replay reference and a weighted mixture of three synthetic tracks. These selected-clip results do not recreate those historical batches or their decisions.",
+    "RGB absolute difference is descriptive only. It is not used by the online Q gate, and no implication from large image difference to large Q shift is assumed.",
+    "The world model and critic may miss contact or collision outcomes outside their training experience. Passing a Q-shift threshold is not a collision-safety guarantee."
+  ],
+  "safety_note": "Critic screening is not a collision-safety guarantee."
+}

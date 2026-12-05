@@ -1,0 +1,49 @@
+{
+  "scope": "historical_online_mixed_batch_gate",
+  "log": "errorbook_q_gate.jsonl",
+  "log_sha256": "d3e0ff99fa5ca75edab8d05e593150ff4f8fdf1773184d4f6c4bcd2efd3f81e5",
+  "line_number": 168,
+  "arithmetic_verified": true,
+  "record": {
+    "version": 2,
+    "learner_step": 9690,
+    "sample_training_call": 19381,
+    "real_q": 7.004995822906494,
+    "track_q": {
+      "coverage": 3.9145143032073975,
+      "errorbook": 0.06841349601745605,
+      "handback": 0.4310835897922516
+    },
+    "track_q_shift": {
+      "coverage": -3.0904815196990967,
+      "errorbook": -6.936582326889038,
+      "handback": -6.5739122331142426
+    },
+    "mixed_synthetic_q": 1.7653542401698918,
+    "mixed_q_shift": -5.239641582736603,
+    "q_delta": 5.0,
+    "track_within_delta": {
+      "coverage": true,
+      "errorbook": false,
+      "handback": false
+    },
+    "acceptance_rule": "worldsample_mixed_q_shift",
+    "accepted": false,
+    "track_batch_sizes": {
+      "coverage": 11,
+      "errorbook": 10,
+      "handback": 5
+    },
+    "track_allocation_mode": "target_mix",
+    "target_track_weights": {
+      "coverage": 2,
+      "errorbook": 2,
+      "handback": 1
+    },
+    "probe_batch_size": 32,
+    "recorded_at": 1790426016.2388809
+  },
+  "sample_binding": "No candidate IDs or batch indices were recorded. This receipt cannot be assigned to an individual video.",
+  "source_run": "robotutor_20260926_201203",
+  "source_receipt_sha256": "5d0697d39a6e6f0f3d3391d68adc8708d0ea6fe6ebbd57dbd6f1b1978047db3e"
+}

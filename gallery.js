@@ -101,7 +101,7 @@
         }
       }
       retry.onclick=()=>{pendingPlayback={...(pendingPlayback||{at:Number.isFinite(vid.currentTime)?vid.currentTime:0,rate:vid.playbackRate}),playing:true};setVersion(true,true);};
-      setVersion.dispose=()=>{disposed=true;++swapRevision;detachSwap();clearTimeout(stallTimer);vid.pause();vid.removeAttribute('src');vid.load();};
+      setVersion.dispose=()=>{window.ROBOTUTOR_EVIDENCE_UI?.dispose(content);disposed=true;++swapRevision;detachSwap();clearTimeout(stallTimer);vid.pause();vid.removeAttribute('src');vid.load();};
       players.set(f,setVersion);setVersion(false);
       const strip=el('details','strip'),summary=el('summary','','Frame-by-frame comparison · 3 rows × 13 instants'),scroll=el('div','scroll');
       strip.open=true;
@@ -113,6 +113,7 @@
       content.append(el('p','finding',r.note));
       if(r.sourceSplit){const source=r.sourceSplit;content.append(el('p','caption',source==='train'||source==='training'?'Source trajectory used during continued training; shown here to explain the action construction.':source==='held-out trajectory'?'Source trajectory held out from this continued-training dataset.':source));}
       if(r.limitations)content.append(el('p','caption',Array.isArray(r.limitations)?r.limitations.join(' '):r.limitations));
+      window.ROBOTUTOR_EVIDENCE_UI?.append(content,{task,family:f,case:r});
     }
     select.onchange=()=>update(true);prev.onclick=()=>{select.selectedIndex--;update(true)};next.onclick=()=>{select.selectedIndex++;update(true)};update();return card;
   }
