@@ -1,0 +1,10 @@
+.evidence-rejected-comparison{margin:20px 0 22px;padding-top:16px;border-top:1px solid var(--line)}
+.evidence-rejected-title{font-size:1.05rem;line-height:1.35;letter-spacing:-.01em;margin:0 0 6px;color:var(--ink)}
+.evidence-rejected-comparison .player video{margin:0;max-height:78vh}
+.evidence-rejected-comparison .evidence-downloads{gap:8px 16px}
+.evidence-rejected-comparison .strip img{border-radius:0;max-width:none}
+.evidence-rejected-feedback{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.evidence-handback-compact{margin-top:16px;padding-top:12px}
+.evidence-handback-extra>.evidence-handback-immediate{border-top:0;margin-top:10px;padding-top:5px}
+.handback-invideo-note{margin:8px 0 10px}
+@media(max-width:650px){.evidence-rejected-comparison .player video{max-height:none}.evidence-rejected-comparison .evidence-downloads{font-size:.82rem;gap:7px 12px}}

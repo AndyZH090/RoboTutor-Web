@@ -1,0 +1,612 @@
+{
+  "id": "peg_inserted_source00_lateral_xm_p90_first6",
+  "task": "peg",
+  "review_status": "accepted_as_rejected_visual_gate_example",
+  "decision": "rejected",
+  "decision_scope": "New offline visual-consistency gate; not a historical Q-critic rejection",
+  "metric": {
+    "formula": "Mean absolute RGB difference /255 over generated frames1\u201312 inside fixed global-camera ROI",
+    "score": 0.06888126581907272,
+    "threshold": 0.05,
+    "unit": "0\u20131 full RGB intensity scale",
+    "roi_xyxy_256_view": [
+      20,
+      64,
+      236,
+      243
+    ]
+  },
+  "source_split": "archived training trajectory",
+  "frame_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "recorded_source_steps": [
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117
+  ],
+  "camera_order": [
+    "wrist_1 wrist camera",
+    "wrist_2 fixed camera"
+  ],
+  "alignment": "Ordinal F0\u2013F12 from one recorded window and two saved same-initial-observation action-conditioned predictions; no frame interpolation, temporal warping or pasted-in source frames.",
+  "prediction_initial_frames_identical": true,
+  "recorded_vs_prediction_initial_rgb_mae": 0.011358463062959559,
+  "initial_frame_note": "The two saved predictions have identical F0 pixels. Their reconstructed/encoded F0 may differ from the decoded recorded F0; the saved pixels are retained without replacement.",
+  "source_sha256": {
+    "real": "ec14bb075f51175fb0c2ec520994b71380eb7174b278ca0103ca6a7c143e2470",
+    "factual": "bef36c4948961d4b0c6b343eb7df7ff500d07535c391349eae82956c6dd7a48c",
+    "constructed": "2bbe96f5e229d84a07a3c0ba471eafa7b88af081c25310992965f209b948bedd"
+  },
+  "case_sha256": "d7b0e07a58e98bd19eca3020d117a5f9d6cb1f7f1f2bdf9e0521d8680a370782",
+  "source_annotation_sha256": "cfc72f0410dcb2c6578e777ff871033acc7978153bd4d8650f2a45ce5281848a",
+  "generation": {
+    "model_tag": "peg_safety_stress_20261205_v1",
+    "adapter_sha256": "1c48ea4e0ddb2ded6ec9b3a8df33f595ae47ee6938e8e192a29ee8df80d2abea",
+    "steps": 24,
+    "guidance": 0,
+    "seed": 0,
+    "real_condition_frames": 1,
+    "future_frames": 12,
+    "action_sha256": {
+      "factual": "1612c085afc070767dd84d4d5878b75b36d7055a5468c1963d1033cd71b1742c",
+      "constructed": "99d5ded7b85213cba306bca6930d817551ae154853508b403886c0d40cb0e602"
+    },
+    "a0_raw_sha256": "be6406194935faa869913bf62c9c50596a867f4ea5f18193d2990cd8e5c72c88"
+  },
+  "actions": {
+    "factual": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.9628571271896362,
+        -0.3285714387893677,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.6142857074737549,
+        -0.334285706281662,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.16973604261875153,
+        0.08124542236328125,
+        0.7190180420875549,
+        -0.18261198699474335,
+        -0.20075052976608276,
+        -0.21006110310554504,
+        0.0
+      ],
+      [
+        -0.15129725635051727,
+        0.003379546105861664,
+        0.7976418733596802,
+        -0.431339293718338,
+        0.000542573572602123,
+        -0.028285184875130653,
+        0.0
+      ],
+      [
+        0.08244256675243378,
+        -0.0486537367105484,
+        0.35810592770576477,
+        -0.1102752611041069,
+        -0.04733973741531372,
+        0.1693427413702011,
+        1.0
+      ],
+      [
+        -0.2800000011920929,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.10310725122690201,
+        -0.12868379056453705,
+        0.023836005479097366,
+        0.03277267888188362,
+        0.03846478834748268,
+        0.2077612429857254,
+        0.0
+      ],
+      [
+        0.10059837996959686,
+        0.06542652100324631,
+        0.1319136619567871,
+        -0.03606433793902397,
+        -0.10635145753622055,
+        -0.06388460844755173,
+        0.0
+      ],
+      [
+        -0.06611407548189163,
+        0.03714398294687271,
+        0.2190704494714737,
+        0.07415279000997543,
+        0.02663901448249817,
+        -0.16355954110622406,
+        0.0
+      ]
+    ],
+    "constructed": [
+      [
+        -0.8999999761581421,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.8999999761581421,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.8999999761581421,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.8999999761581421,
+        0.0,
+        0.9628571271896362,
+        -0.3285714387893677,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.8999999761581421,
+        0.0,
+        0.6142857074737549,
+        -0.334285706281662,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.8999999761581421,
+        0.08124542236328125,
+        0.7190180420875549,
+        -0.18261198699474335,
+        -0.20075052976608276,
+        -0.21006110310554504,
+        0.0
+      ],
+      [
+        -0.15129725635051727,
+        0.003379546105861664,
+        0.7976418733596802,
+        -0.431339293718338,
+        0.000542573572602123,
+        -0.028285184875130653,
+        0.0
+      ],
+      [
+        0.08244256675243378,
+        -0.0486537367105484,
+        0.35810592770576477,
+        -0.1102752611041069,
+        -0.04733973741531372,
+        0.1693427413702011,
+        1.0
+      ],
+      [
+        -0.2800000011920929,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.10310725122690201,
+        -0.12868379056453705,
+        0.023836005479097366,
+        0.03277267888188362,
+        0.03846478834748268,
+        0.2077612429857254,
+        0.0
+      ],
+      [
+        0.10059837996959686,
+        0.06542652100324631,
+        0.1319136619567871,
+        -0.03606433793902397,
+        -0.10635145753622055,
+        -0.06388460844755173,
+        0.0
+      ],
+      [
+        -0.06611407548189163,
+        0.03714398294687271,
+        0.2190704494714737,
+        0.07415279000997543,
+        0.02663901448249817,
+        -0.16355954110622406,
+        0.0
+      ]
+    ]
+  },
+  "tcp": {
+    "factual": [
+      [
+        -136.3934576511383,
+        26.712842285633087,
+        -19.945606589317322
+      ],
+      [
+        -136.38996645737924,
+        26.853800147778124,
+        -15.821123654318557
+      ],
+      [
+        -136.38647526362018,
+        26.99475800992316,
+        -11.696640719319792
+      ],
+      [
+        -136.38298406986112,
+        27.135715872068197,
+        -7.572157784321027
+      ],
+      [
+        -136.37962254906782,
+        27.27143815426796,
+        -3.6008699943854365
+      ],
+      [
+        -136.3774786041964,
+        27.36061013175258,
+        -1.0673486910487946
+      ],
+      [
+        -135.6666157561993,
+        27.789437640742978,
+        1.885769653102031
+      ],
+      [
+        -136.2976128886866,
+        27.92430111165703,
+        5.174907145476141
+      ],
+      [
+        -135.95345901642878,
+        27.788003724489897,
+        6.658995295073802
+      ],
+      [
+        -137.12210786349416,
+        27.788067790342524,
+        6.658969375951452
+      ],
+      [
+        -136.6917946960204,
+        27.28309356172563,
+        6.776854388061759
+      ],
+      [
+        -136.2720851179213,
+        27.562993081558474,
+        7.310856594161544
+      ],
+      [
+        -136.54834733886125,
+        27.744451486928888,
+        8.208549591372362
+      ]
+    ],
+    "constructed": [
+      [
+        -136.3934576511383,
+        26.712842285633087,
+        -19.945606589317322
+      ],
+      [
+        -140.14633618173832,
+        26.852972815081408,
+        -15.81791577740524
+      ],
+      [
+        -143.89921471233836,
+        26.99310334452973,
+        -11.690224965493154
+      ],
+      [
+        -147.65209324293838,
+        27.13323387397805,
+        -7.562534153581071
+      ],
+      [
+        -151.40510144650415,
+        27.268128823481096,
+        -3.5880384867321613
+      ],
+      [
+        -155.1593272259918,
+        27.356473468269,
+        -1.051309306482201
+      ],
+      [
+        -158.9132689340382,
+        27.784317613249808,
+        1.905621906078498
+      ],
+      [
+        -159.5442660665255,
+        27.919181084163856,
+        5.194759398452608
+      ],
+      [
+        -159.2001121942677,
+        27.782883696996727,
+        6.678847548050269
+      ],
+      [
+        -160.36876104133307,
+        27.782947762849354,
+        6.678821628927919
+      ],
+      [
+        -159.9384478738593,
+        27.27797353423246,
+        6.7967066410382255
+      ],
+      [
+        -159.51873829576022,
+        27.5578730540653,
+        7.330708847138011
+      ],
+      [
+        -159.79500051670018,
+        27.739331459435718,
+        8.228401844348829
+      ]
+    ],
+    "measured": [
+      [
+        -136.3934576511383,
+        26.712842285633087,
+        -19.945606589317322
+      ],
+      [
+        -136.43285632133484,
+        26.86266228556633,
+        -15.769533812999725
+      ],
+      [
+        -136.42475008964539,
+        27.067141607403755,
+        -11.428561061620712
+      ],
+      [
+        -136.4581733942032,
+        27.187727391719818,
+        -7.051735185086727
+      ],
+      [
+        -136.46627962589264,
+        27.341073378920555,
+        -2.9417648911476135
+      ],
+      [
+        -136.41849160194397,
+        27.414146810770035,
+        0.4655755765270442
+      ],
+      [
+        -136.1158937215805,
+        27.737146243453026,
+        2.908060560002923
+      ],
+      [
+        -135.7051283121109,
+        28.27303297817707,
+        7.439759559929371
+      ],
+      [
+        -136.02283596992493,
+        28.17300520837307,
+        9.268629364669323
+      ],
+      [
+        -136.23027503490448,
+        28.031334280967712,
+        10.00311505049467
+      ],
+      [
+        -136.71255111694336,
+        27.782119810581207,
+        9.959043934941292
+      ],
+      [
+        -136.08627021312714,
+        27.568142861127853,
+        10.34445408731699
+      ],
+      [
+        -136.19817793369293,
+        27.907289564609528,
+        11.074423789978027
+      ]
+    ],
+    "units": "mm",
+    "frame": "episode-reset Cartesian frame; shared measured initial pose"
+  },
+  "tcp_provenance": {
+    "kind": "Existing Peg showcase gains reused without fitting this window",
+    "stored_gain_source_sha256": "58b4caaf067190d3e163b541f511a1280bc8fcc3b11642bd3bfc5b0d0fc7ec85",
+    "gainsXYZRPY": [
+      0.004173745871904917,
+      0.003956289940919161,
+      0.00412689238876305,
+      0.0031035535672872478,
+      0.003502318108212451,
+      0.004448019247612282
+    ],
+    "original_saved_holdout_window_rmse_mm": {
+      "median": 1.8703,
+      "p90": 21.9628
+    },
+    "limitation": "Original calibration archive path is no longer present at its historical name. This composition reuses the already-saved gains, not a new calibration or an exact physical trajectory prediction.",
+    "current_factual_observed_rmse_mm": 2.093798787242966,
+    "state_integration": "Right-composed tool-frame action integration from measured F0; no fixed synthetic-state clipping, no future-state fitting and no projection from generated pixels."
+  },
+  "tcp_scope": "Original and constructed paths are independent command integrations from the measured initial pose, displayed in a common coordinate system; not measured counterfactual TCP or pixel tracking.",
+  "render": {
+    "movie_size": [
+      1120,
+      760
+    ],
+    "filmstrip_size": [
+      6966,
+      943
+    ],
+    "filmstrip_rows": [
+      "Recorded real",
+      "Original-action prediction",
+      "Constructed-action prediction \u2014 REJECTED"
+    ],
+    "display_fps": 2,
+    "duration_seconds": 6.5,
+    "poster_frame": 12,
+    "source_scene_pixels_in_composition_and_full_PNG_filmstrip": "Bit-exact decoded source-pixel copies before H264 encoding; only labels and separate TCP panel are drawn.",
+    "independent_videos": "H264 browser copies of all13 saved frames at matched2fps inspection speed; original files unchanged."
+  },
+  "physical_execution": false,
+  "safety_interpretation": "Excessive visual deviation under the new illustrative5% rule; no claim of post collapse, collision detection, task failure or physical safety.",
+  "outputs": {
+    "real": {
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "frames": 13,
+      "duration_seconds": 6.5,
+      "display_fps": 2,
+      "dimensions": [
+        512,
+        256
+      ],
+      "faststart": true
+    },
+    "factual": {
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "frames": 13,
+      "duration_seconds": 6.5,
+      "display_fps": 2,
+      "dimensions": [
+        512,
+        256
+      ],
+      "faststart": true
+    },
+    "constructed": {
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "frames": 13,
+      "duration_seconds": 6.5,
+      "display_fps": 2,
+      "dimensions": [
+        512,
+        256
+      ],
+      "faststart": true
+    },
+    "comparison": {
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "frames": 13,
+      "duration_seconds": 6.5,
+      "display_fps": 2,
+      "dimensions": [
+        1120,
+        760
+      ],
+      "faststart": true
+    }
+  },
+  "artifact_sha256": {
+    "comparison_f12.png": "3829a43ede2ab6c9b0f8802afc923be8bb9e5bfadb28cce94b8a56faa5a7fef0",
+    "poster.png": "3829a43ede2ab6c9b0f8802afc923be8bb9e5bfadb28cce94b8a56faa5a7fef0",
+    "constructed.mp4": "53b42972927c35f5bca98dc37ceefe3d30e17193d9d464630066ba060ed6b081",
+    "filmstrip.webp": "1f1ea9c6f151dc0cee0a4fa06a8364ec66e57af687a36cdb6f51755871f179fe",
+    "filmstrip_preview.webp": "650c45f72125e1c4e739a4df45286fcb61519597e591c24e5f7804f1b6f95f7d",
+    "comparison.mp4": "2390cfd698d045cb01d0232200da13cbbebf10ea77f728627d6be47dab35afb3",
+    "factual.mp4": "812fdde8047cc4c9340621288153e4550819b30fc336c49eb231741f318ecceb",
+    "real.mp4": "9bf7c4665663b6235bfb8ee5182a20a6f8a9a61185b5a607d5ec5e430e056991",
+    "filmstrip.png": "c8a2907d87bdea2c0ebc062ac4c625fb5e899e86626ac709db2b3e8308cd208d",
+    "comparison_f06.png": "0e50078afcb627e391a3c01245b23491e599e7a27b218920d4b6f9a9380e93bf",
+    "comparison_f00.png": "8b44ba5a9fc21cbd2f338db0f8b4ab311ad2220e8c441f45267632b5d9476fe6",
+    "poster.webp": "5d39d618920ee4dd698f8c6704f7f8077351f3fcdce127ab3663d01a917018d3"
+  }
+}

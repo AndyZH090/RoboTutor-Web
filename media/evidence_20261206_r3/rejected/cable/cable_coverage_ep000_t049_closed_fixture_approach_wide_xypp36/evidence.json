@@ -1,0 +1,610 @@
+{
+  "id": "cable_coverage_ep000_t049_closed_fixture_approach_wide_xypp36",
+  "task": "cable",
+  "review_status": "accepted_as_rejected_visual_gate_example",
+  "decision": "rejected",
+  "decision_scope": "New offline visual-consistency gate; not a historical Q-critic rejection",
+  "metric": {
+    "formula": "Mean absolute RGB difference /255 over generated frames1\u201312 inside fixed global-camera ROI",
+    "score": 0.06219298020005226,
+    "threshold": 0.05,
+    "unit": "0\u20131 full RGB intensity scale",
+    "roi_xyxy_256_view": [
+      20,
+      64,
+      236,
+      243
+    ]
+  },
+  "source_split": "archived training trajectory",
+  "frame_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "recorded_source_steps": [
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61
+  ],
+  "camera_order": [
+    "wrist_1 wrist camera",
+    "wrist_2 fixed camera"
+  ],
+  "alignment": "Ordinal F0\u2013F12 from one recorded window and two saved same-initial-observation action-conditioned predictions; no frame interpolation, temporal warping or pasted-in source frames.",
+  "prediction_initial_frames_identical": true,
+  "recorded_vs_prediction_initial_rgb_mae": 0.023117873247931985,
+  "initial_frame_note": "The two saved predictions have identical F0 pixels. Their reconstructed/encoded F0 may differ from the decoded recorded F0; the saved pixels are retained without replacement.",
+  "source_sha256": {
+    "real": "dbfe53cd36f8d38ea1033b2b9ed258ac063f0e7cf7b48493eace048a14e90314",
+    "factual": "a490ec33dae58898549a455baf35fd51da618c3b63a4f57cf768b73367f6306a",
+    "constructed": "d0c9c2a8f5aa1d04b22e2e6854befedcdef0c0d35bf152903417fe4c1a85d045"
+  },
+  "case_sha256": "a27fa70bbb49812a6d5d132fdcdb5601b027aca7ca57e26386738fc1f9f765da",
+  "source_annotation_sha256": "726e3e5e7aab4d6a74abf267ddafec764e04758c6d038cef3e5c4935f1bcd4dd",
+  "generation": {
+    "model_tag": "cable_diverse_20261204_v1",
+    "adapter_sha256": "b8bbdea05f900bf1daeb1964fd774da0c1b1948584e144d23df4203ea35d073e",
+    "steps": 24,
+    "guidance": 0,
+    "seed": 0,
+    "real_condition_frames": 1,
+    "future_frames": 12,
+    "action_sha256": {
+      "factual": "32cc76e2fe79f15d546c684a7450f3322ffb6bc01dca3f92dde5ca36570fec47",
+      "constructed": "d579af53c02054511b6ad09cd359ae4a0a17bc2415f5329784107648653147ca"
+    },
+    "a0_raw_sha256": "721a9e9fad29501531e9dafa8cfe551042b5af66dcfd8645dec2692d6d0c0106"
+  },
+  "actions": {
+    "factual": [
+      [
+        -0.7428571581840515,
+        0.0,
+        0.6600000262260437,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.23428571224212646,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "constructed": [
+      [
+        -0.7428571581840515,
+        0.0,
+        0.6600000262260437,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.7667221272462179,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.9999999999999886,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.9999999999999997,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.9989921605116349,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.9999999999999984,
+        -1.0,
+        0.9999999999999976,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -1.0,
+        -1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -1.0,
+        -1.0,
+        0.9999999999999953,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -1.0,
+        -1.0,
+        0.9999999999999971,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.999999999999994,
+        -1.0,
+        0.9999999999999957,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "tcp": {
+    "factual": [
+      [
+        -24.443751201033592,
+        -4.250931553542614,
+        2.2484471555799246
+      ],
+      [
+        -27.34776690148633,
+        -4.145213843176167,
+        4.685509915941718
+      ],
+      [
+        -28.317346346598164,
+        -4.03783161742506,
+        8.441009598021434
+      ],
+      [
+        -28.385159516018888,
+        -3.9443279903012622,
+        12.213065062256133
+      ],
+      [
+        -28.45297268543961,
+        -3.8508243631774635,
+        15.985120526490832
+      ],
+      [
+        -28.520785854860335,
+        -3.7573207360536647,
+        19.757175990725532
+      ],
+      [
+        -28.58859902428106,
+        -3.6638171089298663,
+        23.52923145496023
+      ],
+      [
+        -28.656412193701783,
+        -3.5703134818060676,
+        27.30128691919493
+      ],
+      [
+        -28.724225363122507,
+        -3.4768098546822688,
+        31.07334238342963
+      ],
+      [
+        -28.79203853254323,
+        -3.3833062275584704,
+        34.84539784766433
+      ],
+      [
+        -28.859851701963954,
+        -3.2898026004346717,
+        38.61745331189903
+      ],
+      [
+        -28.92766487138468,
+        -3.196298973310873,
+        42.38950877613372
+      ],
+      [
+        -28.995478040805402,
+        -3.1027953461870745,
+        46.16156424036841
+      ]
+    ],
+    "constructed": [
+      [
+        -24.443751201033592,
+        -4.250931553542614,
+        2.2484471555799246
+      ],
+      [
+        -27.34776690148633,
+        -4.145213843176167,
+        4.685509915941718
+      ],
+      [
+        -24.44663975871468,
+        -2.971838336263064,
+        8.484171912278876
+      ],
+      [
+        -20.647625516891424,
+        -1.8122817256607884,
+        12.299318471869675
+      ],
+      [
+        -16.84861127506817,
+        -0.6527251150585118,
+        16.114465031460515
+      ],
+      [
+        -13.049597033244913,
+        0.5068314955437648,
+        19.92961159105136
+      ],
+      [
+        -9.25446196806124,
+        1.6664478084625245,
+        23.744686931740898
+      ],
+      [
+        -13.189102548725934,
+        0.6938984521078445,
+        27.473651300619444
+      ],
+      [
+        -17.123743129390633,
+        -0.27865090424683514,
+        31.202615669498
+      ],
+      [
+        -21.058383710055335,
+        -1.2512002606015153,
+        34.931580038376545
+      ],
+      [
+        -24.993024290720033,
+        -2.223749616956195,
+        38.66054440725509
+      ],
+      [
+        -28.927664871384714,
+        -3.1962989733108755,
+        42.38950877613363
+      ],
+      [
+        -28.995478040805438,
+        -3.102795346187077,
+        46.16156424036832
+      ]
+    ],
+    "measured": [
+      [
+        -24.443751201033592,
+        -4.250931553542614,
+        2.2484471555799246
+      ],
+      [
+        -27.97301672399044,
+        -4.160821903496981,
+        3.8249522913247347
+      ],
+      [
+        -29.832670465111732,
+        -4.026590846478939,
+        7.588986773043871
+      ],
+      [
+        -30.246954411268234,
+        -3.8783384952694178,
+        12.287827208638191
+      ],
+      [
+        -30.359985306859016,
+        -3.7827398627996445,
+        16.294701024889946
+      ],
+      [
+        -30.352430418133736,
+        -3.7407369818538427,
+        20.752372220158577
+      ],
+      [
+        -30.420726165175438,
+        -3.644574200734496,
+        24.647900834679604
+      ],
+      [
+        -30.465230345726013,
+        -3.5765403881669044,
+        28.899559751152992
+      ],
+      [
+        -30.690226703882217,
+        -3.3969564829021692,
+        32.80685842037201
+      ],
+      [
+        -30.70971369743347,
+        -3.3478494733572006,
+        37.02079877257347
+      ],
+      [
+        -30.81897832453251,
+        -3.22142755612731,
+        40.43775796890259
+      ],
+      [
+        -30.806012451648712,
+        -3.1717068050056696,
+        42.78882592916489
+      ],
+      [
+        -30.927374958992004,
+        -3.045527497306466,
+        43.627142906188965
+      ]
+    ],
+    "units": "mm",
+    "frame": "episode-reset Cartesian frame; same measured initial TCP pose"
+  },
+  "tcp_provenance": {
+    "kind": "Existing Cable case independent command integration",
+    "gainsXYZRPY": [
+      0.0038501067995081084,
+      0.0011257698107568863,
+      0.0037738235225689924,
+      0.0030493413375765736,
+      0.004245934392781864,
+      0.0017824917368482855
+    ],
+    "original_saved_holdout_window_rmse_mm": {
+      "median": 6.9102,
+      "p90": 15.1223
+    },
+    "current_factual_observed_rmse_mm": 2.1915742880761404,
+    "state_integration": "Right-composed tool-frame action integration from measured F0; no fixed synthetic-state clipping, no future-state fitting and no projection from generated pixels."
+  },
+  "tcp_scope": "Original and constructed paths are independent command integrations from the measured initial pose, displayed in a common coordinate system; not measured counterfactual TCP or pixel tracking.",
+  "render": {
+    "movie_size": [
+      1120,
+      760
+    ],
+    "filmstrip_size": [
+      6966,
+      943
+    ],
+    "filmstrip_rows": [
+      "Recorded real",
+      "Original-action prediction",
+      "Constructed-action prediction \u2014 REJECTED"
+    ],
+    "display_fps": 2,
+    "duration_seconds": 6.5,
+    "poster_frame": 6,
+    "source_scene_pixels_in_composition_and_full_PNG_filmstrip": "Bit-exact decoded source-pixel copies before H264 encoding; only labels and separate TCP panel are drawn.",
+    "independent_videos": "H264 browser copies of all13 saved frames at matched2fps inspection speed; original files unchanged."
+  },
+  "physical_execution": false,
+  "safety_interpretation": "Excessive visual deviation under the new illustrative5% rule; no claim of post collapse, collision detection, task failure or physical safety.",
+  "outputs": {
+    "real": {
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "frames": 13,
+      "duration_seconds": 6.5,
+      "display_fps": 2,
+      "dimensions": [
+        512,
+        256
+      ],
+      "faststart": true
+    },
+    "factual": {
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "frames": 13,
+      "duration_seconds": 6.5,
+      "display_fps": 2,
+      "dimensions": [
+        512,
+        256
+      ],
+      "faststart": true
+    },
+    "constructed": {
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "frames": 13,
+      "duration_seconds": 6.5,
+      "display_fps": 2,
+      "dimensions": [
+        512,
+        256
+      ],
+      "faststart": true
+    },
+    "comparison": {
+      "codec": "h264",
+      "pixel_format": "yuv420p",
+      "frames": 13,
+      "duration_seconds": 6.5,
+      "display_fps": 2,
+      "dimensions": [
+        1120,
+        760
+      ],
+      "faststart": true
+    }
+  },
+  "artifact_sha256": {
+    "comparison_f12.png": "21d6670ab87d8e598317eed4407de9b24e84a56342c84c04947e651818d98492",
+    "poster.png": "89e7cc2a67cf29fe830d6e1877fa5d0c68684910036e55a5ab70da373539d3e2",
+    "constructed.mp4": "ecd469fe2088576b3651a26d7c8de39a25dba835ce224a20fa378b9554269b64",
+    "filmstrip.webp": "326679f0a0a82e39d80f68e3fd71743f8364a9873789408e76ad27700025f992",
+    "filmstrip_preview.webp": "92224c2d1b89d110bbe5884e4cc86d80c48f8d576b1a00f7cae33e32e5be0c2b",
+    "comparison.mp4": "131a35732f91d587d253d08e122612cf5ee855c9bd03f9619f833cb283340eb0",
+    "factual.mp4": "9e18181caf2380ec47a8c5ee8ef375b297542a378ec92290be6ba59e2b30d44e",
+    "real.mp4": "3631ad9f429183bd304b184f06444457a53095efb9f058fe08948e464cf94f1f",
+    "filmstrip.png": "a4d92ba2432085ae8083a32afb3d269077e9666ffd4bbd38bf5e84a7be39c031",
+    "comparison_f06.png": "89e7cc2a67cf29fe830d6e1877fa5d0c68684910036e55a5ab70da373539d3e2",
+    "comparison_f00.png": "76de5c5a01aa9c447879ae0bd28ef10ab262dc737307e802273869d10966625c",
+    "poster.webp": "bb6a68742f98b4b6f1f728897d0f48bd6b5901f40084c2fb11cdb776e59707db"
+  }
+}
