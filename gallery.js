@@ -37,7 +37,7 @@
       const enhanced=handbackMedia[r.id];
       const vid=el('video');vid.controls=true;vid.playsInline=true;vid.preload='metadata';vid.poster=preview.poster||r.poster;vid.src=originalMovie;vid.setAttribute('aria-label',tasks[task]+' · '+text[f][0]+' · '+r.label);
       const fig=el('figure','player');if(enhanced){fig.id='handback-immediate-'+task;fig.dataset.tcpMagnified='true';}fig.append(vid);content.append(fig);
-      if(enhanced)content.append(el('p','caption handback-invideo-note',`At F${enhanced.boundary_frame??2}, the red ring marks handback. The lower-right close-up holds F1–F4 while the image streams continue.`));
+      if(enhanced)content.append(el('p','caption handback-invideo-note',`The full F0–F12 TCP trajectories advance with the video. The red circle marks handback at F${enhanced.boundary_frame??2}.`));
       const tracked=tracks[r.id],status=el('p','caption');status.hidden=true;status.setAttribute('aria-live','polite');content.append(status);
       const feedback=el('p','caption'),message=el('span'),retry=el('button','step','Retry video');feedback.hidden=true;feedback.setAttribute('aria-live','polite');retry.type='button';retry.hidden=true;feedback.append(message,' ',retry);content.append(feedback);
       const links=el('div','media-links');links.append(asset(enhanced?.movie||r.movie,'Download comparison MP4',true));
