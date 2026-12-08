@@ -1,0 +1,226 @@
+(() => {
+  'use strict';
+
+  const catalog = window.ROBOTUTOR_SAFETY_SCREENING;
+  const taskNames = {peg: 'Peg insertion', cable: 'Cable clipping'};
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function download(path, label) {
+    const link = element('a', '', label);
+    link.href = path;
+    link.download = '';
+    return link;
+  }
+
+  function create({task, selectedId, onSelect}) {
+    const allRows = catalog?.tasks?.[task] || [];
+    const rowKind = row => row.kind === 'stage' ? 'stage' : 'matched';
+    const requested = allRows.find(row => row.id === selectedId);
+    let mode = requested ? rowKind(requested) : (allRows.some(row => rowKind(row) === 'stage') ? 'stage' : 'matched');
+    let rows = allRows.filter(row => rowKind(row) === mode);
+    const remembered = {[mode]: selectedId};
+    const card = element('article', 'card safety-card');
+    card.id = 'safety';
+    card.append(
+      element('p', 'kicker', 'Screening / ' + taskNames[task]),
+      element('h3', '', 'Safety filtering'),
+      element('p', 'desc', 'Keep useful trajectory diversity, and screen out large predicted deviations. Compare these outcomes across task stages or within one starting window.')
+    );
+
+    const modes = element('div', 'tabs safety-modes');
+    modes.setAttribute('role', 'group');
+    modes.setAttribute('aria-label', 'Choose the safety comparison');
+    const modeButtons = new Map();
+    for (const [kind, title] of [['stage', 'Across task stages'], ['matched', 'Same starting window']]) {
+      if (!allRows.some(row => rowKind(row) === kind)) continue;
+      const button = element('button', '', title);
+      button.type = 'button';
+      button.dataset.safetyMode = kind;
+      button.setAttribute('aria-pressed', String(kind === mode));
+      modes.append(button);
+      modeButtons.set(kind, button);
+    }
+    card.append(modes);
+    const controls = element('div', 'tools');
+    const label = element('label', '', 'Sample pair');
+    const select = element('select');
+    select.id = 'choice-safety';
+    label.htmlFor = select.id;
+    const previous = element('button', 'step', '←');
+    const next = element('button', 'step', '→');
+    previous.type = next.type = 'button';
+    previous.setAttribute('aria-label', 'Previous screening pair');
+    next.setAttribute('aria-label', 'Next screening pair');
+    function setOptions(identity) {
+      select.replaceChildren();
+      rows.forEach((row, index) => {
+        const option = element('option', '', `${index + 1} / ${rows.length} · ${row.label}`);
+        option.value = row.id;
+        select.append(option);
+      });
+      select.selectedIndex = Math.max(0, rows.findIndex(row => row.id === identity));
+    }
+    setOptions(selectedId);
+    controls.append(label, previous, select, next);
+    card.append(controls);
+    const content = element('div', 'safety-content');
+    card.append(content);
+    let disposeCurrent = () => {};
+
+    function update(remember = false) {
+      disposeCurrent();
+      content.replaceChildren();
+      const row = rows[select.selectedIndex];
+      if (!row) return;
+      card.dataset.case = row.id;
+      card.dataset.comparison = mode;
+      remembered[mode] = row.id;
+      for (const [kind, button] of modeButtons) button.setAttribute('aria-pressed', String(kind === mode));
+      previous.disabled = select.selectedIndex === 0;
+      next.disabled = select.selectedIndex === rows.length - 1;
+      if (remember) onSelect(row.id);
+
+      if (rowKind(row) === 'stage') {
+        const context = element('div', 'safety-stage-context');
+        for (const [outcome, title, stage, explanation] of [
+          ['retained', 'Retained', row.retained_stage, row.retained_explanation],
+          ['rejected', 'Rejected', row.rejected_stage, row.rejected_explanation]
+        ]) {
+          const paragraph = element('p', 'safety-stage-' + outcome);
+          paragraph.append(element('strong', '', title + ' · ' + stage), document.createTextNode(' ' + explanation));
+          context.append(paragraph);
+        }
+        content.append(context);
+        content.append(element('p', 'caption safety-peak-deviation', `Peak TCP deviation from original commands: retained ${row.peak_tcp_deviation_mm.retained.toFixed(1)} mm · rejected ${row.peak_tcp_deviation_mm.rejected.toFixed(1)} mm.`));
+      }
+      const figure = element('figure', 'player safety-player');
+      const video = element('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.src = row.movie;
+      video.poster = row.poster;
+      video.setAttribute('aria-label', `${taskNames[task]} safety filtering, retained above rejected, recorded video and generated video and TCP comparison`);
+      figure.append(video);
+      content.append(figure);
+      content.append(element('p', 'caption safety-grid-reading',
+        rowKind(row) === 'stage'
+          ? 'Top: retained during earlier motion. Bottom: rejected during a later precise interaction. The rows start from different recorded observations; each shows its own recording, generated video and full TCP comparison.'
+          : 'Top row: retained. Bottom row: rejected. Both alternatives share the same recorded window. Each row shows the recorded video, generated video and full TCP comparison.'));
+
+      const scores = element('div', 'safety-scores');
+      scores.append(
+        element('span', 'safety-score safety-kept', `Retained · ${(row.retained_score * 100).toFixed(2)}%`),
+        element('span', 'safety-score safety-rejected', `Rejected · ${(row.rejected_score * 100).toFixed(2)}%`)
+      );
+      content.append(scores);
+      content.append(element('p', 'caption safety-score-reference', `Each image-deviation score uses that row’s original-action prediction (${(row.threshold * 100).toFixed(0)}% threshold).`));
+
+      const feedback = element('p', 'caption safety-feedback');
+      const feedbackText = element('span');
+      const retry = element('button', 'step', 'Retry video');
+      retry.type = 'button';
+      feedback.hidden = true;
+      retry.hidden = true;
+      feedback.setAttribute('aria-live', 'polite');
+      feedback.append(feedbackText, ' ', retry);
+      content.append(feedback);
+      let timer = 0;
+      let disposed = false;
+      function clearFeedback() {
+        clearTimeout(timer);
+        feedback.hidden = true;
+        retry.hidden = true;
+      }
+      function loading() {
+        if (disposed || video.paused) return;
+        clearTimeout(timer);
+        feedback.hidden = false;
+        feedbackText.textContent = 'Loading video…';
+        timer = setTimeout(() => {
+          if (disposed) return;
+          feedbackText.textContent = 'Video is still loading. Retry or use the download below.';
+          retry.hidden = false;
+        }, 8000);
+      }
+      video.addEventListener('waiting', loading);
+      video.addEventListener('stalled', loading);
+      video.addEventListener('playing', clearFeedback);
+      video.addEventListener('canplay', clearFeedback);
+      video.addEventListener('error', () => {
+        if (disposed) return;
+        clearTimeout(timer);
+        feedback.hidden = false;
+        retry.hidden = false;
+        feedbackText.textContent = 'The video could not load. Retry or use the download below.';
+      });
+      retry.addEventListener('click', () => {
+        clearFeedback();
+        video.src = row.movie;
+        video.preload = 'auto';
+        video.load();
+        video.play().catch(() => {
+          if (disposed) return;
+          feedback.hidden = false;
+          retry.hidden = false;
+          feedbackText.textContent = 'Press play to continue.';
+        });
+      });
+
+      const links = element('div', 'media-links safety-downloads');
+      links.append(download(row.movie, 'Download complete comparison MP4'));
+      content.append(links);
+      const sources = element('details', 'safety-source-downloads');
+      sources.append(element('summary', '', 'Download individual videos'));
+      const sourceLinks = element('div', 'media-links');
+      for (const item of row.downloads || []) sourceLinks.append(download(item.path, item.label));
+      sources.append(sourceLinks);
+      content.append(sources);
+
+      const details = element('details', 'safety-method-details');
+      details.append(element('summary', '', 'Filtering rule and evidence'));
+      if (row.source_note) details.append(element('p', 'caption', row.source_note));
+      if (row.evidence_json) details.append(download(row.evidence_json, 'Download pair evidence'));
+      const method = element('div');
+      details.append(method);
+      content.append(details);
+      window.ROBOTUTOR_EVIDENCE_UI?.append(method, {task, family: 'safety', case: row});
+      details.addEventListener('toggle', () => {
+        if (!details.open) for (const player of details.querySelectorAll('video')) player.pause();
+      });
+      if (/^#(visual-consistency|critic-evidence|rejected-comparison)-/.test(location.hash)) details.open = true;
+
+      disposeCurrent = () => {
+        disposed = true;
+        clearTimeout(timer);
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        window.ROBOTUTOR_EVIDENCE_UI?.dispose(method);
+      };
+    }
+
+    for (const [kind, button] of modeButtons) {
+      button.addEventListener('click', () => {
+        if (mode === kind) return;
+        mode = kind;
+        rows = allRows.filter(row => rowKind(row) === mode);
+        setOptions(remembered[mode]);
+        update(true);
+      });
+    }
+    select.addEventListener('change', () => update(true));
+    previous.addEventListener('click', () => { select.selectedIndex--; update(true); });
+    next.addEventListener('click', () => { select.selectedIndex++; update(true); });
+    update();
+    return {element: card, dispose: () => disposeCurrent()};
+  }
+
+  window.ROBOTUTOR_SAFETY_UI = Object.freeze({create});
+})();
