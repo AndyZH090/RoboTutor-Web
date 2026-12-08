@@ -1,0 +1,13 @@
+.safety-card .safety-player video{max-height:none}
+.safety-card .safety-scores{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:12px 0 4px}
+.safety-card .safety-score{font-weight:650;font-size:.88rem;border:1px solid #cddfd3;border-radius:5px;padding:3px 9px;font-variant-numeric:tabular-nums}
+.safety-card .safety-kept{color:#21674b;background:#f2f8f3}
+.safety-card .safety-rejected{color:#a24d2e;background:#fcf5f1;border-color:#ead3c8}
+.safety-card .safety-score-reference{margin:7px 0 13px;max-width:90ch}
+.safety-card .safety-source-downloads,.safety-card .safety-method-details{margin-top:14px}
+.safety-card summary{color:var(--green);font-weight:620}
+.safety-card .safety-source-downloads .media-links{margin-top:8px;gap:9px 20px}
+.safety-card .safety-method-details{border-top:1px solid var(--line);padding-top:12px}
+.safety-card .safety-method-details>.evidence-section{margin-top:10px}
+.safety-card .safety-feedback{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:650px){.safety-card .tools{display:grid;grid-template-columns:36px minmax(0,1fr) 36px}.safety-card .tools label{grid-column:1/-1}.safety-card .tools select{min-width:0;width:100%}.safety-card .tools .step{padding-inline:5px}.safety-card .safety-scores{gap:6px 9px}.safety-card .safety-score{font-size:.83rem}.safety-card .safety-downloads{font-size:.85rem}}

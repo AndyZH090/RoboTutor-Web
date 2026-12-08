@@ -6,6 +6,7 @@
   const playbackFiles=window.ROBOTUTOR_PLAYBACK||{},previews=window.ROBOTUTOR_PREVIEWS||{};
   const handbackMedia=window.ROBOTUTOR_MEDIA_REV3?.handback?.cases||{};
   let showTrails=false;
+  let safetyPlayer=null;
   const fns=['coverage','earlier','handback'], tasks={peg:'Peg insertion',cable:'Cable clipping'};
   const text={
     coverage:['Correction augmentation','Follow the same local start and destination, but take a different path in between. The two command traces should open up mid-window, then meet at frame 12.'],
@@ -15,7 +16,7 @@
   let task=Object.hasOwn(tasks,params.get('task'))?params.get('task'):'peg';
   const aliases={cable_handback_raw054_ee6d358a:'cable_handback_ee6d358ada12_bridge4',cable_handback_t44_5b5b10e2_vis4:'cable_handback_5b5b10e250e6_bridge4',cable_handback_t24_10f058c7_carry5:'cable_handback_10f058c7b121_bridge4'};
   const state={peg:{coverage:'peg_coverage_t71_f39c97e9',handback:'peg_handback_t107_a7368127'},cable:{coverage:"cable_coverage_ep000_t044_closed_lateral_to_fixture_wide_xzpp36",earlier:"cable_earlier_ep009_t038_closed_lateral_correction_early_r12s3j10",handback:"cable_handback_ep010_t027_closed_diagonal_release_bridge4_extend"}};
-  if(fns.includes(params.get('family'))){const requested=params.get('segment');state[task][params.get('family')]=aliases[requested]||requested;}
+  if([...fns,'safety'].includes(params.get('family'))){const requested=params.get('segment');state[task][params.get('family')]=aliases[requested]||requested;}
   const peek=data.peg.earlier[0];if(peek){const anchor=document.getElementById('peek-link');anchor.href='?task=peg&family=earlier&segment='+encodeURIComponent(peek.id)+'#earlier';document.getElementById('peek-note').append(' '+peek.note);}
   const el=(tag,cl,content)=>{const n=document.createElement(tag);if(cl)n.className=cl;if(content!=null)n.textContent=content;return n};
   function asset(a,label,download=false){const n=el('a','',label);n.href=a;if(download)n.download='';else{n.target='_blank';n.rel='noopener'}return n;}
@@ -120,8 +121,13 @@
     }
     select.onchange=()=>update(true);prev.onclick=()=>{select.selectedIndex--;update(true)};next.onclick=()=>{select.selectedIndex++;update(true)};update();return card;
   }
-  function show(){for(const player of players.values())player.dispose();players.clear();root.replaceChildren();const d=data[task];fns.forEach(f=>root.append(block(f,d[f])));
-    document.querySelectorAll('[data-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.task===task)));document.getElementById('count').textContent=fns.reduce((n,f)=>n+d[f].length,0)+' matched video comparisons · '+tasks[task];}
+  function show(){for(const player of players.values())player.dispose();players.clear();safetyPlayer?.dispose();root.replaceChildren();const d=data[task];fns.forEach(f=>root.append(block(f,d[f])));
+    safetyPlayer=window.ROBOTUTOR_SAFETY_UI.create({task,selectedId:state[task].safety,onSelect(id){
+      state[task].safety=id;
+      const url=new URL(location.href);url.searchParams.set('task',task);url.searchParams.set('family','safety');url.searchParams.set('segment',id);url.hash='safety';history.replaceState(null,'',url);
+    }});
+    root.append(safetyPlayer.element);
+    document.querySelectorAll('[data-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.task===task)));document.getElementById('count').textContent=fns.reduce((n,f)=>n+d[f].length,0)+' practice comparisons + '+window.ROBOTUTOR_SAFETY_SCREENING.tasks[task].length+' screening pairs · '+tasks[task];}
   document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{if(task===b.dataset.task)return;task=b.dataset.task;const u=new URL(location.href);u.search='?task='+task;u.hash='gallery';history.replaceState(null,'',u);show()});show();
   document.getElementById('toggle-trails').onclick=()=>{
     showTrails=!showTrails;
@@ -129,5 +135,5 @@
     document.getElementById('trail-legend').hidden=!showTrails;
     for(const change of players.values())change(true);
   };
-  if(fns.includes(location.hash.slice(1)))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
+  if([...fns,'safety'].includes(location.hash.slice(1)))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}));
 })();
