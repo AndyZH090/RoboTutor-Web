@@ -1,0 +1,1 @@
+window.ROBOTUTOR_ENDPOINT_VALIDATION = {"audit_file": "figures/endpoint_constraints_20261208/endpoint_verification.json", "peg": {"prepared_figure": "figures/endpoint_constraints_20261208/shared_endpoints.png", "prepared_candidate": "figures/endpoint_constraints_20261208/prepared_actions.json"}, "cable": {"verified": true, "pairs": 5}};

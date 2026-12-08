@@ -1,0 +1,9 @@
+.endpoint-checked,.endpoint-pending{margin:16px 0;padding:12px 15px;border-left:3px solid #3e8b65;background:#f3f8f4;font-size:.92rem}
+.endpoint-checked p,.endpoint-pending p{margin:5px 0 8px}
+.endpoint-pending{border-color:#b9894b;background:#faf6ee}
+.endpoint-figure{max-width:900px;margin:18px auto}
+.endpoint-figure img{display:block;width:100%;height:auto}
+.endpoint-archive{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.endpoint-archive>summary{font-weight:650}
+.endpoint-archive-note{padding:12px 15px;background:#faf6ee;border-left:3px solid #b9894b;font-size:.9rem}
+.endpoint-archived-card{margin-bottom:0}

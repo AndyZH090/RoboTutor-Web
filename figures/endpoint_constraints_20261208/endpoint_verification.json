@@ -1,0 +1,218 @@
+{
+  "tolerance_mm": 0.01,
+  "scope": "Command-derived TCP start/end relative to original commands; predicted image endpoints are not equated with commanded TCP.",
+  "checks": [
+    {
+      "pair_id": "peg_engaged_source00",
+      "task": "peg",
+      "role": "retained",
+      "case_id": "peg_inserted_source00_lateral_yp_p90_first6",
+      "start_error_mm": 0.0,
+      "end_error_mm": 21.04252848031845,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": false
+    },
+    {
+      "pair_id": "peg_engaged_source00",
+      "task": "peg",
+      "role": "rejected",
+      "case_id": "peg_inserted_source00_lateral_xm_p90_first6",
+      "start_error_mm": 0.0,
+      "end_error_mm": 23.246662218420926,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": false
+    },
+    {
+      "pair_id": "peg_engaged_source02",
+      "task": "peg",
+      "role": "retained",
+      "case_id": "peg_inserted_source02_lateral_yp_p90_first6",
+      "start_error_mm": 0.0,
+      "end_error_mm": 20.628165771482887,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": false
+    },
+    {
+      "pair_id": "peg_engaged_source02",
+      "task": "peg",
+      "role": "rejected",
+      "case_id": "peg_inserted_source02_lateral_xm_p90_first6",
+      "start_error_mm": 0.0,
+      "end_error_mm": 24.309465892326998,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": false
+    },
+    {
+      "pair_id": "cable_vertical_transport",
+      "task": "cable",
+      "role": "retained",
+      "case_id": "cable_coverage_ep000_t021_closed_vertical_transport_wide_xypm36",
+      "start_error_mm": 0.0,
+      "end_error_mm": 2.0818966573341653e-12,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "cable_vertical_transport",
+      "task": "cable",
+      "role": "rejected",
+      "case_id": "cable_coverage_ep000_t021_closed_vertical_transport_cov_left36",
+      "start_error_mm": 0.0,
+      "end_error_mm": 1.522732478822438e-11,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "cable_lateral_approach",
+      "task": "cable",
+      "role": "retained",
+      "case_id": "cable_coverage_ep000_t044_closed_lateral_to_fixture_cov_up36",
+      "start_error_mm": 0.0,
+      "end_error_mm": 3.580361673049448e-15,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "cable_lateral_approach",
+      "task": "cable",
+      "role": "rejected",
+      "case_id": "cable_coverage_ep000_t044_closed_lateral_to_fixture_wide_xzpp36",
+      "start_error_mm": 0.0,
+      "end_error_mm": 2.4717263797701393e-12,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "cable_fixture_approach",
+      "task": "cable",
+      "role": "retained",
+      "case_id": "cable_coverage_ep000_t049_closed_fixture_approach_cov_left28",
+      "start_error_mm": 0.0,
+      "end_error_mm": 7.468666929037733e-13,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "cable_fixture_approach",
+      "task": "cable",
+      "role": "rejected",
+      "case_id": "cable_coverage_ep000_t049_closed_fixture_approach_wide_xypp36",
+      "start_error_mm": 0.0,
+      "end_error_mm": 9.900301382973688e-14,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "peg_transport_vs_engaged_a",
+      "task": "peg",
+      "role": "retained",
+      "case_id": "peg_coverage_t45_dffd7ed8",
+      "start_error_mm": 0.0,
+      "end_error_mm": 0.0,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "peg_transport_vs_engaged_a",
+      "task": "peg",
+      "role": "rejected",
+      "case_id": "peg_inserted_source00_lateral_xm_p90_first6",
+      "start_error_mm": 0.0,
+      "end_error_mm": 23.246662218420926,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": false
+    },
+    {
+      "pair_id": "peg_transport_vs_engaged_b",
+      "task": "peg",
+      "role": "retained",
+      "case_id": "peg_coverage_t57_b5726a0a",
+      "start_error_mm": 0.0,
+      "end_error_mm": 0.0,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "peg_transport_vs_engaged_b",
+      "task": "peg",
+      "role": "rejected",
+      "case_id": "peg_inserted_source00_lateral_xp_p90_first6",
+      "start_error_mm": 0.0,
+      "end_error_mm": 21.829792004033884,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": false
+    },
+    {
+      "pair_id": "peg_transport_vs_engaged_c",
+      "task": "peg",
+      "role": "retained",
+      "case_id": "peg_coverage_t71_f39c97e9",
+      "start_error_mm": 0.0,
+      "end_error_mm": 0.0,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "peg_transport_vs_engaged_c",
+      "task": "peg",
+      "role": "rejected",
+      "case_id": "peg_inserted_source02_lateral_xm_p90_first6",
+      "start_error_mm": 0.0,
+      "end_error_mm": 24.309465892326998,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": false
+    },
+    {
+      "pair_id": "cable_transport_vs_final_approach",
+      "task": "cable",
+      "role": "retained",
+      "case_id": "cable_coverage_ep000_t021_closed_vertical_transport_wide_xypm36",
+      "start_error_mm": 0.0,
+      "end_error_mm": 2.0818966573341653e-12,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "cable_transport_vs_final_approach",
+      "task": "cable",
+      "role": "rejected",
+      "case_id": "cable_coverage_ep000_t049_closed_fixture_approach_wide_xypp36",
+      "start_error_mm": 0.0,
+      "end_error_mm": 9.900301382973688e-14,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "cable_transport_turn_vs_alignment",
+      "task": "cable",
+      "role": "retained",
+      "case_id": "cable_coverage_ep000_t026_closed_transport_turn_wide_xymp36",
+      "start_error_mm": 0.0,
+      "end_error_mm": 3.918108170651907e-12,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    },
+    {
+      "pair_id": "cable_transport_turn_vs_alignment",
+      "task": "cable",
+      "role": "rejected",
+      "case_id": "cable_coverage_ep000_t044_closed_lateral_to_fixture_wide_xzpp36",
+      "start_error_mm": 0.0,
+      "end_error_mm": 2.4717263797701393e-12,
+      "rotation_and_gripper_unchanged": true,
+      "endpoint_constraint_passed": true
+    }
+  ],
+  "cable_independent_integration_audit_sha256": "70fe4ac15962a54f873c24f9249fdd99675e1ce5ae1ced18c67e7e24d2500f17",
+  "source_selection_sha256": {
+    "showcase_20261208_safety_section": "d41f293a60f89082d0bfbe06ba0f564e699a35ed0105245fcdc04d395703cf9b",
+    "showcase_20261208_stage_filtering": "de312ae12032f6d06b8e90ed973f933fb6bd70450fa0d37d3a79fae83d43b42b"
+  },
+  "peg_previous_pairs": "All five previous Peg comparison pairs contain at least one endpoint-changing action sequence and are archived.",
+  "peg_search_result": "No cached paired Peg prediction was found that both preserves the command endpoints and is rejected by the unchanged 5% original-action-reference image screen.",
+  "new_peg_actions": {
+    "status": "Prepared on CPU only; no model inference or robot execution.",
+    "candidate": "figures/endpoint_constraints_20261208/prepared_actions.json"
+  },
+  "existing_media_modified": false
+}

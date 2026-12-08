@@ -1,0 +1,3160 @@
+{
+  "schema_version": 1,
+  "peg": {
+    "schema_version": 1,
+    "created_utc": "2026-12-08T11:48:44.448738+00:00",
+    "task": "peg",
+    "labels": {
+      "coverage": "Correction augmentation",
+      "errorbook": "Earlier correction",
+      "handback": "Handback"
+    },
+    "primary_unit": "Published generated 12-transition clips, unique sample_id. One clip contributes one count.",
+    "scope": "All preserved admission records generated before the latest timestamped learner activity in the two recorded training runs. Includes beyond40min; resume gaps use recorded clock offsets.",
+    "runs": [
+      {
+        "seed": 42,
+        "run_name": "robotutor_peg_insertion_success_seed42",
+        "training_minutes_observed": 46.70471192995707,
+        "boundary": {
+          "kind": "latest timestamped learner Q-probe or BC update",
+          "unix": 1794909582.2908099,
+          "last_heartbeat_training_minutes": 46.50015590550999,
+          "last_heartbeat_learner_step": 12192,
+          "last_admission_unix": 1794909519.2147326,
+          "post_boundary_admissions": 0
+        },
+        "generated": {
+          "clips": 92,
+          "transitions": 1104,
+          "clips_by_track": {
+            "coverage": 46,
+            "errorbook": 23,
+            "handback": 23
+          },
+          "percent_by_track": {
+            "coverage": 50.0,
+            "errorbook": 25.0,
+            "handback": 25.0
+          }
+        },
+        "published": {
+          "clips": 92,
+          "transitions": 1104,
+          "clips_by_track": {
+            "coverage": 46,
+            "errorbook": 23,
+            "handback": 23
+          },
+          "percent_by_track": {
+            "coverage": 50.0,
+            "errorbook": 25.0,
+            "handback": 25.0
+          }
+        },
+        "forty_minute_checkpoint": {
+          "cutoff_saved_at_unix": 1794909180.1533425,
+          "learner_step": 10293,
+          "clips": 76,
+          "transitions": 912,
+          "clips_by_track": {
+            "coverage": 38,
+            "errorbook": 19,
+            "handback": 19
+          },
+          "percent_by_track": {
+            "coverage": 50.0,
+            "errorbook": 25.0,
+            "handback": 25.0
+          }
+        },
+        "bins_5min": [
+          {
+            "start_minute": 0,
+            "end_minute": 5,
+            "clips": 3,
+            "transitions": 36,
+            "clips_by_track": {
+              "coverage": 2,
+              "errorbook": 1,
+              "handback": 0
+            },
+            "percent_by_track": {
+              "coverage": 66.66666666666667,
+              "errorbook": 33.333333333333336,
+              "handback": 0.0
+            }
+          },
+          {
+            "start_minute": 5,
+            "end_minute": 10,
+            "clips": 11,
+            "transitions": 132,
+            "clips_by_track": {
+              "coverage": 6,
+              "errorbook": 2,
+              "handback": 3
+            },
+            "percent_by_track": {
+              "coverage": 54.54545454545455,
+              "errorbook": 18.181818181818183,
+              "handback": 27.272727272727273
+            }
+          },
+          {
+            "start_minute": 10,
+            "end_minute": 15,
+            "clips": 12,
+            "transitions": 144,
+            "clips_by_track": {
+              "coverage": 6,
+              "errorbook": 3,
+              "handback": 3
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          },
+          {
+            "start_minute": 15,
+            "end_minute": 20,
+            "clips": 8,
+            "transitions": 96,
+            "clips_by_track": {
+              "coverage": 4,
+              "errorbook": 2,
+              "handback": 2
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          },
+          {
+            "start_minute": 20,
+            "end_minute": 25,
+            "clips": 4,
+            "transitions": 48,
+            "clips_by_track": {
+              "coverage": 2,
+              "errorbook": 1,
+              "handback": 1
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          },
+          {
+            "start_minute": 25,
+            "end_minute": 30,
+            "clips": 16,
+            "transitions": 192,
+            "clips_by_track": {
+              "coverage": 8,
+              "errorbook": 4,
+              "handback": 4
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          },
+          {
+            "start_minute": 30,
+            "end_minute": 35,
+            "clips": 10,
+            "transitions": 120,
+            "clips_by_track": {
+              "coverage": 4,
+              "errorbook": 3,
+              "handback": 3
+            },
+            "percent_by_track": {
+              "coverage": 40.0,
+              "errorbook": 30.0,
+              "handback": 30.0
+            }
+          },
+          {
+            "start_minute": 35,
+            "end_minute": 40,
+            "clips": 12,
+            "transitions": 144,
+            "clips_by_track": {
+              "coverage": 6,
+              "errorbook": 3,
+              "handback": 3
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          },
+          {
+            "start_minute": 40,
+            "end_minute": 45,
+            "clips": 10,
+            "transitions": 120,
+            "clips_by_track": {
+              "coverage": 6,
+              "errorbook": 2,
+              "handback": 2
+            },
+            "percent_by_track": {
+              "coverage": 60.0,
+              "errorbook": 20.0,
+              "handback": 20.0
+            }
+          },
+          {
+            "start_minute": 45,
+            "end_minute": 46.70471192995707,
+            "clips": 6,
+            "transitions": 72,
+            "clips_by_track": {
+              "coverage": 2,
+              "errorbook": 2,
+              "handback": 2
+            },
+            "percent_by_track": {
+              "coverage": 33.333333333333336,
+              "errorbook": 33.333333333333336,
+              "handback": 33.333333333333336
+            }
+          }
+        ],
+        "cumulative_publications": [
+          {
+            "minute": 5,
+            "clips": 3,
+            "transitions": 36,
+            "clips_by_track": {
+              "coverage": 2,
+              "errorbook": 1,
+              "handback": 0
+            },
+            "percent_by_track": {
+              "coverage": 66.66666666666667,
+              "errorbook": 33.333333333333336,
+              "handback": 0.0
+            }
+          },
+          {
+            "minute": 10,
+            "clips": 14,
+            "transitions": 168,
+            "clips_by_track": {
+              "coverage": 8,
+              "errorbook": 3,
+              "handback": 3
+            },
+            "percent_by_track": {
+              "coverage": 57.142857142857146,
+              "errorbook": 21.428571428571427,
+              "handback": 21.428571428571427
+            }
+          },
+          {
+            "minute": 15,
+            "clips": 26,
+            "transitions": 312,
+            "clips_by_track": {
+              "coverage": 14,
+              "errorbook": 6,
+              "handback": 6
+            },
+            "percent_by_track": {
+              "coverage": 53.84615384615385,
+              "errorbook": 23.076923076923077,
+              "handback": 23.076923076923077
+            }
+          },
+          {
+            "minute": 20,
+            "clips": 34,
+            "transitions": 408,
+            "clips_by_track": {
+              "coverage": 18,
+              "errorbook": 8,
+              "handback": 8
+            },
+            "percent_by_track": {
+              "coverage": 52.94117647058823,
+              "errorbook": 23.529411764705884,
+              "handback": 23.529411764705884
+            }
+          },
+          {
+            "minute": 25,
+            "clips": 38,
+            "transitions": 456,
+            "clips_by_track": {
+              "coverage": 20,
+              "errorbook": 9,
+              "handback": 9
+            },
+            "percent_by_track": {
+              "coverage": 52.63157894736842,
+              "errorbook": 23.68421052631579,
+              "handback": 23.68421052631579
+            }
+          },
+          {
+            "minute": 30,
+            "clips": 54,
+            "transitions": 648,
+            "clips_by_track": {
+              "coverage": 28,
+              "errorbook": 13,
+              "handback": 13
+            },
+            "percent_by_track": {
+              "coverage": 51.851851851851855,
+              "errorbook": 24.074074074074073,
+              "handback": 24.074074074074073
+            }
+          },
+          {
+            "minute": 35,
+            "clips": 64,
+            "transitions": 768,
+            "clips_by_track": {
+              "coverage": 32,
+              "errorbook": 16,
+              "handback": 16
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          },
+          {
+            "minute": 40,
+            "clips": 76,
+            "transitions": 912,
+            "clips_by_track": {
+              "coverage": 38,
+              "errorbook": 19,
+              "handback": 19
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          },
+          {
+            "minute": 45,
+            "clips": 86,
+            "transitions": 1032,
+            "clips_by_track": {
+              "coverage": 44,
+              "errorbook": 21,
+              "handback": 21
+            },
+            "percent_by_track": {
+              "coverage": 51.16279069767442,
+              "errorbook": 24.41860465116279,
+              "handback": 24.41860465116279
+            }
+          },
+          {
+            "minute": 46.70471192995707,
+            "clips": 92,
+            "transitions": 1104,
+            "clips_by_track": {
+              "coverage": 46,
+              "errorbook": 23,
+              "handback": 23
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          }
+        ],
+        "publication_events": [
+          {
+            "sample_id": "step00000141_demo_errorbook_1_cf00_1794906500604255595",
+            "track": "coverage",
+            "published_unix": 1794906582.7012112,
+            "training_minutes": 2.6328691641489663,
+            "source_real_interaction_step": 142,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000141_demo_errorbook_0_cf00_1794906500552351208",
+            "track": "coverage",
+            "published_unix": 1794906583.1270132,
+            "training_minutes": 2.6399658640225727,
+            "source_real_interaction_step": 142,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000250_demo_errorbook_0_cf00_1794906524415340058",
+            "track": "errorbook",
+            "published_unix": 1794906703.496834,
+            "training_minutes": 4.646129544576009,
+            "source_real_interaction_step": 251,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000575_demo_errorbook_0_cf00_1794906595487975269",
+            "track": "handback",
+            "published_unix": 1794906776.7107232,
+            "training_minutes": 5.866361029942831,
+            "source_real_interaction_step": 576,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000575_demo_errorbook_1_cf00_1794906595544514988",
+            "track": "coverage",
+            "published_unix": 1794906777.0135381,
+            "training_minutes": 5.871407945950826,
+            "source_real_interaction_step": 576,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000600_demo_errorbook_0_cf00_1794906598597523428",
+            "track": "coverage",
+            "published_unix": 1794906777.4139495,
+            "training_minutes": 5.878081468741099,
+            "source_real_interaction_step": 601,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001225_demo_errorbook_0_cf00_1794906719196433326",
+            "track": "errorbook",
+            "published_unix": 1794906909.7146356,
+            "training_minutes": 8.083092904090881,
+            "source_real_interaction_step": 1226,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001175_demo_errorbook_1_cf00_1794906713068633551",
+            "track": "handback",
+            "published_unix": 1794906910.1054895,
+            "training_minutes": 8.089607135454814,
+            "source_real_interaction_step": 1176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001200_demo_errorbook_1_cf00_1794906716156250459",
+            "track": "coverage",
+            "published_unix": 1794906910.3978014,
+            "training_minutes": 8.09447900056839,
+            "source_real_interaction_step": 1201,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001175_demo_errorbook_0_cf00_1794906713014290889",
+            "track": "errorbook",
+            "published_unix": 1794906910.6689088,
+            "training_minutes": 8.098997457822163,
+            "source_real_interaction_step": 1176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001200_demo_errorbook_0_cf00_1794906716101918494",
+            "track": "coverage",
+            "published_unix": 1794906911.0840216,
+            "training_minutes": 8.105916003386179,
+            "source_real_interaction_step": 1201,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001550_demo_errorbook_0_cf00_1794906785929720590",
+            "track": "handback",
+            "published_unix": 1794907014.521569,
+            "training_minutes": 9.829875127474468,
+            "source_real_interaction_step": 1551,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001550_demo_errorbook_1_cf00_1794906785988023796",
+            "track": "coverage",
+            "published_unix": 1794907014.8114524,
+            "training_minutes": 9.834706517060598,
+            "source_real_interaction_step": 1551,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001575_demo_errorbook_0_cf00_1794906789115550756",
+            "track": "coverage",
+            "published_unix": 1794907015.2252984,
+            "training_minutes": 9.841603950659435,
+            "source_real_interaction_step": 1576,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002275_demo_errorbook_0_cf00_1794906918817647912",
+            "track": "errorbook",
+            "published_unix": 1794907116.0474846,
+            "training_minutes": 11.52197372118632,
+            "source_real_interaction_step": 2276,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002275_demo_errorbook_1_cf00_1794906918874990586",
+            "track": "handback",
+            "published_unix": 1794907116.4834428,
+            "training_minutes": 11.529239690303802,
+            "source_real_interaction_step": 2276,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002300_demo_errorbook_1_cf00_1794906922066875537",
+            "track": "coverage",
+            "published_unix": 1794907116.7875686,
+            "training_minutes": 11.53430845340093,
+            "source_real_interaction_step": 2301,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002325_demo_errorbook_0_cf00_1794906925132097015",
+            "track": "errorbook",
+            "published_unix": 1794907117.064229,
+            "training_minutes": 11.538919460773467,
+            "source_real_interaction_step": 2326,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002325_demo_errorbook_1_cf00_1794906925186684302",
+            "track": "handback",
+            "published_unix": 1794907117.3716955,
+            "training_minutes": 11.544043902556101,
+            "source_real_interaction_step": 2326,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002300_demo_errorbook_0_cf00_1794906922012684815",
+            "track": "coverage",
+            "published_unix": 1794907117.6501627,
+            "training_minutes": 11.54868502219518,
+            "source_real_interaction_step": 2301,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002825_demo_errorbook_0_cf00_1794907016086683038",
+            "track": "coverage",
+            "published_unix": 1794907223.4681613,
+            "training_minutes": 13.31231833299001,
+            "source_real_interaction_step": 2826,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002850_demo_errorbook_0_cf00_1794907019295624207",
+            "track": "errorbook",
+            "published_unix": 1794907223.9619892,
+            "training_minutes": 13.320548796653748,
+            "source_real_interaction_step": 2851,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002850_demo_errorbook_1_cf00_1794907019353810632",
+            "track": "handback",
+            "published_unix": 1794907224.30356,
+            "training_minutes": 13.326241644223531,
+            "source_real_interaction_step": 2851,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002825_demo_errorbook_1_cf00_1794907016141888181",
+            "track": "coverage",
+            "published_unix": 1794907224.8905456,
+            "training_minutes": 13.336024737358093,
+            "source_real_interaction_step": 2826,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003350_demo_errorbook_1_cf00_1794907118346229187",
+            "track": "coverage",
+            "published_unix": 1794907225.364026,
+            "training_minutes": 13.34391607840856,
+            "source_real_interaction_step": 3351,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003350_demo_errorbook_0_cf00_1794907118290875508",
+            "track": "coverage",
+            "published_unix": 1794907225.8413796,
+            "training_minutes": 13.351871971289317,
+            "source_real_interaction_step": 3351,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003375_demo_errorbook_0_cf00_1794907121488829893",
+            "track": "errorbook",
+            "published_unix": 1794907545.2878144,
+            "training_minutes": 18.675979216893513,
+            "source_real_interaction_step": 3376,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003375_demo_errorbook_1_cf00_1794907121567314721",
+            "track": "handback",
+            "published_unix": 1794907545.6968946,
+            "training_minutes": 18.68279722134272,
+            "source_real_interaction_step": 3376,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003975_demo_errorbook_0_cf00_1794907243703607355",
+            "track": "coverage",
+            "published_unix": 1794907546.1106763,
+            "training_minutes": 18.689693582057952,
+            "source_real_interaction_step": 3976,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003925_demo_errorbook_1_cf00_1794907237383140701",
+            "track": "errorbook",
+            "published_unix": 1794907546.4170687,
+            "training_minutes": 18.69480012257894,
+            "source_real_interaction_step": 3926,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003950_demo_errorbook_0_cf00_1794907240534442086",
+            "track": "handback",
+            "published_unix": 1794907546.8376076,
+            "training_minutes": 18.70180910428365,
+            "source_real_interaction_step": 3951,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003925_demo_errorbook_0_cf00_1794907237322134968",
+            "track": "coverage",
+            "published_unix": 1794907547.1436617,
+            "training_minutes": 18.70691000620524,
+            "source_real_interaction_step": 3926,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003950_demo_errorbook_1_cf00_1794907240594671616",
+            "track": "coverage",
+            "published_unix": 1794907547.4408987,
+            "training_minutes": 18.711863954861958,
+            "source_real_interaction_step": 3951,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003400_demo_errorbook_0_cf00_1794907124722209910",
+            "track": "coverage",
+            "published_unix": 1794907547.8147967,
+            "training_minutes": 18.718095588684083,
+            "source_real_interaction_step": 3401,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004225_demo_errorbook_0_cf00_1794907292142810777",
+            "track": "errorbook",
+            "published_unix": 1794907631.0893447,
+            "training_minutes": 20.106004722913106,
+            "source_real_interaction_step": 4226,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004225_demo_errorbook_1_cf00_1794907292199648954",
+            "track": "handback",
+            "published_unix": 1794907631.4010658,
+            "training_minutes": 20.11120007435481,
+            "source_real_interaction_step": 4226,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005536_demo_errorbook_0_cf00_1794907546731416333",
+            "track": "coverage",
+            "published_unix": 1794907631.7060156,
+            "training_minutes": 20.11628257036209,
+            "source_real_interaction_step": 5537,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005536_demo_errorbook_1_cf00_1794907546785472150",
+            "track": "coverage",
+            "published_unix": 1794907632.072056,
+            "training_minutes": 20.122383244832356,
+            "source_real_interaction_step": 5537,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005600_demo_errorbook_1_cf00_1794907563318196025",
+            "track": "coverage",
+            "published_unix": 1794908318.0382745,
+            "training_minutes": 25.633836340904235,
+            "source_real_interaction_step": 5601,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00006000_demo_errorbook_0_cf00_1794907640576513188",
+            "track": "errorbook",
+            "published_unix": 1794908318.3326125,
+            "training_minutes": 25.6387419740359,
+            "source_real_interaction_step": 6001,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00006000_demo_errorbook_1_cf00_1794907640637070853",
+            "track": "handback",
+            "published_unix": 1794908318.7568402,
+            "training_minutes": 25.645812435944876,
+            "source_real_interaction_step": 6001,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005600_demo_errorbook_0_cf00_1794907563261895431",
+            "track": "coverage",
+            "published_unix": 1794908319.1712089,
+            "training_minutes": 25.652718579769136,
+            "source_real_interaction_step": 5601,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00006025_demo_errorbook_0_cf00_1794907644011007304",
+            "track": "coverage",
+            "published_unix": 1794908319.5524738,
+            "training_minutes": 25.659072995185852,
+            "source_real_interaction_step": 6026,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005575_demo_errorbook_0_cf00_1794907560131970786",
+            "track": "errorbook",
+            "published_unix": 1794908319.9801412,
+            "training_minutes": 25.66620078484217,
+            "source_real_interaction_step": 5576,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005575_demo_errorbook_1_cf00_1794907560190319149",
+            "track": "handback",
+            "published_unix": 1794908320.3496995,
+            "training_minutes": 25.67236009041468,
+            "source_real_interaction_step": 5576,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00006025_demo_errorbook_1_cf00_1794907644066942459",
+            "track": "coverage",
+            "published_unix": 1794908320.6739511,
+            "training_minutes": 25.67776428461075,
+            "source_real_interaction_step": 6026,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00006129_demo_errorbook_0_cf00_1794908105773525781",
+            "track": "errorbook",
+            "published_unix": 1794908401.623296,
+            "training_minutes": 27.02692003250122,
+            "source_real_interaction_step": 6130,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00006129_demo_errorbook_1_cf00_1794908105827480660",
+            "track": "handback",
+            "published_unix": 1794908402.027002,
+            "training_minutes": 27.033648467063905,
+            "source_real_interaction_step": 6130,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007150_demo_errorbook_1_cf00_1794908327891772865",
+            "track": "coverage",
+            "published_unix": 1794908559.2941952,
+            "training_minutes": 29.654768351713816,
+            "source_real_interaction_step": 7151,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007200_demo_errorbook_0_cf00_1794908334270511580",
+            "track": "coverage",
+            "published_unix": 1794908559.5762575,
+            "training_minutes": 29.659469389915465,
+            "source_real_interaction_step": 7201,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007150_demo_errorbook_0_cf00_1794908327818883783",
+            "track": "coverage",
+            "published_unix": 1794908559.984353,
+            "training_minutes": 29.666270983219146,
+            "source_real_interaction_step": 7151,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007175_demo_errorbook_0_cf00_1794908331043022962",
+            "track": "errorbook",
+            "published_unix": 1794908560.3755174,
+            "training_minutes": 29.672790388266247,
+            "source_real_interaction_step": 7176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007175_demo_errorbook_1_cf00_1794908331098106141",
+            "track": "handback",
+            "published_unix": 1794908560.6832163,
+            "training_minutes": 29.67791870435079,
+            "source_real_interaction_step": 7176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007200_demo_errorbook_1_cf00_1794908334362656514",
+            "track": "coverage",
+            "published_unix": 1794908560.9859996,
+            "training_minutes": 29.68296509186427,
+            "source_real_interaction_step": 7201,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007575_demo_errorbook_1_cf00_1794908420637043183",
+            "track": "coverage",
+            "published_unix": 1794908753.2868757,
+            "training_minutes": 32.88797969420751,
+            "source_real_interaction_step": 7576,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008350_demo_errorbook_0_cf00_1794908573526131420",
+            "track": "errorbook",
+            "published_unix": 1794908753.620776,
+            "training_minutes": 32.893544697761534,
+            "source_real_interaction_step": 8351,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008350_demo_errorbook_1_cf00_1794908573582770789",
+            "track": "handback",
+            "published_unix": 1794908754.016566,
+            "training_minutes": 32.90014119942983,
+            "source_real_interaction_step": 8351,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008375_demo_errorbook_0_cf00_1794908576678019027",
+            "track": "coverage",
+            "published_unix": 1794908754.4302866,
+            "training_minutes": 32.907036542892456,
+            "source_real_interaction_step": 8376,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007575_demo_errorbook_0_cf00_1794908420545762433",
+            "track": "coverage",
+            "published_unix": 1794908754.8408294,
+            "training_minutes": 32.91387892166774,
+            "source_real_interaction_step": 7576,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007550_demo_errorbook_0_cf00_1794908417374407721",
+            "track": "errorbook",
+            "published_unix": 1794908755.2309473,
+            "training_minutes": 32.92038088639577,
+            "source_real_interaction_step": 7551,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007550_demo_errorbook_1_cf00_1794908417459992913",
+            "track": "handback",
+            "published_unix": 1794908755.5760596,
+            "training_minutes": 32.92613275845846,
+            "source_real_interaction_step": 7551,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008375_demo_errorbook_1_cf00_1794908576733431162",
+            "track": "coverage",
+            "published_unix": 1794908755.9335785,
+            "training_minutes": 32.93209140698115,
+            "source_real_interaction_step": 8376,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008650_demo_errorbook_0_cf00_1794908636571192071",
+            "track": "errorbook",
+            "published_unix": 1794908818.4420333,
+            "training_minutes": 33.97389898697535,
+            "source_real_interaction_step": 8651,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008650_demo_errorbook_1_cf00_1794908636628880074",
+            "track": "handback",
+            "published_unix": 1794908818.8270597,
+            "training_minutes": 33.980316094557445,
+            "source_real_interaction_step": 8651,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009250_demo_errorbook_1_cf00_1794908756776126440",
+            "track": "coverage",
+            "published_unix": 1794908922.6491158,
+            "training_minutes": 35.71068369547526,
+            "source_real_interaction_step": 9251,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009250_demo_errorbook_0_cf00_1794908756719562932",
+            "track": "coverage",
+            "published_unix": 1794908922.9408622,
+            "training_minutes": 35.71554613510768,
+            "source_real_interaction_step": 9251,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009300_demo_errorbook_0_cf00_1794908763163333556",
+            "track": "coverage",
+            "published_unix": 1794908923.3576643,
+            "training_minutes": 35.72249283790588,
+            "source_real_interaction_step": 9301,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009275_demo_errorbook_0_cf00_1794908759940860686",
+            "track": "errorbook",
+            "published_unix": 1794908923.774352,
+            "training_minutes": 35.72943763335546,
+            "source_real_interaction_step": 9276,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009275_demo_errorbook_1_cf00_1794908759997685739",
+            "track": "handback",
+            "published_unix": 1794908924.0667028,
+            "training_minutes": 35.73431014617284,
+            "source_real_interaction_step": 9276,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009300_demo_errorbook_1_cf00_1794908763220882735",
+            "track": "coverage",
+            "published_unix": 1794908924.4783368,
+            "training_minutes": 35.74117071231206,
+            "source_real_interaction_step": 9301,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009600_demo_errorbook_1_cf00_1794908823205925476",
+            "track": "coverage",
+            "published_unix": 1794909147.4779255,
+            "training_minutes": 39.45783052444458,
+            "source_real_interaction_step": 9601,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010075_demo_errorbook_0_cf00_1794908924636088919",
+            "track": "errorbook",
+            "published_unix": 1794909147.856079,
+            "training_minutes": 39.46413308382034,
+            "source_real_interaction_step": 10076,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010075_demo_errorbook_1_cf00_1794908924695928484",
+            "track": "handback",
+            "published_unix": 1794909148.2737935,
+            "training_minutes": 39.47109498977661,
+            "source_real_interaction_step": 10076,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009600_demo_errorbook_0_cf00_1794908823148463494",
+            "track": "coverage",
+            "published_unix": 1794909148.669566,
+            "training_minutes": 39.47769119739532,
+            "source_real_interaction_step": 9601,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009575_demo_errorbook_0_cf00_1794908819894814512",
+            "track": "errorbook",
+            "published_unix": 1794909149.018909,
+            "training_minutes": 39.483513581752774,
+            "source_real_interaction_step": 9576,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009575_demo_errorbook_1_cf00_1794908819952668570",
+            "track": "handback",
+            "published_unix": 1794909149.326104,
+            "training_minutes": 39.48863349755605,
+            "source_real_interaction_step": 9576,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010100_demo_errorbook_0_cf00_1794908927832597101",
+            "track": "coverage",
+            "published_unix": 1794909342.5898073,
+            "training_minutes": 42.70969521999359,
+            "source_real_interaction_step": 10101,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010100_demo_errorbook_1_cf00_1794908927901497188",
+            "track": "coverage",
+            "published_unix": 1794909342.9312909,
+            "training_minutes": 42.71538661321004,
+            "source_real_interaction_step": 10101,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00011150_demo_errorbook_1_cf00_1794909159650888107",
+            "track": "coverage",
+            "published_unix": 1794909343.2353616,
+            "training_minutes": 42.72045445839564,
+            "source_real_interaction_step": 11151,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00011175_demo_errorbook_0_cf00_1794909162815823569",
+            "track": "errorbook",
+            "published_unix": 1794909343.582037,
+            "training_minutes": 42.72623238166173,
+            "source_real_interaction_step": 11176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00011175_demo_errorbook_1_cf00_1794909162872203635",
+            "track": "handback",
+            "published_unix": 1794909343.8845406,
+            "training_minutes": 42.73127410809199,
+            "source_real_interaction_step": 11176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00011150_demo_errorbook_0_cf00_1794909159595353099",
+            "track": "coverage",
+            "published_unix": 1794909344.1758847,
+            "training_minutes": 42.73612984418869,
+            "source_real_interaction_step": 11151,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010125_demo_errorbook_0_cf00_1794908931048419414",
+            "track": "errorbook",
+            "published_unix": 1794909344.6066952,
+            "training_minutes": 42.743310018380484,
+            "source_real_interaction_step": 10126,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010125_demo_errorbook_1_cf00_1794908931102970580",
+            "track": "handback",
+            "published_unix": 1794909344.999183,
+            "training_minutes": 42.74985148111979,
+            "source_real_interaction_step": 10126,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00011425_demo_errorbook_0_cf00_1794909213789058306",
+            "track": "coverage",
+            "published_unix": 1794909410.7919898,
+            "training_minutes": 43.84639826218287,
+            "source_real_interaction_step": 11426,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00011425_demo_errorbook_1_cf00_1794909213843578697",
+            "track": "coverage",
+            "published_unix": 1794909411.196909,
+            "training_minutes": 43.853146914641066,
+            "source_real_interaction_step": 11426,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00012175_demo_errorbook_1_cf00_1794909355502371489",
+            "track": "coverage",
+            "published_unix": 1794909517.2887232,
+            "training_minutes": 45.621343819300336,
+            "source_real_interaction_step": 12176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00012200_demo_errorbook_0_cf00_1794909358596832147",
+            "track": "errorbook",
+            "published_unix": 1794909517.5775084,
+            "training_minutes": 45.62615690628687,
+            "source_real_interaction_step": 12201,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00012200_demo_errorbook_1_cf00_1794909358655165370",
+            "track": "handback",
+            "published_unix": 1794909517.9728842,
+            "training_minutes": 45.63274650176366,
+            "source_real_interaction_step": 12201,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00012175_demo_errorbook_0_cf00_1794909355445069557",
+            "track": "coverage",
+            "published_unix": 1794909518.381657,
+            "training_minutes": 45.63955938021342,
+            "source_real_interaction_step": 12176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00012150_demo_errorbook_0_cf00_1794909352215675303",
+            "track": "errorbook",
+            "published_unix": 1794909518.7920942,
+            "training_minutes": 45.6464000026385,
+            "source_real_interaction_step": 12151,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00012150_demo_errorbook_1_cf00_1794909352274828315",
+            "track": "handback",
+            "published_unix": 1794909519.2147326,
+            "training_minutes": 45.65344397624334,
+            "source_real_interaction_step": 12151,
+            "transitions": 12
+          }
+        ],
+        "recorded_training_usage": {
+          "transition_uses_lower_bound": 500648,
+          "synthetic_update_batches_lower_bound": 22438,
+          "snapshot_minute": 45.54954719940822,
+          "snapshot_real_interaction_step": 13000,
+          "snapshot_learner_step": 11907,
+          "q_rejected_batches_to_snapshot": 0,
+          "definition": "Actual synthetic transition slots concatenated into SAC update batches. Repeated replay sampling counts each use. Last persisted milestone is a lower bound, not the exact final total.",
+          "by_track_full_training_uses_available": false,
+          "series": [
+            {
+              "minute": 4.260213685035706,
+              "real_interaction_step": 1000,
+              "learner_step": 809,
+              "training_transition_uses": 0,
+              "synthetic_update_batches": 0,
+              "published_clips_at_snapshot": 2
+            },
+            {
+              "minute": 7.372807057698568,
+              "real_interaction_step": 2000,
+              "learner_step": 1706,
+              "training_transition_uses": 7065,
+              "synthetic_update_batches": 1413,
+              "published_clips_at_snapshot": 6
+            },
+            {
+              "minute": 10.534475886821747,
+              "real_interaction_step": 3000,
+              "learner_step": 2588,
+              "training_transition_uses": 29229,
+              "synthetic_update_batches": 3177,
+              "published_clips_at_snapshot": 14
+            },
+            {
+              "minute": 13.699348310629526,
+              "real_interaction_step": 4000,
+              "learner_step": 3469,
+              "training_transition_uses": 52135,
+              "synthetic_update_batches": 4939,
+              "published_clips_at_snapshot": 26
+            },
+            {
+              "minute": 17.075316107273103,
+              "real_interaction_step": 5000,
+              "learner_step": 4461,
+              "training_transition_uses": 97284,
+              "synthetic_update_batches": 6924,
+              "published_clips_at_snapshot": 26
+            },
+            {
+              "minute": 20.26018379131953,
+              "real_interaction_step": 6000,
+              "learner_step": 5313,
+              "training_transition_uses": 141536,
+              "synthetic_update_batches": 8626,
+              "published_clips_at_snapshot": 38
+            },
+            {
+              "minute": 25.367169423898062,
+              "real_interaction_step": 7000,
+              "learner_step": 6002,
+              "training_transition_uses": 193536,
+              "synthetic_update_batches": 10626,
+              "published_clips_at_snapshot": 38
+            },
+            {
+              "minute": 28.625689665476482,
+              "real_interaction_step": 8000,
+              "learner_step": 6952,
+              "training_transition_uses": 242936,
+              "synthetic_update_batches": 12526,
+              "published_clips_at_snapshot": 48
+            },
+            {
+              "minute": 31.955994097391763,
+              "real_interaction_step": 9000,
+              "learner_step": 7925,
+              "training_transition_uses": 293558,
+              "synthetic_update_batches": 14473,
+              "published_clips_at_snapshot": 54
+            },
+            {
+              "minute": 35.41915658712387,
+              "real_interaction_step": 10000,
+              "learner_step": 8929,
+              "training_transition_uses": 345766,
+              "synthetic_update_batches": 16481,
+              "published_clips_at_snapshot": 64
+            },
+            {
+              "minute": 39.13855260213216,
+              "real_interaction_step": 11000,
+              "learner_step": 10037,
+              "training_transition_uses": 403408,
+              "synthetic_update_batches": 18698,
+              "published_clips_at_snapshot": 70
+            },
+            {
+              "minute": 42.43606390953064,
+              "real_interaction_step": 12000,
+              "learner_step": 11001,
+              "training_transition_uses": 453536,
+              "synthetic_update_batches": 20626,
+              "published_clips_at_snapshot": 76
+            },
+            {
+              "minute": 45.54954719940822,
+              "real_interaction_step": 13000,
+              "learner_step": 11907,
+              "training_transition_uses": 500648,
+              "synthetic_update_batches": 22438,
+              "published_clips_at_snapshot": 86
+            }
+          ]
+        },
+        "sampled_q_probe_evidence": {
+          "records": 242,
+          "accepted": 242,
+          "rejected": 0,
+          "accepted_probes_with_track_present": {
+            "coverage": 242,
+            "errorbook": 242,
+            "handback": 236
+          },
+          "last_track_batch_sizes": {
+            "coverage": 11,
+            "errorbook": 10,
+            "handback": 5
+          },
+          "scope": "Periodically logged Q-gate probes; not all update batches, not whole-training category usage fractions."
+        },
+        "bc_evidence": {
+          "logged_updates": 53,
+          "updates_with_synthetic_count_positive": 49,
+          "last_synthetic_count": 26,
+          "last_learner_step": 12250
+        },
+        "generation_schedule_weights": {
+          "coverage": 2,
+          "errorbook": 1,
+          "handback": 1
+        },
+        "training_target_mix_weights": {
+          "coverage": 2,
+          "errorbook": 2,
+          "handback": 1
+        },
+        "audit": {
+          "unique_admissions": true,
+          "all_clips_have_12_transitions": true,
+          "all_admissions_before_last_learner_activity": true,
+          "clock_heartbeat_max_error_seconds": 4.0650367736816406e-05,
+          "metric_snapshot_recounts": [
+            {
+              "interaction_step": 1000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 2000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 3000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 4000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 5000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 6000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 7000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 8000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 9000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 10000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 11000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 12000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 13000,
+              "published_clips_match": true
+            }
+          ]
+        },
+        "source_sha256": {
+          "admission": "eecb6fc60ad873578f3d794e25531dac240c7261e3a20c607db3540b799d398d",
+          "metrics": "4b51f61ea59c02dbf76b6a90c843b775c0c987318d7f5ab7ac475f31aecbc6b1",
+          "q_probes": "1ad4afe8670d89677692090c67dc8effb691276c29c47dfd44c02c6968309f0b",
+          "bc": "85ec368009347f1608606dc9dcd3838ba206df8ad92e833efec017351d5df7b4",
+          "clock_sessions": "7cd77d75567855295e39457dd1ffa626ca9a8ccc8f52e351938b1679cfc91e9d",
+          "clock_events": "1c657efaa978fbd55ef14a3e7e458bb6f6dbcbde3db7bc676f8cbd3a720a0809",
+          "clock_heartbeats": "0870e9281015df5142693703328c87299cf75f429d76838ef951c0af67ad0415",
+          "checkpoints": "ac61ad0ecfb6bdf1429a4927032033979c1e2adc943d30f6f14e13213835916d",
+          "episodes": "0a8bc7160cc3f45f9ab3b8401935212c4db2e605cab96e560e4c2c6a07d476f1"
+        }
+      },
+      {
+        "seed": 100,
+        "run_name": "robotutor_peg_insertion_success_seed100",
+        "training_minutes_observed": 43.181150968869524,
+        "boundary": {
+          "kind": "latest timestamped learner Q-probe or BC update",
+          "unix": 1795598181.3880093,
+          "last_heartbeat_training_minutes": 43.001211186766156,
+          "last_heartbeat_learner_step": 11529,
+          "last_admission_unix": 1795598174.617502,
+          "post_boundary_admissions": 0
+        },
+        "generated": {
+          "clips": 61,
+          "transitions": 732,
+          "clips_by_track": {
+            "coverage": 32,
+            "errorbook": 16,
+            "handback": 13
+          },
+          "percent_by_track": {
+            "coverage": 52.459016393442624,
+            "errorbook": 26.229508196721312,
+            "handback": 21.311475409836067
+          }
+        },
+        "published": {
+          "clips": 61,
+          "transitions": 732,
+          "clips_by_track": {
+            "coverage": 32,
+            "errorbook": 16,
+            "handback": 13
+          },
+          "percent_by_track": {
+            "coverage": 52.459016393442624,
+            "errorbook": 26.229508196721312,
+            "handback": 21.311475409836067
+          }
+        },
+        "forty_minute_checkpoint": {
+          "cutoff_saved_at_unix": 1795597990.7739499,
+          "learner_step": 10666,
+          "clips": 53,
+          "transitions": 636,
+          "clips_by_track": {
+            "coverage": 28,
+            "errorbook": 14,
+            "handback": 11
+          },
+          "percent_by_track": {
+            "coverage": 52.83018867924528,
+            "errorbook": 26.41509433962264,
+            "handback": 20.754716981132077
+          }
+        },
+        "bins_5min": [
+          {
+            "start_minute": 0,
+            "end_minute": 5,
+            "clips": 2,
+            "transitions": 24,
+            "clips_by_track": {
+              "coverage": 2,
+              "errorbook": 0,
+              "handback": 0
+            },
+            "percent_by_track": {
+              "coverage": 100.0,
+              "errorbook": 0.0,
+              "handback": 0.0
+            }
+          },
+          {
+            "start_minute": 5,
+            "end_minute": 10,
+            "clips": 4,
+            "transitions": 48,
+            "clips_by_track": {
+              "coverage": 2,
+              "errorbook": 2,
+              "handback": 0
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 50.0,
+              "handback": 0.0
+            }
+          },
+          {
+            "start_minute": 10,
+            "end_minute": 15,
+            "clips": 7,
+            "transitions": 84,
+            "clips_by_track": {
+              "coverage": 4,
+              "errorbook": 2,
+              "handback": 1
+            },
+            "percent_by_track": {
+              "coverage": 57.142857142857146,
+              "errorbook": 28.571428571428573,
+              "handback": 14.285714285714286
+            }
+          },
+          {
+            "start_minute": 15,
+            "end_minute": 20,
+            "clips": 12,
+            "transitions": 144,
+            "clips_by_track": {
+              "coverage": 6,
+              "errorbook": 3,
+              "handback": 3
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          },
+          {
+            "start_minute": 20,
+            "end_minute": 25,
+            "clips": 6,
+            "transitions": 72,
+            "clips_by_track": {
+              "coverage": 3,
+              "errorbook": 1,
+              "handback": 2
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 16.666666666666668,
+              "handback": 33.333333333333336
+            }
+          },
+          {
+            "start_minute": 25,
+            "end_minute": 30,
+            "clips": 10,
+            "transitions": 120,
+            "clips_by_track": {
+              "coverage": 5,
+              "errorbook": 3,
+              "handback": 2
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 30.0,
+              "handback": 20.0
+            }
+          },
+          {
+            "start_minute": 30,
+            "end_minute": 35,
+            "clips": 6,
+            "transitions": 72,
+            "clips_by_track": {
+              "coverage": 3,
+              "errorbook": 1,
+              "handback": 2
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 16.666666666666668,
+              "handback": 33.333333333333336
+            }
+          },
+          {
+            "start_minute": 35,
+            "end_minute": 40,
+            "clips": 6,
+            "transitions": 72,
+            "clips_by_track": {
+              "coverage": 3,
+              "errorbook": 2,
+              "handback": 1
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 33.333333333333336,
+              "handback": 16.666666666666668
+            }
+          },
+          {
+            "start_minute": 40,
+            "end_minute": 43.181150968869524,
+            "clips": 8,
+            "transitions": 96,
+            "clips_by_track": {
+              "coverage": 4,
+              "errorbook": 2,
+              "handback": 2
+            },
+            "percent_by_track": {
+              "coverage": 50.0,
+              "errorbook": 25.0,
+              "handback": 25.0
+            }
+          }
+        ],
+        "cumulative_publications": [
+          {
+            "minute": 5,
+            "clips": 2,
+            "transitions": 24,
+            "clips_by_track": {
+              "coverage": 2,
+              "errorbook": 0,
+              "handback": 0
+            },
+            "percent_by_track": {
+              "coverage": 100.0,
+              "errorbook": 0.0,
+              "handback": 0.0
+            }
+          },
+          {
+            "minute": 10,
+            "clips": 6,
+            "transitions": 72,
+            "clips_by_track": {
+              "coverage": 4,
+              "errorbook": 2,
+              "handback": 0
+            },
+            "percent_by_track": {
+              "coverage": 66.66666666666667,
+              "errorbook": 33.333333333333336,
+              "handback": 0.0
+            }
+          },
+          {
+            "minute": 15,
+            "clips": 13,
+            "transitions": 156,
+            "clips_by_track": {
+              "coverage": 8,
+              "errorbook": 4,
+              "handback": 1
+            },
+            "percent_by_track": {
+              "coverage": 61.53846153846154,
+              "errorbook": 30.76923076923077,
+              "handback": 7.6923076923076925
+            }
+          },
+          {
+            "minute": 20,
+            "clips": 25,
+            "transitions": 300,
+            "clips_by_track": {
+              "coverage": 14,
+              "errorbook": 7,
+              "handback": 4
+            },
+            "percent_by_track": {
+              "coverage": 56.0,
+              "errorbook": 28.0,
+              "handback": 16.0
+            }
+          },
+          {
+            "minute": 25,
+            "clips": 31,
+            "transitions": 372,
+            "clips_by_track": {
+              "coverage": 17,
+              "errorbook": 8,
+              "handback": 6
+            },
+            "percent_by_track": {
+              "coverage": 54.83870967741935,
+              "errorbook": 25.806451612903224,
+              "handback": 19.35483870967742
+            }
+          },
+          {
+            "minute": 30,
+            "clips": 41,
+            "transitions": 492,
+            "clips_by_track": {
+              "coverage": 22,
+              "errorbook": 11,
+              "handback": 8
+            },
+            "percent_by_track": {
+              "coverage": 53.65853658536585,
+              "errorbook": 26.829268292682926,
+              "handback": 19.51219512195122
+            }
+          },
+          {
+            "minute": 35,
+            "clips": 47,
+            "transitions": 564,
+            "clips_by_track": {
+              "coverage": 25,
+              "errorbook": 12,
+              "handback": 10
+            },
+            "percent_by_track": {
+              "coverage": 53.191489361702125,
+              "errorbook": 25.53191489361702,
+              "handback": 21.27659574468085
+            }
+          },
+          {
+            "minute": 40,
+            "clips": 53,
+            "transitions": 636,
+            "clips_by_track": {
+              "coverage": 28,
+              "errorbook": 14,
+              "handback": 11
+            },
+            "percent_by_track": {
+              "coverage": 52.83018867924528,
+              "errorbook": 26.41509433962264,
+              "handback": 20.754716981132077
+            }
+          },
+          {
+            "minute": 43.181150968869524,
+            "clips": 61,
+            "transitions": 732,
+            "clips_by_track": {
+              "coverage": 32,
+              "errorbook": 16,
+              "handback": 13
+            },
+            "percent_by_track": {
+              "coverage": 52.459016393442624,
+              "errorbook": 26.229508196721312,
+              "handback": 21.311475409836067
+            }
+          }
+        ],
+        "publication_events": [
+          {
+            "sample_id": "step00000124_demo_errorbook_1_cf00_1795595729692347258",
+            "track": "coverage",
+            "published_unix": 1795595831.5167596,
+            "training_minutes": 4.016630140940348,
+            "source_real_interaction_step": 125,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000124_demo_errorbook_0_cf00_1795595729640487840",
+            "track": "coverage",
+            "published_unix": 1795595831.9048064,
+            "training_minutes": 4.023097586631775,
+            "source_real_interaction_step": 125,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000247_demo_errorbook_0_cf00_1795595764974787331",
+            "track": "errorbook",
+            "published_unix": 1795595896.764779,
+            "training_minutes": 5.1040971318880715,
+            "source_real_interaction_step": 248,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000525_demo_errorbook_0_cf00_1795595832663024093",
+            "track": "coverage",
+            "published_unix": 1795596016.4793503,
+            "training_minutes": 7.0993399858474735,
+            "source_real_interaction_step": 526,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000600_demo_errorbook_0_cf00_1795595842145277362",
+            "track": "errorbook",
+            "published_unix": 1795596016.859061,
+            "training_minutes": 7.1056684970855715,
+            "source_real_interaction_step": 601,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000525_demo_errorbook_1_cf00_1795595832718272494",
+            "track": "coverage",
+            "published_unix": 1795596017.2306612,
+            "training_minutes": 7.111861832936605,
+            "source_real_interaction_step": 526,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000875_demo_errorbook_1_cf00_1795595898799924969",
+            "track": "coverage",
+            "published_unix": 1795596197.8945038,
+            "training_minutes": 10.122925877571106,
+            "source_real_interaction_step": 876,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000975_demo_errorbook_0_cf00_1795595928008067299",
+            "track": "errorbook",
+            "published_unix": 1795596198.2652464,
+            "training_minutes": 10.129104920228322,
+            "source_real_interaction_step": 976,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00000875_demo_errorbook_0_cf00_1795595898740846739",
+            "track": "coverage",
+            "published_unix": 1795596198.6520078,
+            "training_minutes": 10.135550944010417,
+            "source_real_interaction_step": 876,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001475_demo_errorbook_0_cf00_1795596032555422539",
+            "track": "handback",
+            "published_unix": 1795596348.7567947,
+            "training_minutes": 12.63729739189148,
+            "source_real_interaction_step": 1476,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001475_demo_errorbook_1_cf00_1795596032614323727",
+            "track": "coverage",
+            "published_unix": 1795596349.1352952,
+            "training_minutes": 12.643605732917786,
+            "source_real_interaction_step": 1476,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001500_demo_errorbook_1_cf00_1795596035771377586",
+            "track": "errorbook",
+            "published_unix": 1795596349.530946,
+            "training_minutes": 12.650199913978577,
+            "source_real_interaction_step": 1501,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00001500_demo_errorbook_0_cf00_1795596035715926333",
+            "track": "coverage",
+            "published_unix": 1795596349.8834674,
+            "training_minutes": 12.656075270970662,
+            "source_real_interaction_step": 1501,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002325_demo_errorbook_0_cf00_1795596199932548720",
+            "track": "handback",
+            "published_unix": 1795596548.34053,
+            "training_minutes": 15.963692979017894,
+            "source_real_interaction_step": 2326,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003100_demo_errorbook_0_cf00_1795596351298643525",
+            "track": "handback",
+            "published_unix": 1795596548.7135143,
+            "training_minutes": 15.969909385840099,
+            "source_real_interaction_step": 3101,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003100_demo_errorbook_1_cf00_1795596351356105018",
+            "track": "coverage",
+            "published_unix": 1795596549.089082,
+            "training_minutes": 15.976168847084045,
+            "source_real_interaction_step": 3101,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002350_demo_errorbook_1_cf00_1795596203156463443",
+            "track": "errorbook",
+            "published_unix": 1795596549.4566305,
+            "training_minutes": 15.982294654846191,
+            "source_real_interaction_step": 2351,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002350_demo_errorbook_0_cf00_1795596203101157209",
+            "track": "coverage",
+            "published_unix": 1795596549.83618,
+            "training_minutes": 15.988620479901632,
+            "source_real_interaction_step": 2351,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00002325_demo_errorbook_1_cf00_1795596199991011857",
+            "track": "coverage",
+            "published_unix": 1795596550.2165558,
+            "training_minutes": 15.994960077603658,
+            "source_real_interaction_step": 2326,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003136_demo_errorbook_0_cf00_1795596355903594528",
+            "track": "handback",
+            "published_unix": 1795596739.280607,
+            "training_minutes": 19.146027596791587,
+            "source_real_interaction_step": 3137,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004050_demo_errorbook_1_cf00_1795596551674045804",
+            "track": "errorbook",
+            "published_unix": 1795596739.665961,
+            "training_minutes": 19.152450164159138,
+            "source_real_interaction_step": 4051,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003125_demo_errorbook_0_cf00_1795596354458162887",
+            "track": "coverage",
+            "published_unix": 1795596740.0307834,
+            "training_minutes": 19.158530537287394,
+            "source_real_interaction_step": 3126,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004050_demo_errorbook_0_cf00_1795596551618320668",
+            "track": "coverage",
+            "published_unix": 1795596740.4070385,
+            "training_minutes": 19.16480145454407,
+            "source_real_interaction_step": 4051,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003125_demo_errorbook_1_cf00_1795596354513748841",
+            "track": "errorbook",
+            "published_unix": 1795596740.769971,
+            "training_minutes": 19.17085032860438,
+            "source_real_interaction_step": 3126,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00003136_demo_errorbook_1_cf00_1795596355962463565",
+            "track": "coverage",
+            "published_unix": 1795596741.144577,
+            "training_minutes": 19.177093764146168,
+            "source_real_interaction_step": 3137,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004071_demo_errorbook_0_cf00_1795596554686913008",
+            "track": "handback",
+            "published_unix": 1795596935.521782,
+            "training_minutes": 22.416713845729827,
+            "source_real_interaction_step": 4072,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004975_demo_errorbook_0_cf00_1795596740869125015",
+            "track": "handback",
+            "published_unix": 1795596935.913929,
+            "training_minutes": 22.42324963013331,
+            "source_real_interaction_step": 4976,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004975_demo_errorbook_1_cf00_1795596740926628674",
+            "track": "coverage",
+            "published_unix": 1795596936.289751,
+            "training_minutes": 22.429513331254324,
+            "source_real_interaction_step": 4976,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004075_demo_errorbook_1_cf00_1795596564060473216",
+            "track": "errorbook",
+            "published_unix": 1795596936.6592832,
+            "training_minutes": 22.435672199726106,
+            "source_real_interaction_step": 4076,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004075_demo_errorbook_0_cf00_1795596563992797498",
+            "track": "coverage",
+            "published_unix": 1795596937.0200799,
+            "training_minutes": 22.44168547789256,
+            "source_real_interaction_step": 4076,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00004071_demo_errorbook_1_cf00_1795596554750910371",
+            "track": "coverage",
+            "published_unix": 1795596937.3920398,
+            "training_minutes": 22.447884809970855,
+            "source_real_interaction_step": 4072,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005025_demo_errorbook_0_cf00_1795596747387635710",
+            "track": "handback",
+            "published_unix": 1795597242.6671839,
+            "training_minutes": 27.53580387830734,
+            "source_real_interaction_step": 5026,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005925_demo_errorbook_0_cf00_1795596950917017469",
+            "track": "handback",
+            "published_unix": 1795597243.0542252,
+            "training_minutes": 27.5422545671463,
+            "source_real_interaction_step": 5926,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005900_demo_errorbook_1_cf00_1795596947785778915",
+            "track": "errorbook",
+            "published_unix": 1795597243.442813,
+            "training_minutes": 27.54873102903366,
+            "source_real_interaction_step": 5901,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005925_demo_errorbook_1_cf00_1795596950972886326",
+            "track": "coverage",
+            "published_unix": 1795597243.8239,
+            "training_minutes": 27.555082480112713,
+            "source_real_interaction_step": 5926,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005000_demo_errorbook_0_cf00_1795596744010792589",
+            "track": "coverage",
+            "published_unix": 1795597244.1814568,
+            "training_minutes": 27.561041760444642,
+            "source_real_interaction_step": 5001,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005000_demo_errorbook_1_cf00_1795596744069856651",
+            "track": "errorbook",
+            "published_unix": 1795597244.5516856,
+            "training_minutes": 27.567212239901224,
+            "source_real_interaction_step": 5001,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005900_demo_errorbook_0_cf00_1795596947730382457",
+            "track": "coverage",
+            "published_unix": 1795597244.9409616,
+            "training_minutes": 27.573700173695883,
+            "source_real_interaction_step": 5901,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00005025_demo_errorbook_1_cf00_1795596747452231957",
+            "track": "coverage",
+            "published_unix": 1795597245.3164325,
+            "training_minutes": 27.579958021640778,
+            "source_real_interaction_step": 5026,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00006175_demo_errorbook_1_cf00_1795597001912886183",
+            "track": "errorbook",
+            "published_unix": 1795597336.0941,
+            "training_minutes": 29.09291914701462,
+            "source_real_interaction_step": 6176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00006175_demo_errorbook_0_cf00_1795597001856630523",
+            "track": "coverage",
+            "published_unix": 1795597336.4689057,
+            "training_minutes": 29.099165908495586,
+            "source_real_interaction_step": 6176,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007500_demo_errorbook_0_cf00_1795597264296224686",
+            "track": "handback",
+            "published_unix": 1795597530.88815,
+            "training_minutes": 32.33948664665222,
+            "source_real_interaction_step": 7501,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007450_demo_errorbook_0_cf00_1795597257991604338",
+            "track": "handback",
+            "published_unix": 1795597531.2766993,
+            "training_minutes": 32.345962468783064,
+            "source_real_interaction_step": 7451,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007500_demo_errorbook_1_cf00_1795597264352448564",
+            "track": "coverage",
+            "published_unix": 1795597531.6378417,
+            "training_minutes": 32.35198150873184,
+            "source_real_interaction_step": 7501,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007475_demo_errorbook_1_cf00_1795597261221565351",
+            "track": "errorbook",
+            "published_unix": 1795597532.0030894,
+            "training_minutes": 32.358068970839184,
+            "source_real_interaction_step": 7476,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007475_demo_errorbook_0_cf00_1795597261164870849",
+            "track": "coverage",
+            "published_unix": 1795597532.3813002,
+            "training_minutes": 32.36437248388926,
+            "source_real_interaction_step": 7476,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007450_demo_errorbook_1_cf00_1795597258049769559",
+            "track": "coverage",
+            "published_unix": 1795597532.7412016,
+            "training_minutes": 32.37037084102631,
+            "source_real_interaction_step": 7451,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007925_demo_errorbook_0_cf00_1795597344744814417",
+            "track": "handback",
+            "published_unix": 1795597729.5912526,
+            "training_minutes": 35.65120502312978,
+            "source_real_interaction_step": 7926,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008950_demo_errorbook_1_cf00_1795597534132186196",
+            "track": "errorbook",
+            "published_unix": 1795597730.1293318,
+            "training_minutes": 35.660173010826114,
+            "source_real_interaction_step": 8951,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007900_demo_errorbook_0_cf00_1795597341594884027",
+            "track": "coverage",
+            "published_unix": 1795597730.6315699,
+            "training_minutes": 35.668543644746144,
+            "source_real_interaction_step": 7901,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007925_demo_errorbook_1_cf00_1795597344800856111",
+            "track": "coverage",
+            "published_unix": 1795597731.112259,
+            "training_minutes": 35.67655512889226,
+            "source_real_interaction_step": 7926,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00007900_demo_errorbook_1_cf00_1795597341649311888",
+            "track": "errorbook",
+            "published_unix": 1795597736.2682285,
+            "training_minutes": 35.76248795588811,
+            "source_real_interaction_step": 7901,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008950_demo_errorbook_0_cf00_1795597534073388849",
+            "track": "coverage",
+            "published_unix": 1795597736.6440496,
+            "training_minutes": 35.768751641114555,
+            "source_real_interaction_step": 8951,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008975_demo_errorbook_0_cf00_1795597537217484433",
+            "track": "handback",
+            "published_unix": 1795598171.9511907,
+            "training_minutes": 43.023870658874515,
+            "source_real_interaction_step": 8976,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010025_demo_errorbook_0_cf00_1795597745174413148",
+            "track": "handback",
+            "published_unix": 1795598172.337355,
+            "training_minutes": 43.03030672868093,
+            "source_real_interaction_step": 10026,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010025_demo_errorbook_1_cf00_1795597745230050422",
+            "track": "coverage",
+            "published_unix": 1795598172.7080648,
+            "training_minutes": 43.036485226949054,
+            "source_real_interaction_step": 10026,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009000_demo_errorbook_1_cf00_1795597540511924303",
+            "track": "errorbook",
+            "published_unix": 1795598173.093615,
+            "training_minutes": 43.04291106462479,
+            "source_real_interaction_step": 9001,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00009000_demo_errorbook_0_cf00_1795597540454247065",
+            "track": "coverage",
+            "published_unix": 1795598173.4824715,
+            "training_minutes": 43.04939200480779,
+            "source_real_interaction_step": 9001,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00008975_demo_errorbook_1_cf00_1795597537273180735",
+            "track": "coverage",
+            "published_unix": 1795598173.8697104,
+            "training_minutes": 43.055845987796786,
+            "source_real_interaction_step": 8976,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010050_demo_errorbook_1_cf00_1795597748397288824",
+            "track": "errorbook",
+            "published_unix": 1795598174.2406073,
+            "training_minutes": 43.06202760140101,
+            "source_real_interaction_step": 10051,
+            "transitions": 12
+          },
+          {
+            "sample_id": "step00010050_demo_errorbook_0_cf00_1795597748340704887",
+            "track": "coverage",
+            "published_unix": 1795598174.617502,
+            "training_minutes": 43.068309179941814,
+            "source_real_interaction_step": 10051,
+            "transitions": 12
+          }
+        ],
+        "recorded_training_usage": {
+          "transition_uses_lower_bound": 407949,
+          "synthetic_update_batches_lower_bound": 19300,
+          "snapshot_minute": 38.933197530110675,
+          "snapshot_real_interaction_step": 11000,
+          "snapshot_learner_step": 10349,
+          "q_rejected_batches_to_snapshot": 0,
+          "definition": "Actual synthetic transition slots concatenated into SAC update batches. Repeated replay sampling counts each use. Last persisted milestone is a lower bound, not the exact final total.",
+          "by_track_full_training_uses_available": false,
+          "series": [
+            {
+              "minute": 5.673820491631826,
+              "real_interaction_step": 1000,
+              "learner_step": 844,
+              "training_transition_uses": 1450,
+              "synthetic_update_batches": 290,
+              "published_clips_at_snapshot": 3
+            },
+            {
+              "minute": 9.150697886943817,
+              "real_interaction_step": 2000,
+              "learner_step": 1777,
+              "training_transition_uses": 11748,
+              "synthetic_update_batches": 2156,
+              "published_clips_at_snapshot": 6
+            },
+            {
+              "minute": 12.457559935251872,
+              "real_interaction_step": 3000,
+              "learner_step": 2700,
+              "training_transition_uses": 35746,
+              "synthetic_update_batches": 4002,
+              "published_clips_at_snapshot": 9
+            },
+            {
+              "minute": 15.905926020940145,
+              "real_interaction_step": 4000,
+              "learner_step": 3634,
+              "training_transition_uses": 60030,
+              "synthetic_update_batches": 5870,
+              "published_clips_at_snapshot": 13
+            },
+            {
+              "minute": 19.22089904944102,
+              "real_interaction_step": 5000,
+              "learner_step": 4550,
+              "training_transition_uses": 106401,
+              "synthetic_update_batches": 7702,
+              "published_clips_at_snapshot": 25
+            },
+            {
+              "minute": 22.97038389444351,
+              "real_interaction_step": 6000,
+              "learner_step": 5649,
+              "training_transition_uses": 163549,
+              "synthetic_update_batches": 9900,
+              "published_clips_at_snapshot": 31
+            },
+            {
+              "minute": 26.22221862077713,
+              "real_interaction_step": 7000,
+              "learner_step": 6598,
+              "training_transition_uses": 212897,
+              "synthetic_update_batches": 11798,
+              "published_clips_at_snapshot": 31
+            },
+            {
+              "minute": 29.390804477532704,
+              "real_interaction_step": 8000,
+              "learner_step": 7529,
+              "training_transition_uses": 261283,
+              "synthetic_update_batches": 13659,
+              "published_clips_at_snapshot": 41
+            },
+            {
+              "minute": 32.49424182573954,
+              "real_interaction_step": 9000,
+              "learner_step": 8427,
+              "training_transition_uses": 307979,
+              "synthetic_update_batches": 15455,
+              "published_clips_at_snapshot": 47
+            },
+            {
+              "minute": 35.63470418453217,
+              "real_interaction_step": 10000,
+              "learner_step": 9333,
+              "training_transition_uses": 355091,
+              "synthetic_update_batches": 17267,
+              "published_clips_at_snapshot": 47
+            },
+            {
+              "minute": 38.933197530110675,
+              "real_interaction_step": 11000,
+              "learner_step": 10349,
+              "training_transition_uses": 407949,
+              "synthetic_update_batches": 19300,
+              "published_clips_at_snapshot": 53
+            }
+          ]
+        },
+        "sampled_q_probe_evidence": {
+          "records": 220,
+          "accepted": 220,
+          "rejected": 0,
+          "accepted_probes_with_track_present": {
+            "coverage": 220,
+            "errorbook": 220,
+            "handback": 177
+          },
+          "last_track_batch_sizes": {
+            "coverage": 11,
+            "errorbook": 10,
+            "handback": 5
+          },
+          "scope": "Periodically logged Q-gate probes; not all update batches, not whole-training category usage fractions."
+        },
+        "bc_evidence": {
+          "logged_updates": 47,
+          "updates_with_synthetic_count_positive": 44,
+          "last_synthetic_count": 26,
+          "last_learner_step": 11500
+        },
+        "generation_schedule_weights": {
+          "coverage": 2,
+          "errorbook": 1,
+          "handback": 1
+        },
+        "training_target_mix_weights": {
+          "coverage": 2,
+          "errorbook": 2,
+          "handback": 1
+        },
+        "audit": {
+          "unique_admissions": true,
+          "all_clips_have_12_transitions": true,
+          "all_admissions_before_last_learner_activity": true,
+          "clock_heartbeat_max_error_seconds": 5.6025979574769735e-05,
+          "metric_snapshot_recounts": [
+            {
+              "interaction_step": 1000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 2000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 3000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 4000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 5000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 6000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 7000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 8000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 9000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 10000,
+              "published_clips_match": true
+            },
+            {
+              "interaction_step": 11000,
+              "published_clips_match": true
+            }
+          ]
+        },
+        "source_sha256": {
+          "admission": "46c41105fe5cf8b6e15d7376d4a1b85dd228b9c75a6839355a8c7bbc2d7f5fec",
+          "metrics": "482eebdd888acd86fec8268af24993cc0d27e717d092766187358d99949dcf3e",
+          "q_probes": "902f667fa9409c65034f50914e16d4474e4c00b7ff7ad7e7f25363c5e7445785",
+          "bc": "a8131483e9b308f9e11a0d041b1791a442fc5a4cc81a72966e71f63b724feee4",
+          "clock_sessions": "3ffe7c0c68a3616c7e834511e33de6db658f0a5e36d7abf88237120d4264403c",
+          "clock_events": "508f1a882c6e1f5ed9edc36106d37203dcadb09119dcf22629f46b743e604d60",
+          "clock_heartbeats": "6b1b908c82968a46ec3a2900c9cb900edf090e3451ca3df5d708d5350a34de5b",
+          "checkpoints": "5b0eb203d13b527237661e31a35dde97a3b3940be07e5906cde19bed8cb5298d",
+          "episodes": "193905e5910683d5a967860b3af8e0bdc0d96ea21ed3c1f4cbd3fb06fb90ab41"
+        }
+      }
+    ],
+    "pooled": {
+      "clips": 153,
+      "transitions": 1836,
+      "clips_by_track": {
+        "coverage": 78,
+        "errorbook": 39,
+        "handback": 36
+      },
+      "percent_by_track": {
+        "coverage": 50.98039215686274,
+        "errorbook": 25.49019607843137,
+        "handback": 23.529411764705884
+      },
+      "recorded_sac_transition_uses_lower_bound": 908597,
+      "recorded_synthetic_update_batches_lower_bound": 41738
+    },
+    "limitations": [
+      "Composition describes generated/published supply, not per-type causal contribution to success.",
+      "Published means made available to the learner; there is no per-clip use ledger proving every final clip was sampled.",
+      "Full per-type actual update-use fractions are not logged. Q-probe counts must not be extrapolated as complete update counts.",
+      "Actual SAC transition-use counters are saved at1000-interaction milestones; reported totals are lower bounds through the final saved snapshot.",
+      "Generation issue weights2:1:1 differ from training target weights2:2:1; the resulting supply mixture is not an ablation."
+    ]
+  },
+  "cable": {
+    "schema_version": 1,
+    "task": "cable",
+    "run": "robotutor_20260926_201203",
+    "seed": null,
+    "seed_note": "No saved policy-seed flag was found in the selected run logs; this run is identified by its recorded run ID. Inference seed42 is not treated as evidence of policy seed.",
+    "window": {
+      "active_minutes": [
+        0,
+        40
+      ],
+      "start_unix": 1790424733.023229,
+      "cutoff_unix": 1790427159.862021,
+      "cutoff_checkpoint": 2400,
+      "cutoff_learner_step": 19250,
+      "actual_checkpoint_minutes": 40.00162812843919,
+      "one_initial_pause_seconds": 26.58851933479309
+    },
+    "primary_metric": "Unique synthetic clips successfully completed and published to the learner candidate replay within the full0–40active-minute run window.",
+    "published_clips": 8,
+    "published_transitions": 96,
+    "counts": {
+      "coverage": {
+        "clips": 5,
+        "transitions": 60,
+        "percent": 62.5
+      },
+      "errorbook": {
+        "clips": 2,
+        "transitions": 24,
+        "percent": 25.0
+      },
+      "handback": {
+        "clips": 1,
+        "transitions": 12,
+        "percent": 12.5
+      }
+    },
+    "category_labels": {
+      "coverage": "Correction augmentation",
+      "errorbook": "Correction recovery",
+      "handback": "Handback"
+    },
+    "category_note": "This historical errorbook bucket uses RECOVER_0, not an audited earlier-start shift. It must not be renamed to imply that these exact clips used an earlier lead time.",
+    "completed_admission_records": 8,
+    "all_hra_modes": [
+      "off"
+    ],
+    "hra_note": "HRA was off in these historical admissions. Published status is not an image-safety pass.",
+    "publication_first_active_minutes": 1.600591790676117,
+    "publication_last_active_minutes": 5.831093200047811,
+    "publication_events": [
+      {
+        "active_minutes": 0.0,
+        "total": 0,
+        "by_track": {
+          "coverage": 0,
+          "errorbook": 0,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 1.600591790676117,
+        "total": 1,
+        "by_track": {
+          "coverage": 1,
+          "errorbook": 0,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 2.604423443476359,
+        "total": 2,
+        "by_track": {
+          "coverage": 2,
+          "errorbook": 0,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 3.7489199876785277,
+        "total": 3,
+        "by_track": {
+          "coverage": 2,
+          "errorbook": 1,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 3.7548534353574117,
+        "total": 4,
+        "by_track": {
+          "coverage": 3,
+          "errorbook": 1,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 4.804374432563781,
+        "total": 5,
+        "by_track": {
+          "coverage": 3,
+          "errorbook": 2,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 4.810219045480093,
+        "total": 6,
+        "by_track": {
+          "coverage": 4,
+          "errorbook": 2,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 5.8253947774569195,
+        "total": 7,
+        "by_track": {
+          "coverage": 4,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 5.831093200047811,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 40.0,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      }
+    ],
+    "cumulative_5min": [
+      {
+        "active_minutes": 0,
+        "total": 0,
+        "by_track": {
+          "coverage": 0,
+          "errorbook": 0,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 5,
+        "total": 6,
+        "by_track": {
+          "coverage": 4,
+          "errorbook": 2,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 10,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 15,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 20,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 25,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 30,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 35,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 40,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      }
+    ],
+    "published_jobs": [
+      {
+        "sample_id": "step00000060_demo_errorbook_0_cf00_1790424806073696499",
+        "generation_track": "coverage",
+        "candidate_template": "COVERAGE_SMOOTH",
+        "created_at": 1790424855.6472557,
+        "num_transitions": 12,
+        "accepted": true,
+        "published_to_learner": true,
+        "hra_mode": "off",
+        "active_minutes": 1.600591790676117
+      },
+      {
+        "sample_id": "step00000125_demo_errorbook_0_cf00_1790424819785170064",
+        "generation_track": "coverage",
+        "candidate_template": "COVERAGE_TAIL_ANCHOR",
+        "created_at": 1790424915.8771548,
+        "num_transitions": 12,
+        "accepted": true,
+        "published_to_learner": true,
+        "hra_mode": "off",
+        "active_minutes": 2.604423443476359
+      },
+      {
+        "sample_id": "step00000300_demo_errorbook_0_cf00_1790424869095293549",
+        "generation_track": "errorbook",
+        "candidate_template": "RECOVER_0",
+        "created_at": 1790424984.5469475,
+        "num_transitions": 12,
+        "accepted": true,
+        "published_to_learner": true,
+        "hra_mode": "off",
+        "active_minutes": 3.7489199876785277
+      },
+      {
+        "sample_id": "step00000375_demo_errorbook_0_cf00_1790424883129333055",
+        "generation_track": "coverage",
+        "candidate_template": "COVERAGE_SMOOTH",
+        "created_at": 1790424984.9029543,
+        "num_transitions": 12,
+        "accepted": true,
+        "published_to_learner": true,
+        "hra_mode": "off",
+        "active_minutes": 3.7548534353574117
+      },
+      {
+        "sample_id": "step00000600_demo_errorbook_0_cf00_1790424935387609513",
+        "generation_track": "errorbook",
+        "candidate_template": "RECOVER_0",
+        "created_at": 1790425047.8742142,
+        "num_transitions": 12,
+        "accepted": true,
+        "published_to_learner": true,
+        "hra_mode": "off",
+        "active_minutes": 4.804374432563781
+      },
+      {
+        "sample_id": "step00000525_demo_errorbook_0_cf00_1790424918464541470",
+        "generation_track": "coverage",
+        "candidate_template": "COVERAGE_TAIL_ANCHOR",
+        "created_at": 1790425048.224891,
+        "num_transitions": 12,
+        "accepted": true,
+        "published_to_learner": true,
+        "hra_mode": "off",
+        "active_minutes": 4.810219045480093
+      },
+      {
+        "sample_id": "step00000800_demo_errorbook_0_cf00_1790424985384278857",
+        "generation_track": "handback",
+        "candidate_template": "HANDBACK_2H_10P",
+        "created_at": 1790425109.1354349,
+        "num_transitions": 12,
+        "accepted": true,
+        "published_to_learner": true,
+        "hra_mode": "off",
+        "active_minutes": 5.8253947774569195
+      },
+      {
+        "sample_id": "step00000850_demo_errorbook_0_cf00_1790424996193573595",
+        "generation_track": "coverage",
+        "candidate_template": "COVERAGE_SMOOTH",
+        "created_at": 1790425109.4773402,
+        "num_transitions": 12,
+        "accepted": true,
+        "published_to_learner": true,
+        "hra_mode": "off",
+        "active_minutes": 5.831093200047811
+      }
+    ],
+    "learner_usage": {
+      "recorded_cumulative_transition_uses": 682752,
+      "recorded_at_learner_step": 19249,
+      "checkpoint_learner_step": 19250,
+      "step_gap_to_checkpoint": 1,
+      "sample_call": 38500,
+      "accepted_synthetic_batches": 28600,
+      "q_rejected_synthetic_batches": 7100,
+      "source_line": 17242,
+      "unit": "Synthetic transition slots actually included in SAC training batches; repeated replay sampling is counted repeatedly.",
+      "interpretation": "Observed cumulative lower bound immediately before40minute checkpoint, not the number of unique transitions.",
+      "by_track_total_uses": null,
+      "by_track_note": "Per-class full cumulative uses were not persisted; no allocation from nominal2:2:1 weights is performed.",
+      "all_three_tracks_observed_in_actual_training_batches": true,
+      "logged_batches_with_each_track": {
+        "coverage": 286,
+        "errorbook": 286,
+        "handback": 266
+      },
+      "logged_batch_observation_note": "These are sparse100-call log observations, not all update batches.",
+      "last_logged_batch_track_slots": {
+        "coverage": 11,
+        "errorbook": 10,
+        "handback": 5
+      },
+      "milestone_timeline": [
+        {
+          "active_minutes": 4.7093829154968265,
+          "learner_step": 1762,
+          "real_interaction_steps": 1000,
+          "generated_trajectories": 4,
+          "generated_transitions": 48,
+          "published_trajectories": 4,
+          "published_transitions": 48,
+          "training_transition_uses": 6817,
+          "synthetic_update_batches": 725,
+          "q_rejected_synthetic_batches": 0,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 3,
+              "generated_transitions": 36,
+              "published_trajectories": 3,
+              "published_transitions": 36
+            },
+            "errorbook": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            },
+            "handback": {
+              "generated_trajectories": 0,
+              "generated_transitions": 0,
+              "published_trajectories": 0,
+              "published_transitions": 0
+            }
+          }
+        },
+        {
+          "active_minutes": 8.761494541168213,
+          "learner_step": 3731,
+          "real_interaction_steps": 2000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 60364,
+          "synthetic_update_batches": 4662,
+          "q_rejected_synthetic_batches": 0,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 13.273615046342213,
+          "learner_step": 5938,
+          "real_interaction_steps": 3000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 175154,
+          "synthetic_update_batches": 9077,
+          "q_rejected_synthetic_batches": 0,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 17.753125115235648,
+          "learner_step": 8130,
+          "real_interaction_steps": 4000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 289138,
+          "synthetic_update_batches": 13461,
+          "q_rejected_synthetic_batches": 0,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 23.353116381168366,
+          "learner_step": 10844,
+          "real_interaction_steps": 5000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 417240,
+          "synthetic_update_batches": 18388,
+          "q_rejected_synthetic_batches": 500,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 28.86599212884903,
+          "learner_step": 13524,
+          "real_interaction_steps": 6000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 522826,
+          "synthetic_update_batches": 22449,
+          "q_rejected_synthetic_batches": 1800,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 33.70845803817113,
+          "learner_step": 15999,
+          "real_interaction_steps": 7000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 601632,
+          "synthetic_update_batches": 25480,
+          "q_rejected_synthetic_batches": 3720,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 39.05275220473607,
+          "learner_step": 18750,
+          "real_interaction_steps": 8000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 672404,
+          "synthetic_update_batches": 28202,
+          "q_rejected_synthetic_batches": 6500,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        }
+      ]
+    },
+    "q_gate": {
+      "recorded_probes": 359,
+      "accepted_probes": 288,
+      "rejected_probes": 71,
+      "unit": "Recorded mixed-synthetic-batch Q probes; not unique clip acceptance or full update count."
+    },
+    "pipeline_limit": {
+      "failed_job_records": 53,
+      "failure_recorded_in_cosmos_log": true,
+      "no_later_completed_admission": true,
+      "last_publication_minutes": 5.831093200047811,
+      "explanation": "New synthetic publication ended early in this historical run; later logs record inference subprocess failures. The learner kept replaying the already published candidates. This is not continuous new generation across40minutes."
+    },
+    "source_manifest": {
+      "admission": {
+        "path": "examples/experiments/ur5_rlpd_cableclip_withgripper_globalcam_lora_concat256_errorbook/robotutor_20260926_201203/cosmos_pipeline_robotutor_concat256/errorbook_admission.jsonl",
+        "sha256": "5205b1b949726fac54ee8b7841bb19855c906fbb68b1afc9eaee78c01eb56bda"
+      },
+      "gate": {
+        "path": "examples/experiments/ur5_rlpd_cableclip_withgripper_globalcam_lora_concat256_errorbook/robotutor_20260926_201203/cosmos_pipeline_robotutor_concat256/errorbook_q_gate.jsonl",
+        "sha256": "d3e0ff99fa5ca75edab8d05e593150ff4f8fdf1773184d4f6c4bcd2efd3f81e5"
+      },
+      "milestones": {
+        "path": "examples/experiments/ur5_rlpd_cableclip_withgripper_globalcam_lora_concat256_errorbook/robotutor_20260926_201203/cosmos_pipeline_robotutor_concat256/errorbook_interaction_1000step_metrics.jsonl",
+        "sha256": "87cf9360ea1f3800d87ee9fcc365b5d1beced50eeda683234a0e9ca993483ef6"
+      },
+      "learner": {
+        "path": "examples/experiments/ur5_rlpd_cableclip_withgripper_globalcam_lora_concat256_errorbook/robotutor_20260926_201203/learner.log",
+        "sha256": "4c59020fc420e0c16b1f80b446d307fddf7bfc9bb88aa38dd130215c10e3a276"
+      },
+      "cosmos": {
+        "path": "examples/experiments/ur5_rlpd_cableclip_withgripper_globalcam_lora_concat256_errorbook/robotutor_20260926_201203/cosmos.log",
+        "sha256": "8f7f3af5b1517e2e9bc043c3bbd7be691b3d4b7e7e261a828174f01080617b43"
+      },
+      "sessions": {
+        "path": "examples/experiments/ur5_rlpd_cableclip_withgripper_globalcam_lora_concat256_errorbook/robotutor_20260926_201203/rlpd_ur5_robotutor_run/time_metrics/training_clock_sessions.jsonl",
+        "sha256": "18a7ef5f1a05ee65f71804036303c5ec4dd66a3f094db20f007f390504b35599"
+      },
+      "events": {
+        "path": "examples/experiments/ur5_rlpd_cableclip_withgripper_globalcam_lora_concat256_errorbook/robotutor_20260926_201203/rlpd_ur5_robotutor_run/time_metrics/training_clock_events.jsonl",
+        "sha256": "6a3ef5a107878fe7529de8dd206862ac7e87baea7eb01a7f479fd5fc152c5733"
+      },
+      "checkpoints": {
+        "path": "examples/experiments/ur5_rlpd_cableclip_withgripper_globalcam_lora_concat256_errorbook/robotutor_20260926_201203/rlpd_ur5_robotutor_run/time_metrics/wallclock_checkpoints.jsonl",
+        "sha256": "a24440e62bae6f29b65631a72d9481e37061ff6d105c4e197884b971371d3161"
+      },
+      "heartbeats": {
+        "path": "examples/experiments/ur5_rlpd_cableclip_withgripper_globalcam_lora_concat256_errorbook/robotutor_20260926_201203/rlpd_ur5_robotutor_run/time_metrics/training_clock_heartbeats.jsonl",
+        "sha256": "b03efc1dbc74c7ebdc346ae9a76d4c9a133e5fbb4b0b9703c2659c5da49c1b88"
+      }
+    },
+    "cpu_only": true,
+    "model_loading_or_inference": false,
+    "claim_limit": "These counts and actual learner counters establish publication and training use. They do not independently establish a causal performance benefit for any category."
+  },
+  "semantics": {
+    "audited_utc": "2026-12-08T11:48:41.050807+00:00",
+    "scope": "Read-only code and recorded-field semantics audit; no training, inference, GPU calls or source-file modification.",
+    "tracks": {
+      "coverage": {
+        "website_family": "Correction augmentation",
+        "code_label": "Coverage",
+        "templates": "COVERAGE_SMOOTH or COVERAGE_TAIL_ANCHOR",
+        "source": "examples/worldsample/errorbook.py:22; examples/worldsample/cosmos_async.py:1171-1221,1484"
+      },
+      "errorbook": {
+        "website_family": "Earlier correction",
+        "accurate_training_bucket_label": "Correction backtracking / correction practice",
+        "templates": {
+          "RECOVER_0": 0,
+          "RECOVER_2": 2,
+          "RECOVER_4": 4
+        },
+        "warning": "Family membership does not mean a positive temporal lead. RECOVER_0 uses zero-step lead; actual lead can also be bounded by the episode boundary. Cable0926 has RECOVER_0 only.",
+        "source": "examples/worldsample/errorbook.py:23,64-66; examples/worldsample/cosmos_async.py:1240-1257"
+      },
+      "handback": {
+        "website_family": "Handback",
+        "code_label": "Handback Consolidation",
+        "template": "HANDBACK_2H_10P",
+        "meaning": "Last2 human actions followed by10 uninterrupted factual policy actions from the same successful episode, selected only for a stable final human release.",
+        "source": "examples/worldsample/errorbook.py:24,73; examples/worldsample/cosmos_async.py:1348-1383"
+      }
+    },
+    "counting": {
+      "generated_trajectories": "Unique completed generation/admission records, deduplicated by sample_id. These are short synthetic clips/chunks, not complete robot episodes. Failed or still-pending exported proposals are not completed generation.",
+      "generated_transitions": "Sum of num_transitions over unique completed records. Current normal clips have12 future transitions and13 video frames, but sum stored lengths instead of assuming.",
+      "published_trajectories": "Unique admission records with published_to_learner true. Use explicit boolean, or historic fallback accepted and hra_mode!=shadow only when absent.",
+      "published_transitions": "Sum num_transitions of published records. Candidate written to syn_candidates/<generation_track>/<sample_id>.pkl before admission append; this is publication for learner pickup, not proof every unique clip was sampled.",
+      "source": "examples/train_rlpd.py:294-382; examples/worldsample/cosmos_worker_concat256.py:4360-4380",
+      "dedup_key": "run identity plus sample_id; repeated source/HIL event with distinct generated sample_id is a distinct clip. Do not count exported seed/factual files or duplicated published visualizations again.",
+      "time_cutoff": "Filter completion/publication created_at against the intended training session/checkpoint wall-clock boundary. Source step indicates request origin, not completion time. Async generation can finish after the policy checkpoint.",
+      "source_field_warning": "Exporter source may say demo while trajectory_id/hil_event_id is online:*; trace true provenance through trajectory ID rather than treating the pool label as a real-data origin."
+    },
+    "training_use": {
+      "training_transition_uses": "Cumulative count of synthetic transition slots admitted by Q gating and concatenated into training batches. Repeated replay sampling counts each use; not unique examples.",
+      "increment_location": "examples/train_rlpd.py:3667-3702: increment actual_syn_count after successful build_q_aware_synthetic_batch, then return concat(real_training_batch,syn_batch).",
+      "update_location": "examples/train_rlpd.py:3770-3786: each sampled batch is passed to agent.update; cta_ratio-1 critic-only updates followed by1 critic+actor update.",
+      "not_actor_only": "This counter includes critic-only and combined updates. It cannot be called actor gradient steps, independent synthetic transitions, or separately measured BC contribution.",
+      "logging_timing": "Counter is incremented immediately before constructing/returning the batch and agent.update. Metrics are asynchronously emitted by actor send-stats callback, so it is an operational training-batch-use counter, not per-transition gradient acknowledgement. A later completed checkpoint supports that prior updates finished.",
+      "metric_def_source": "examples/train_rlpd.py:2264-2266,2384-2392",
+      "by_track_available": false,
+      "by_track_explanation": "by_track_cumulative/window has only generated_trajectories,generated_transitions,published_trajectories,published_transitions (2132-2148). No all-update per-family training-use counter persists there.",
+      "restart_scope": "Process-local counters resume from last durable cumulative snapshot (1926-1930). Unsaved tail before restart is not recovered. Last1000-real-step snapshot can precede end of run; report latest recorded uses with its time/step or as lower bound.",
+      "composition_log": "WorldSample train batch composition includes track_syn, entered_syn_total, accepted_syn_batches at configured intervals (3443-3511). It proves displayed batch family participation, but sparse rows are not an exhaustive use histogram.",
+      "bc_source": "mark_robotutor_bc_sources attaches aggregate real/synthetic numeric provenance (2805-2851), not3 family labels; critic-only BC is normally suppressed (2853-2868)."
+    },
+    "q_gate": {
+      "rule": "Single mixed synthetic mean Q-shift against real batch; per-track Q shifts are diagnostics, not separate rejection rules.",
+      "source": "examples/train_rlpd.py:3361-3367",
+      "journal": "errorbook_q_gate.jsonl records periodic probes or composition changes; accepted and track_batch_sizes describe probed candidate batch (3391-3413).",
+      "cached_reuse": "Between probes, cache.accept is reused (3293-3301,3415-3419). Q probe counts must not be mistaken for all update counts; summing track_batch_sizes across probe rows is not exact training-use composition.",
+      "target_mix": "Learner target2:2:1; generation target2:1:1. Both are configured schedules rather than empirical measured composition.",
+      "fallback": "When handback unavailable and core tracks ready, learner uses core coverage/errorbook1:1. Integer allocation and variable synthetic batch size also change empirical shares.",
+      "weights_source": "examples/worldsample/errorbook.py:31-44; examples/worldsample/syn_buffer.py:243-282"
+    },
+    "actual_admission_flags_checked": {
+      "robotutor_peg_insertion_success_seed42": {
+        "records": 92,
+        "hra_mode": "off",
+        "all_accepted": true,
+        "all_published_to_learner": true
+      },
+      "robotutor_peg_insertion_success_seed100": {
+        "records": 61,
+        "hra_mode": "off",
+        "all_accepted": true,
+        "all_published_to_learner": true
+      },
+      "robotutor_20260926_201203": {
+        "records": 8,
+        "hra_mode": "off",
+        "all_accepted": true,
+        "all_published_to_learner": true
+      }
+    },
+    "display_recommendation": {
+      "primary": "Observed class shares among completed/published training-time synthetic clips (with unit, run seeds and cutoff).",
+      "participation_evidence": "Separate actual logged synthetic training-slot uses plus examples/count of admitted mixed batches containing each class.",
+      "do_not_claim": [
+        "Per-family exact training-use proportions inferred from generation shares",
+        "Causal improvement or magnitude of learning benefit from class proportions alone",
+        "HRA visual safety filtering was active in these historical runs",
+        "New offline website image-deviation gate was used in historical training",
+        "Every errorbook sample was temporally advanced"
+      ]
+    },
+    "source_sha256": {
+      "examples/train_rlpd.py": "ea24ed34a0d1cb49417c3f57e27b14903c4fbe7d693014334bceccc1cc9ea298",
+      "examples/worldsample/errorbook.py": "4bc8ade9eea8509e730224d394d837037a5ec5c6f77a25699fc7995c75efccb9",
+      "examples/worldsample/cosmos_async.py": "402361c5d28c3c2309d3ca06b60aa34a17952775e0dd9696216e79c9966c34aa",
+      "examples/worldsample/cosmos_worker_concat256.py": "bbc58fd26d4688cf7d03dd44ac545b825b427e7031e22d401b07b1c5bb0bc5df",
+      "examples/worldsample/syn_buffer.py": "cbcbb5a55f26273373cd47abcae23f682d0acf68693da1d8fef0902f77af0a9e",
+      "examples/experiments/ur5_rlpd_peg_insertion_globalcam_lora_concat256_robotutor/robotutor_peg_insertion_success_seed42/source_snapshot_20261117/train_rlpd.py": "da19671ad0a704a34feba7af2b60e5d4b5da34887196c9cd9ba4899d4d143310"
+    }
+  },
+  "input_sha256": {
+    "peg": "0552f3d5a44636cacb6cd5eb360de08aab0920b6d34f89c777c294c4a25f8a5d",
+    "cable": "4610a4749b6406474a191cd443f2f331e05960e7cbeaedef2b73054681773c07",
+    "semantics": "054b1880058aff266c0d14189bd40bb8c639a4d500e3a832d084097f747121b3"
+  },
+  "figure_scope": {
+    "composition": "Unique completed clips published to learner candidate replay, not per-family full training-use shares.",
+    "timeline_top": "Cumulative completed publications; no interpolation of missing clips.",
+    "timeline_bottom": "Recorded timestamped milestone counters only; each replay sampling counts again. Values after the last saved milestone are not extrapolated.",
+    "card_usage": "Peg uses latest milestone lower bounds; Cable uses the last batch log immediately before the 40 min checkpoint, which is later than its final milestone plotted."
+  }
+}
