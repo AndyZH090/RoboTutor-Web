@@ -127,7 +127,7 @@
       const url=new URL(location.href);url.searchParams.set('task',task);url.searchParams.set('family','safety');url.searchParams.set('segment',id);url.hash='safety';history.replaceState(null,'',url);
     }});
     root.append(safetyPlayer.element);
-    document.querySelectorAll('[data-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.task===task)));document.getElementById('count').textContent=fns.reduce((n,f)=>n+d[f].length,0)+' practice comparisons + '+window.ROBOTUTOR_SAFETY_SCREENING.tasks[task].length+(task==='peg'?' archived screening pairs · ':' endpoint-verified screening pairs · ')+tasks[task];}
+    document.querySelectorAll('[data-task]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.task===task)));document.getElementById('count').textContent=fns.reduce((n,f)=>n+d[f].length,0)+' practice comparisons + '+(task==='peg'?window.ROBOTUTOR_SAFETY_COUNTS.peg.current+' fixed-endpoint screening pairs + '+window.ROBOTUTOR_SAFETY_COUNTS.peg.archived+' archived screening pairs · ':window.ROBOTUTOR_SAFETY_COUNTS.cable.current+' endpoint-verified screening pairs · ')+tasks[task];}
   document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{if(task===b.dataset.task)return;task=b.dataset.task;const u=new URL(location.href);u.search='?task='+task;u.hash='gallery';history.replaceState(null,'',u);show()});show();
   document.getElementById('toggle-trails').onclick=()=>{
     showTrails=!showTrails;
