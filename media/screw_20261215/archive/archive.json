@@ -1,0 +1,77 @@
+{
+  "task": "Screw assembly",
+  "seed": 42,
+  "scope": "Three selected clips from 87 training-time publications. Publication makes a clip available for replay. The logs do not establish which individual clips the learner sampled.",
+  "provenance": "All 87 source pairs matched their publication IDs. Before re-encoding, the recorded previews matched camera exports and the predicted previews matched archived model outputs byte for byte. The recorded actions matched the replay log.",
+  "ordering": "The publication number is the one-based index in the chronological list of screw assembly publication events in training_usage_data.json.",
+  "layout": "Recorded cameras on the left, training-time model prediction on the right. Each half shows the wrist camera followed by the fixed camera.",
+  "timing": "The source videos contain a starting observation and 12 future frames. Playback preserves their order at 2 fps. Lossy encoding can cause small differences between the starting images.",
+  "frame_count": 13,
+  "fps": 2,
+  "duration_seconds": 6.5,
+  "cases": {
+    "errorbook": {
+      "title": "Carrying the plate toward the fixture",
+      "caption": "The gripper carries the white plate by its yellow handle toward the red fixture. The correction starts at takeover, with zero lead.",
+      "publication_number": 38,
+      "publication_active_minutes": 30.10136,
+      "after_60_minute_checkpoint": false,
+      "template": "RECOVER_0",
+      "published_to_learner": true,
+      "recorded_human_actions": 12,
+      "recorded_policy_actions": 0,
+      "arm_action_l2_difference": 0.197899,
+      "gripper_commands_unchanged": true,
+      "poster_frame": 10,
+      "files": {
+        "comparison": "errorbook.mp4",
+        "recorded": "errorbook_recorded.mp4",
+        "prediction": "errorbook_prediction.mp4",
+        "poster": "errorbook.webp"
+      },
+      "correction_lead_steps": 0
+    },
+    "handback": {
+      "title": "Aligning the screw at the plate corner",
+      "caption": "Small adjustments keep the screw near the corner hole as control returns to the policy after two human actions.",
+      "publication_number": 76,
+      "publication_active_minutes": 54.392319,
+      "after_60_minute_checkpoint": false,
+      "template": "HANDBACK_2H_10P",
+      "published_to_learner": true,
+      "recorded_human_actions": 2,
+      "recorded_policy_actions": 10,
+      "arm_action_l2_difference": 0.164761,
+      "gripper_commands_unchanged": true,
+      "poster_frame": 7,
+      "files": {
+        "comparison": "handback.mp4",
+        "recorded": "handback_recorded.mp4",
+        "prediction": "handback_prediction.mp4",
+        "poster": "handback.webp"
+      },
+      "policy_resumes_after_action": 2
+    },
+    "coverage": {
+      "title": "Approaching the upright screw",
+      "caption": "The fingers approach the screw beside the yellow handle. In the prediction they stay slightly farther from the screw head.",
+      "publication_number": 85,
+      "publication_active_minutes": 60.164053,
+      "after_60_minute_checkpoint": true,
+      "template": "COVERAGE_SMOOTH",
+      "published_to_learner": true,
+      "recorded_human_actions": 1,
+      "recorded_policy_actions": 11,
+      "arm_action_l2_difference": 0.614126,
+      "gripper_commands_unchanged": true,
+      "poster_frame": 10,
+      "files": {
+        "comparison": "coverage.mp4",
+        "recorded": "coverage_recorded.mp4",
+        "prediction": "coverage_prediction.mp4",
+        "poster": "coverage.webp"
+      },
+      "timing_note": "Published at 60.16 active minutes, after the 60-minute policy checkpoint."
+    }
+  }
+}

@@ -2,7 +2,7 @@
   'use strict';
 
   const catalog = window.ROBOTUTOR_SAFETY_SCREENING;
-  const taskNames = {peg: 'Peg insertion', cable: 'Cable clipping'};
+  const taskNames = {peg: 'Peg insertion', cable: 'Cable clipping', screw: 'Screw assembly'};
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -18,7 +18,7 @@
     return link;
   }
 
-  function create({task, selectedId, onSelect, catalogRows, idPrefix = 'safety', heading = 'Safety filtering', description, evidenceMode = 'legacy'}) {
+  function create({task, selectedId, onSelect, catalogRows, idPrefix = 'safety', heading = 'Safety filtering', description, evidenceMode = 'legacy', visible=true, endpointBadge}) {
     const allRows = catalogRows ?? catalog?.tasks?.[task] ?? [];
     const rowKind = row => row.kind === 'stage' ? 'stage' : 'matched';
     const requested = allRows.find(row => row.id === selectedId);
@@ -29,8 +29,7 @@
     card.id = idPrefix;
     card.append(
       element('p', 'kicker', 'Screening / ' + taskNames[task]),
-      element('h3', '', heading),
-      element('p', 'desc', description || 'Keep useful trajectory diversity, and screen out large predicted deviations. Compare these outcomes across task stages or within one starting window.')
+      element('h3', '', heading)
     );
 
     const modes = element('div', 'tabs safety-modes');
@@ -86,16 +85,23 @@
       next.disabled = select.selectedIndex === rows.length - 1;
       if (remember) onSelect(row.id);
 
+      const details = element('details', 'film-detail safety-method-details');
+      details.append(element('summary', '', 'Filtering rule, endpoints and evidence'));
+      details.append(element('p', 'desc', description || 'Keep useful trajectory diversity, and screen out large predicted deviations. Compare these outcomes across task stages or within one starting window.'));
+      if (endpointBadge) details.append(endpointBadge);
       if (row.endpoint_checks) {
         const endpoint = element('div', 'endpoint-checked safety-pair-endpoints');
-        endpoint.append(element('strong', '', 'Shared start and end · verified for both rows'));
+        endpoint.append(element('strong', '', task === 'screw' ? 'TCP command endpoints verified' : 'Shared start and end · verified for both rows'));
         for (const [key, label] of [['retained', 'Retained'], ['rejected', 'Rejected']]) {
           const error = row.endpoint_checks[key];
           const format = value => value === 0 ? '0' : value < 0.001 ? '<0.001' : value.toFixed(3);
           endpoint.append(element('p', 'endpoint-error-line', label + ': start error ' + format(error.start_error_mm) + ' mm · end error ' + format(error.end_error_mm) + ' mm.'));
         }
-        endpoint.append(element('p', 'caption', 'Each constructed path is checked against its own original path (tolerance ' + (row.endpoint_tolerance_mm ?? 0.001) + ' mm). The two rows may use different recorded windows.'));
-        content.append(endpoint);
+        const tolerance = row.endpoint_tolerance_mm ?? 0.001;
+        endpoint.append(element('p', 'caption', task === 'screw'
+          ? `Each constructed path preserves the start and end of its original TCP commands within ${tolerance} mm.`
+          : `Each constructed path is checked against its own original path (tolerance ${tolerance} mm). The two rows may use different recorded windows.`));
+        details.append(endpoint);
       }
 
       if (rowKind(row) === 'stage') {
@@ -108,26 +114,31 @@
           paragraph.append(element('strong', '', title + ' · ' + stage), document.createTextNode(' ' + explanation));
           context.append(paragraph);
         }
-        content.append(context);
-        content.append(element('p', 'caption safety-peak-deviation', `Peak TCP deviation from original commands: retained ${row.peak_tcp_deviation_mm.retained.toFixed(1)} mm · rejected ${row.peak_tcp_deviation_mm.rejected.toFixed(1)} mm.`));
+        details.append(context);
+        details.append(element('p', 'caption safety-peak-deviation', `Peak TCP deviation from original commands: retained ${row.peak_tcp_deviation_mm.retained.toFixed(1)} mm · rejected ${row.peak_tcp_deviation_mm.rejected.toFixed(1)} mm.`));
       }
       const figure = element('figure', 'player safety-player');
       const video = element('video');
       video.controls = true;
       video.playsInline = true;
-      video.preload = 'metadata';
+      video.preload = (visible || remember) ? 'metadata' : 'none';
       video.src = row.movie;
       video.poster = row.poster;
       video.setAttribute('aria-label', `${taskNames[task]} safety filtering, retained above rejected, recorded video and generated video and TCP comparison`);
       figure.append(video);
       content.append(figure);
-      content.append(element('p', 'caption safety-grid-reading',
-        rowKind(row) === 'stage'
-          ? 'Top: retained during earlier motion. Bottom: rejected during a later precise interaction. The rows start from different recorded observations; each shows its own recording, generated video and full TCP comparison.'
-          : 'Top row: retained. Bottom row: rejected. Both alternatives share the same recorded window. Each row shows the recorded video, generated video and full TCP comparison.'));
+      const acrossStages = rowKind(row) === 'stage';
+      const gridReading = acrossStages
+        ? 'Top: retained during earlier motion. Bottom: rejected during a later precise interaction. The rows start from different recorded observations; each shows its own recording, generated video and full TCP comparison.'
+        : 'Top row: retained. Bottom row: rejected. Both alternatives share the same recorded window. Each row shows the recorded video, generated video and full TCP comparison.';
+      const windowNote = acrossStages ? 'The two rows use different recorded windows.' : 'Both rows use the same recorded window.';
+      details.append(element('p', 'caption safety-grid-reading', task === 'screw'
+        ? `The top row passed the screen. The bottom row exceeded the threshold. ${windowNote} Read each row from left to right for the recording, prediction and TCP command paths.`
+        : gridReading));
 
       const scores = element('div', 'safety-scores');
       scores.append(
+        element('span', 'caption safety-cutoff', `Offline image deviation · ${Number((row.threshold * 100).toFixed(2))}% cutoff`),
         element('span', 'safety-score safety-kept', `Retained · ${(row.retained_score * 100).toFixed(2)}%`),
         element('span', 'safety-score safety-rejected', `Rejected · ${(row.rejected_score * 100).toFixed(2)}%`)
       );
@@ -141,7 +152,7 @@
       const scoreCaption = row.criterion_text || row.score_reference
         ? criterion + ' Reference: ' + referenceName + '.'
         : `Each image-deviation score uses that row’s original-action prediction (${(row.threshold * 100).toFixed(0)}% threshold).`;
-      content.append(element('p', 'caption safety-score-reference', scoreCaption));
+      details.append(element('p', 'caption safety-score-reference', scoreCaption));
 
       const feedback = element('p', 'caption safety-feedback');
       const feedbackText = element('span');
@@ -196,21 +207,17 @@
 
       const links = element('div', 'media-links safety-downloads');
       links.append(download(row.movie, 'Download complete comparison MP4'));
-      content.append(links);
-      const sources = element('details', 'safety-source-downloads');
-      sources.append(element('summary', '', 'Download individual videos'));
+      const sources = element('details', 'film-detail safety-source-downloads');
+      sources.append(element('summary', '', 'Download comparison and individual videos'));
+      sources.append(links);
       const sourceLinks = element('div', 'media-links');
       for (const item of row.downloads || []) sourceLinks.append(download(item.path, item.label));
       sources.append(sourceLinks);
-      content.append(sources);
-
-      const details = element('details', 'safety-method-details');
-      details.append(element('summary', '', 'Filtering rule and evidence'));
       if (row.source_note) details.append(element('p', 'caption', row.source_note));
       if (row.evidence_json) details.append(download(row.evidence_json, 'Download pair evidence'));
       const method = element('div');
       details.append(method);
-      content.append(details);
+      content.append(details,sources);
       if (evidenceMode === 'legacy') {
         window.ROBOTUTOR_EVIDENCE_UI?.append(method, {task, family: 'safety', case: row});
       } else {

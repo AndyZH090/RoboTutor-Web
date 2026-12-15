@@ -3,6 +3,7 @@
   const player = window.ROBOTUTOR_SAFETY_UI;
   const legacy = window.ROBOTUTOR_SAFETY_SCREENING;
   const current = window.ROBOTUTOR_FIXED_SAFETY;
+  const screwPairs = window.ROBOTUTOR_SCREW?.safety || [];
   const endpointEvidence = window.ROBOTUTOR_ENDPOINT_VALIDATION;
 
   function node(tag, className, text) {
@@ -44,19 +45,21 @@
 
   function create(options) {
     if (options.task === 'cable') {
-      const result = player.create(options);
       const badge = node('div', 'endpoint-checked');
       badge.append(node('strong', '', 'Shared start and end · verified'));
       badge.append(node('p', '', 'Both retained and rejected action sequences preserve the original TCP start and end. Only the intermediate path changes; rotation and gripper commands are unchanged.'));
       badge.append(download(endpointEvidence.audit_file, 'Download endpoint verification'));
-      result.element.insertBefore(badge, result.element.querySelector('.safety-modes'));
-      return result;
+      return player.create({...options, endpointBadge:badge});
     }
 
-    const rows = current?.tasks?.peg || [];
-    if (!rows.length) throw new Error('The fixed-endpoint Peg catalogue requires a complete retained/rejected video pair before publication.');
-    rows.forEach(validate);
-    const previous = legacy.tasks.peg;
+    const screw = options.task === 'screw';
+    const rows = screw ? screwPairs : current?.tasks?.peg || [];
+    if (!rows.length) throw new Error(`No fixed-endpoint pairs for ${options.task}.`);
+    for (const row of rows) {
+      validate(row);
+      if (row.task !== options.task) throw new Error(`Fixed safety pair ${row.id}: incorrect task`);
+    }
+    const previous = screw ? [] : legacy.tasks.peg;
     const allIds = [...rows, ...previous].map(row => row.id);
     if (new Set(allIds).size !== allIds.length) throw new Error('New safety pair IDs must be distinct from archived pair IDs.');
     const currentSelected = rows.some(row => row.id === options.selectedId);
@@ -66,12 +69,16 @@
       selectedId: currentSelected ? options.selectedId : undefined,
       catalogRows: rows,
       evidenceMode: 'pair',
-      description: 'Useful path diversity passes the screen; larger predicted deviations are rejected. Each row preserves its own original TCP start and end while changing the intermediate path.'
+      description: screw
+        ? 'This offline screen retains predictions at or below the image-deviation threshold and rejects those above it. Visual agreement cannot establish physical safety or task success.'
+        : 'Useful path diversity passes the screen; larger predicted deviations are rejected. Each row preserves its own original TCP start and end while changing the intermediate path.'
     });
     main.element.classList.add('safety-fixed-pairs');
+    if (!previous.length) return main;
     const historical = player.create({
       ...options,
       selectedId: oldSelected ? options.selectedId : undefined,
+      visible: oldSelected && options.visible,
       catalogRows: previous,
       idPrefix: 'safety-previous',
       heading: 'Previous illustrations',
@@ -94,6 +101,7 @@
   window.ROBOTUTOR_SAFETY_UI = Object.freeze({create});
   window.ROBOTUTOR_SAFETY_COUNTS = Object.freeze({
     peg: {current: current?.tasks?.peg?.length || 0, archived: legacy.tasks.peg.length},
-    cable: {current: legacy.tasks.cable.length, archived: 0}
+    cable: {current: legacy.tasks.cable.length, archived: 0},
+    screw: {current: screwPairs.length, archived: 0}
   });
 })();

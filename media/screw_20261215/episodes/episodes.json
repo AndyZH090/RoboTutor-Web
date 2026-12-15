@@ -1,0 +1,34 @@
+{
+  "task": "Screw assembly",
+  "seed": 42,
+  "source": "Online training replay. Time between observations is uniform for playback. Total duration follows the episode clock. Human intervals are zero-based action indices.",
+  "episodes": [
+    {
+      "episode": 1,
+      "steps": 190,
+      "training_minutes": 1.2959708743498293,
+      "intervention_steps": 185,
+      "intervention_intervals_inclusive": [
+        [
+          3,
+          187
+        ]
+      ],
+      "frames": 191,
+      "elapsed_seconds": 24.594877243041992,
+      "fps": 7.765844825184566,
+      "success": true
+    },
+    {
+      "episode": 68,
+      "steps": 204,
+      "training_minutes": 45.22719840226637,
+      "intervention_steps": 0,
+      "intervention_intervals_inclusive": [],
+      "frames": 205,
+      "elapsed_seconds": 26.21405053138733,
+      "fps": 7.820233639559941,
+      "success": true
+    }
+  ]
+}

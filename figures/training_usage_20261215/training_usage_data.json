@@ -1,0 +1,2110 @@
+{
+  "schema_version": 2,
+  "peg": {
+    "pooled": {
+      "clips": 153,
+      "transitions": 1836,
+      "clips_by_track": {
+        "coverage": 78,
+        "errorbook": 39,
+        "handback": 36
+      },
+      "percent_by_track": {
+        "coverage": 50.98039215686274,
+        "errorbook": 25.49019607843137,
+        "handback": 23.529411764705884
+      },
+      "recorded_sac_transition_uses_lower_bound": 908597,
+      "recorded_synthetic_update_batches_lower_bound": 41738
+    },
+    "runs": [
+      {
+        "seed": 42,
+        "training_minutes_observed": 46.70471192995707,
+        "publication_events": [
+          {
+            "training_minutes": 2.6328691641489663,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 2.6399658640225727,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 4.646129544576009,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 5.866361029942831,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 5.871407945950826,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 5.878081468741099,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 8.083092904090881,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 8.089607135454814,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 8.09447900056839,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 8.098997457822163,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 8.105916003386179,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 9.829875127474468,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 9.834706517060598,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 9.841603950659435,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 11.52197372118632,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 11.529239690303802,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 11.53430845340093,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 11.538919460773467,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 11.544043902556101,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 11.54868502219518,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 13.31231833299001,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 13.320548796653748,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 13.326241644223531,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 13.336024737358093,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 13.34391607840856,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 13.351871971289317,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 18.675979216893513,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 18.68279722134272,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 18.689693582057952,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 18.69480012257894,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 18.70180910428365,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 18.70691000620524,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 18.711863954861958,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 18.718095588684083,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 20.106004722913106,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 20.11120007435481,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 20.11628257036209,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 20.122383244832356,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 25.633836340904235,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 25.6387419740359,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 25.645812435944876,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 25.652718579769136,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 25.659072995185852,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 25.66620078484217,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 25.67236009041468,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 25.67776428461075,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.02692003250122,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.033648467063905,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 29.654768351713816,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 29.659469389915465,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 29.666270983219146,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 29.672790388266247,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 29.67791870435079,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 29.68296509186427,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.88797969420751,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.893544697761534,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.90014119942983,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.907036542892456,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.91387892166774,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.92038088639577,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.92613275845846,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.93209140698115,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 33.97389898697535,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 33.980316094557445,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.71068369547526,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.71554613510768,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.72249283790588,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.72943763335546,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.73431014617284,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.74117071231206,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 39.45783052444458,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 39.46413308382034,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 39.47109498977661,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 39.47769119739532,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 39.483513581752774,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 39.48863349755605,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 42.70969521999359,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 42.71538661321004,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 42.72045445839564,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 42.72623238166173,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 42.73127410809199,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 42.73612984418869,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 42.743310018380484,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 42.74985148111979,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.84639826218287,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.853146914641066,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 45.621343819300336,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 45.62615690628687,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 45.63274650176366,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 45.63955938021342,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 45.6464000026385,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 45.65344397624334,
+            "track": "handback",
+            "transitions": 12
+          }
+        ],
+        "published": {
+          "clips": 92,
+          "transitions": 1104,
+          "clips_by_track": {
+            "coverage": 46,
+            "errorbook": 23,
+            "handback": 23
+          },
+          "percent_by_track": {
+            "coverage": 50.0,
+            "errorbook": 25.0,
+            "handback": 25.0
+          }
+        },
+        "recorded_training_usage": {
+          "series": [
+            {
+              "minute": 4.260213685035706,
+              "real_interaction_step": 1000,
+              "learner_step": 809,
+              "training_transition_uses": 0,
+              "synthetic_update_batches": 0,
+              "published_clips_at_snapshot": 2
+            },
+            {
+              "minute": 7.372807057698568,
+              "real_interaction_step": 2000,
+              "learner_step": 1706,
+              "training_transition_uses": 7065,
+              "synthetic_update_batches": 1413,
+              "published_clips_at_snapshot": 6
+            },
+            {
+              "minute": 10.534475886821747,
+              "real_interaction_step": 3000,
+              "learner_step": 2588,
+              "training_transition_uses": 29229,
+              "synthetic_update_batches": 3177,
+              "published_clips_at_snapshot": 14
+            },
+            {
+              "minute": 13.699348310629526,
+              "real_interaction_step": 4000,
+              "learner_step": 3469,
+              "training_transition_uses": 52135,
+              "synthetic_update_batches": 4939,
+              "published_clips_at_snapshot": 26
+            },
+            {
+              "minute": 17.075316107273103,
+              "real_interaction_step": 5000,
+              "learner_step": 4461,
+              "training_transition_uses": 97284,
+              "synthetic_update_batches": 6924,
+              "published_clips_at_snapshot": 26
+            },
+            {
+              "minute": 20.26018379131953,
+              "real_interaction_step": 6000,
+              "learner_step": 5313,
+              "training_transition_uses": 141536,
+              "synthetic_update_batches": 8626,
+              "published_clips_at_snapshot": 38
+            },
+            {
+              "minute": 25.367169423898062,
+              "real_interaction_step": 7000,
+              "learner_step": 6002,
+              "training_transition_uses": 193536,
+              "synthetic_update_batches": 10626,
+              "published_clips_at_snapshot": 38
+            },
+            {
+              "minute": 28.625689665476482,
+              "real_interaction_step": 8000,
+              "learner_step": 6952,
+              "training_transition_uses": 242936,
+              "synthetic_update_batches": 12526,
+              "published_clips_at_snapshot": 48
+            },
+            {
+              "minute": 31.955994097391763,
+              "real_interaction_step": 9000,
+              "learner_step": 7925,
+              "training_transition_uses": 293558,
+              "synthetic_update_batches": 14473,
+              "published_clips_at_snapshot": 54
+            },
+            {
+              "minute": 35.41915658712387,
+              "real_interaction_step": 10000,
+              "learner_step": 8929,
+              "training_transition_uses": 345766,
+              "synthetic_update_batches": 16481,
+              "published_clips_at_snapshot": 64
+            },
+            {
+              "minute": 39.13855260213216,
+              "real_interaction_step": 11000,
+              "learner_step": 10037,
+              "training_transition_uses": 403408,
+              "synthetic_update_batches": 18698,
+              "published_clips_at_snapshot": 70
+            },
+            {
+              "minute": 42.43606390953064,
+              "real_interaction_step": 12000,
+              "learner_step": 11001,
+              "training_transition_uses": 453536,
+              "synthetic_update_batches": 20626,
+              "published_clips_at_snapshot": 76
+            },
+            {
+              "minute": 45.54954719940822,
+              "real_interaction_step": 13000,
+              "learner_step": 11907,
+              "training_transition_uses": 500648,
+              "synthetic_update_batches": 22438,
+              "published_clips_at_snapshot": 86
+            }
+          ],
+          "transition_uses_lower_bound": 500648,
+          "snapshot_minute": 45.54954719940822,
+          "snapshot_learner_step": 11907
+        },
+        "accepted_q_probes_with_each_track": {
+          "coverage": 242,
+          "errorbook": 242,
+          "handback": 236
+        }
+      },
+      {
+        "seed": 100,
+        "training_minutes_observed": 43.181150968869524,
+        "publication_events": [
+          {
+            "training_minutes": 4.016630140940348,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 4.023097586631775,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 5.1040971318880715,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 7.0993399858474735,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 7.1056684970855715,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 7.111861832936605,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 10.122925877571106,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 10.129104920228322,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 10.135550944010417,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 12.63729739189148,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 12.643605732917786,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 12.650199913978577,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 12.656075270970662,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 15.963692979017894,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 15.969909385840099,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 15.976168847084045,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 15.982294654846191,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 15.988620479901632,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 15.994960077603658,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 19.146027596791587,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 19.152450164159138,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 19.158530537287394,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 19.16480145454407,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 19.17085032860438,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 19.177093764146168,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 22.416713845729827,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 22.42324963013331,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 22.429513331254324,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 22.435672199726106,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 22.44168547789256,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 22.447884809970855,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.53580387830734,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.5422545671463,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.54873102903366,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.555082480112713,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.561041760444642,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.567212239901224,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.573700173695883,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 27.579958021640778,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 29.09291914701462,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 29.099165908495586,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.33948664665222,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.345962468783064,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.35198150873184,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.358068970839184,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.36437248388926,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 32.37037084102631,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.65120502312978,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.660173010826114,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.668543644746144,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.67655512889226,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.76248795588811,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 35.768751641114555,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.023870658874515,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.03030672868093,
+            "track": "handback",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.036485226949054,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.04291106462479,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.04939200480779,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.055845987796786,
+            "track": "coverage",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.06202760140101,
+            "track": "errorbook",
+            "transitions": 12
+          },
+          {
+            "training_minutes": 43.068309179941814,
+            "track": "coverage",
+            "transitions": 12
+          }
+        ],
+        "published": {
+          "clips": 61,
+          "transitions": 732,
+          "clips_by_track": {
+            "coverage": 32,
+            "errorbook": 16,
+            "handback": 13
+          },
+          "percent_by_track": {
+            "coverage": 52.459016393442624,
+            "errorbook": 26.229508196721312,
+            "handback": 21.311475409836067
+          }
+        },
+        "recorded_training_usage": {
+          "series": [
+            {
+              "minute": 5.673820491631826,
+              "real_interaction_step": 1000,
+              "learner_step": 844,
+              "training_transition_uses": 1450,
+              "synthetic_update_batches": 290,
+              "published_clips_at_snapshot": 3
+            },
+            {
+              "minute": 9.150697886943817,
+              "real_interaction_step": 2000,
+              "learner_step": 1777,
+              "training_transition_uses": 11748,
+              "synthetic_update_batches": 2156,
+              "published_clips_at_snapshot": 6
+            },
+            {
+              "minute": 12.457559935251872,
+              "real_interaction_step": 3000,
+              "learner_step": 2700,
+              "training_transition_uses": 35746,
+              "synthetic_update_batches": 4002,
+              "published_clips_at_snapshot": 9
+            },
+            {
+              "minute": 15.905926020940145,
+              "real_interaction_step": 4000,
+              "learner_step": 3634,
+              "training_transition_uses": 60030,
+              "synthetic_update_batches": 5870,
+              "published_clips_at_snapshot": 13
+            },
+            {
+              "minute": 19.22089904944102,
+              "real_interaction_step": 5000,
+              "learner_step": 4550,
+              "training_transition_uses": 106401,
+              "synthetic_update_batches": 7702,
+              "published_clips_at_snapshot": 25
+            },
+            {
+              "minute": 22.97038389444351,
+              "real_interaction_step": 6000,
+              "learner_step": 5649,
+              "training_transition_uses": 163549,
+              "synthetic_update_batches": 9900,
+              "published_clips_at_snapshot": 31
+            },
+            {
+              "minute": 26.22221862077713,
+              "real_interaction_step": 7000,
+              "learner_step": 6598,
+              "training_transition_uses": 212897,
+              "synthetic_update_batches": 11798,
+              "published_clips_at_snapshot": 31
+            },
+            {
+              "minute": 29.390804477532704,
+              "real_interaction_step": 8000,
+              "learner_step": 7529,
+              "training_transition_uses": 261283,
+              "synthetic_update_batches": 13659,
+              "published_clips_at_snapshot": 41
+            },
+            {
+              "minute": 32.49424182573954,
+              "real_interaction_step": 9000,
+              "learner_step": 8427,
+              "training_transition_uses": 307979,
+              "synthetic_update_batches": 15455,
+              "published_clips_at_snapshot": 47
+            },
+            {
+              "minute": 35.63470418453217,
+              "real_interaction_step": 10000,
+              "learner_step": 9333,
+              "training_transition_uses": 355091,
+              "synthetic_update_batches": 17267,
+              "published_clips_at_snapshot": 47
+            },
+            {
+              "minute": 38.933197530110675,
+              "real_interaction_step": 11000,
+              "learner_step": 10349,
+              "training_transition_uses": 407949,
+              "synthetic_update_batches": 19300,
+              "published_clips_at_snapshot": 53
+            }
+          ],
+          "transition_uses_lower_bound": 407949,
+          "snapshot_minute": 38.933197530110675,
+          "snapshot_learner_step": 10349
+        },
+        "accepted_q_probes_with_each_track": {
+          "coverage": 220,
+          "errorbook": 220,
+          "handback": 177
+        }
+      }
+    ]
+  },
+  "cable": {
+    "published_clips": 8,
+    "published_transitions": 96,
+    "counts": {
+      "coverage": {
+        "clips": 5,
+        "transitions": 60,
+        "percent": 62.5
+      },
+      "errorbook": {
+        "clips": 2,
+        "transitions": 24,
+        "percent": 25.0
+      },
+      "handback": {
+        "clips": 1,
+        "transitions": 12,
+        "percent": 12.5
+      }
+    },
+    "publication_events": [
+      {
+        "active_minutes": 0.0,
+        "total": 0,
+        "by_track": {
+          "coverage": 0,
+          "errorbook": 0,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 1.600591790676117,
+        "total": 1,
+        "by_track": {
+          "coverage": 1,
+          "errorbook": 0,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 2.604423443476359,
+        "total": 2,
+        "by_track": {
+          "coverage": 2,
+          "errorbook": 0,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 3.7489199876785277,
+        "total": 3,
+        "by_track": {
+          "coverage": 2,
+          "errorbook": 1,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 3.7548534353574117,
+        "total": 4,
+        "by_track": {
+          "coverage": 3,
+          "errorbook": 1,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 4.804374432563781,
+        "total": 5,
+        "by_track": {
+          "coverage": 3,
+          "errorbook": 2,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 4.810219045480093,
+        "total": 6,
+        "by_track": {
+          "coverage": 4,
+          "errorbook": 2,
+          "handback": 0
+        }
+      },
+      {
+        "active_minutes": 5.8253947774569195,
+        "total": 7,
+        "by_track": {
+          "coverage": 4,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 5.831093200047811,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      },
+      {
+        "active_minutes": 40.0,
+        "total": 8,
+        "by_track": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        }
+      }
+    ],
+    "publication_last_active_minutes": 5.831093200047811,
+    "learner_usage": {
+      "milestone_timeline": [
+        {
+          "active_minutes": 4.7093829154968265,
+          "learner_step": 1762,
+          "real_interaction_steps": 1000,
+          "generated_trajectories": 4,
+          "generated_transitions": 48,
+          "published_trajectories": 4,
+          "published_transitions": 48,
+          "training_transition_uses": 6817,
+          "synthetic_update_batches": 725,
+          "q_rejected_synthetic_batches": 0,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 3,
+              "generated_transitions": 36,
+              "published_trajectories": 3,
+              "published_transitions": 36
+            },
+            "errorbook": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            },
+            "handback": {
+              "generated_trajectories": 0,
+              "generated_transitions": 0,
+              "published_trajectories": 0,
+              "published_transitions": 0
+            }
+          }
+        },
+        {
+          "active_minutes": 8.761494541168213,
+          "learner_step": 3731,
+          "real_interaction_steps": 2000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 60364,
+          "synthetic_update_batches": 4662,
+          "q_rejected_synthetic_batches": 0,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 13.273615046342213,
+          "learner_step": 5938,
+          "real_interaction_steps": 3000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 175154,
+          "synthetic_update_batches": 9077,
+          "q_rejected_synthetic_batches": 0,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 17.753125115235648,
+          "learner_step": 8130,
+          "real_interaction_steps": 4000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 289138,
+          "synthetic_update_batches": 13461,
+          "q_rejected_synthetic_batches": 0,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 23.353116381168366,
+          "learner_step": 10844,
+          "real_interaction_steps": 5000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 417240,
+          "synthetic_update_batches": 18388,
+          "q_rejected_synthetic_batches": 500,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 28.86599212884903,
+          "learner_step": 13524,
+          "real_interaction_steps": 6000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 522826,
+          "synthetic_update_batches": 22449,
+          "q_rejected_synthetic_batches": 1800,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 33.70845803817113,
+          "learner_step": 15999,
+          "real_interaction_steps": 7000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 601632,
+          "synthetic_update_batches": 25480,
+          "q_rejected_synthetic_batches": 3720,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        },
+        {
+          "active_minutes": 39.05275220473607,
+          "learner_step": 18750,
+          "real_interaction_steps": 8000,
+          "generated_trajectories": 8,
+          "generated_transitions": 96,
+          "published_trajectories": 8,
+          "published_transitions": 96,
+          "training_transition_uses": 672404,
+          "synthetic_update_batches": 28202,
+          "q_rejected_synthetic_batches": 6500,
+          "by_track": {
+            "coverage": {
+              "generated_trajectories": 5,
+              "generated_transitions": 60,
+              "published_trajectories": 5,
+              "published_transitions": 60
+            },
+            "errorbook": {
+              "generated_trajectories": 2,
+              "generated_transitions": 24,
+              "published_trajectories": 2,
+              "published_transitions": 24
+            },
+            "handback": {
+              "generated_trajectories": 1,
+              "generated_transitions": 12,
+              "published_trajectories": 1,
+              "published_transitions": 12
+            }
+          }
+        }
+      ],
+      "recorded_cumulative_transition_uses": 682752,
+      "recorded_at_learner_step": 19249,
+      "checkpoint_learner_step": 19250,
+      "logged_batches_with_each_track": {
+        "coverage": 286,
+        "errorbook": 286,
+        "handback": 266
+      }
+    }
+  },
+  "screw": {
+    "seed": 42,
+    "training_minutes_observed": 62.050792380174,
+    "boundary": "Latest timestamped learner activity in the Q-gate and corrective behavior cloning logs.",
+    "published": {
+      "clips": 87,
+      "transitions": 1044,
+      "clips_by_track": {
+        "coverage": 48,
+        "errorbook": 24,
+        "handback": 15
+      },
+      "percent_by_track": {
+        "coverage": 55.172413793103445,
+        "errorbook": 27.586206896551722,
+        "handback": 17.24137931034483
+      }
+    },
+    "publication_events": [
+      {
+        "training_minutes": 2.9337390263875327,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 2.9398573001225787,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 4.1691909273465475,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 7.434199877580007,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 7.440813918908437,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 7.447530929247538,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 7.45421154499054,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 11.560560266176859,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 11.567961219946543,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 11.573893817265828,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 11.579661198457082,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 14.887409011522928,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 14.89315189520518,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 14.898948387304943,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 14.904758667945861,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 14.91059928337733,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 14.916188275814056,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 18.33935995499293,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 18.345335086186726,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 18.351146900653838,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 18.356877581278482,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 18.362701201438902,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 18.368382755915324,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 25.35516402324041,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 25.36101125876109,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 25.367036938667297,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 25.3730144739151,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 25.37901654243469,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 25.38490625222524,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 25.390931395689645,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 25.396757050355276,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 26.91336590051651,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 26.919249347845714,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 30.07801922559738,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 30.08390968243281,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 30.089612730344136,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 30.095620862642924,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 30.10136001110077,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 30.107241785526277,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 33.31794460217158,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 33.32382596731186,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 33.33002117872238,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 33.3356835325559,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 33.34160524606705,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 33.347616426150005,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 36.547960170110066,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 36.553844726085664,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 36.55942975282669,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 36.56532541513443,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 36.57103940645854,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 36.57685698270798,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 39.953071721394856,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 39.95871266523997,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 39.96443605820338,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 39.97007071971893,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 39.97567276557287,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 39.981307462851206,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 42.95575217008591,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 42.9615364631017,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 42.96748695770899,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 42.97350625594457,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 42.979462583859764,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 45.904263055324556,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 45.909928087393446,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 45.91570075352987,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 45.921704339981076,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 45.927485167980194,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 52.73300090233485,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 52.738758321603136,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 52.74447165330251,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 52.75027919610341,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 52.756110107898714,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 52.76200952529907,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 52.76780297756195,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 52.773473755518594,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 54.392318781216936,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 54.398142178853355,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 57.74448680082957,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 57.75030031998952,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 57.75603053172429,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 57.761938110987344,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 57.767534001668295,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 57.77306663195292,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 60.15800693829854,
+        "track": "handback",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 60.16405306259791,
+        "track": "coverage",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 60.170097692807516,
+        "track": "errorbook",
+        "transitions": 12
+      },
+      {
+        "training_minutes": 60.175898353258766,
+        "track": "coverage",
+        "transitions": 12
+      }
+    ],
+    "sixty_minute_checkpoint": {
+      "learner_step": 16540,
+      "clips": 83,
+      "transitions": 996,
+      "clips_by_track": {
+        "coverage": 46,
+        "errorbook": 23,
+        "handback": 14
+      },
+      "percent_by_track": {
+        "coverage": 55.42168674698795,
+        "errorbook": 27.710843373493976,
+        "handback": 16.867469879518072
+      }
+    },
+    "recorded_training_usage": {
+      "transition_uses_lower_bound": 680224,
+      "recorded_at_learner_step": 16749,
+      "synthetic_update_batches_lower_bound": 31800,
+      "logged_batches_with_each_track": {
+        "coverage": 318,
+        "errorbook": 318,
+        "handback": 199
+      },
+      "logged_batches": 335,
+      "last_logged_batch_track_slots": {
+        "coverage": 11,
+        "errorbook": 10,
+        "handback": 5
+      },
+      "series": [
+        {
+          "minute": 3.839496541023254,
+          "learner_step": 637,
+          "real_interaction_step": 1000,
+          "published_clips_at_snapshot": 2,
+          "training_transition_uses": 0,
+          "synthetic_update_batches": 0
+        },
+        {
+          "minute": 6.944223006566365,
+          "learner_step": 1498,
+          "real_interaction_step": 2000,
+          "published_clips_at_snapshot": 3,
+          "training_transition_uses": 6480,
+          "synthetic_update_batches": 1296
+        },
+        {
+          "minute": 9.81310205856959,
+          "learner_step": 2331,
+          "real_interaction_step": 3000,
+          "published_clips_at_snapshot": 7,
+          "training_transition_uses": 14815,
+          "synthetic_update_batches": 2963
+        },
+        {
+          "minute": 14.22057764530182,
+          "learner_step": 3593,
+          "real_interaction_step": 4000,
+          "published_clips_at_snapshot": 11,
+          "training_transition_uses": 44160,
+          "synthetic_update_batches": 5488
+        },
+        {
+          "minute": 17.299086554845175,
+          "learner_step": 4509,
+          "real_interaction_step": 5000,
+          "published_clips_at_snapshot": 17,
+          "training_transition_uses": 67976,
+          "synthetic_update_batches": 7320
+        },
+        {
+          "minute": 20.42373816172282,
+          "learner_step": 5410,
+          "real_interaction_step": 6000,
+          "published_clips_at_snapshot": 23,
+          "training_transition_uses": 91376,
+          "synthetic_update_batches": 9120
+        },
+        {
+          "minute": 23.50018738905589,
+          "learner_step": 6256,
+          "real_interaction_step": 7000,
+          "published_clips_at_snapshot": 23,
+          "training_transition_uses": 134588,
+          "synthetic_update_batches": 10814
+        },
+        {
+          "minute": 27.420130630334217,
+          "learner_step": 7350,
+          "real_interaction_step": 8000,
+          "published_clips_at_snapshot": 33,
+          "training_transition_uses": 191476,
+          "synthetic_update_batches": 13002
+        },
+        {
+          "minute": 30.051066708564758,
+          "learner_step": 8050,
+          "real_interaction_step": 9000,
+          "published_clips_at_snapshot": 33,
+          "training_transition_uses": 227876,
+          "synthetic_update_batches": 14402
+        },
+        {
+          "minute": 32.767444841067,
+          "learner_step": 8784,
+          "real_interaction_step": 10000,
+          "published_clips_at_snapshot": 39,
+          "training_transition_uses": 266044,
+          "synthetic_update_batches": 15870
+        },
+        {
+          "minute": 35.68073420127233,
+          "learner_step": 9565,
+          "real_interaction_step": 11000,
+          "published_clips_at_snapshot": 45,
+          "training_transition_uses": 306630,
+          "synthetic_update_batches": 17431
+        },
+        {
+          "minute": 38.31305975516637,
+          "learner_step": 10335,
+          "real_interaction_step": 12000,
+          "published_clips_at_snapshot": 51,
+          "training_transition_uses": 346696,
+          "synthetic_update_batches": 18972
+        },
+        {
+          "minute": 41.1339471022288,
+          "learner_step": 11158,
+          "real_interaction_step": 13000,
+          "published_clips_at_snapshot": 57,
+          "training_transition_uses": 389492,
+          "synthetic_update_batches": 20618
+        },
+        {
+          "minute": 43.85272576808929,
+          "learner_step": 11952,
+          "real_interaction_step": 14000,
+          "published_clips_at_snapshot": 62,
+          "training_transition_uses": 430780,
+          "synthetic_update_batches": 22206
+        },
+        {
+          "minute": 46.72487638791402,
+          "learner_step": 12772,
+          "real_interaction_step": 15000,
+          "published_clips_at_snapshot": 67,
+          "training_transition_uses": 473420,
+          "synthetic_update_batches": 23846
+        },
+        {
+          "minute": 49.304486282666524,
+          "learner_step": 13525,
+          "real_interaction_step": 16000,
+          "published_clips_at_snapshot": 67,
+          "training_transition_uses": 512550,
+          "synthetic_update_batches": 25351
+        },
+        {
+          "minute": 52.118983789285025,
+          "learner_step": 14278,
+          "real_interaction_step": 17000,
+          "published_clips_at_snapshot": 67,
+          "training_transition_uses": 551732,
+          "synthetic_update_batches": 26858
+        },
+        {
+          "minute": 54.76108208100001,
+          "learner_step": 15050,
+          "real_interaction_step": 18000,
+          "published_clips_at_snapshot": 77,
+          "training_transition_uses": 591876,
+          "synthetic_update_batches": 28402
+        },
+        {
+          "minute": 57.4212748726209,
+          "learner_step": 15817,
+          "real_interaction_step": 19000,
+          "published_clips_at_snapshot": 77,
+          "training_transition_uses": 631734,
+          "synthetic_update_batches": 29935
+        },
+        {
+          "minute": 60.28830814361572,
+          "learner_step": 16626,
+          "real_interaction_step": 20000,
+          "published_clips_at_snapshot": 87,
+          "training_transition_uses": 673802,
+          "synthetic_update_batches": 31553
+        }
+      ]
+    },
+    "q_gate": {
+      "recorded_probes": 329,
+      "accepted_probes": 328
+    },
+    "audit": {
+      "clock_max_error_seconds": 3.124508657492697e-05,
+      "publication_recounts": 20,
+      "batch_counter_bracket_checks": 20,
+      "loaded_transitions_at_last_milestone": 1044,
+      "hra_mode": "off",
+      "templates": {
+        "COVERAGE_TAIL_ANCHOR": 24,
+        "COVERAGE_SMOOTH": 24,
+        "RECOVER_0": 24,
+        "HANDBACK_2H_10P": 15
+      }
+    }
+  },
+  "tracks": {
+    "coverage": "Correction augmentation",
+    "errorbook": "Earlier correction family (RECOVER_0, zero lead)",
+    "handback": "Handback"
+  },
+  "counting_rules": [
+    "Count each completed 12-transition clip once by generated sample ID within a run, at publication to learner replay.",
+    "Times are active learner minutes. Each publication corresponds to one event. The cable series includes cumulative start and end markers.",
+    "A replay use is a synthetic transition slot included in a training batch. Repeated sampling counts each use.",
+    "Replay plots show cumulative counters at saved milestones. Card totals give lower bounds from the final milestones for Peg and later batch logs for Cable and Screw.",
+    "Each run used mixed-batch Q gating with HRA off. Counts of logged batches and probes are sparse. Full replay-use totals per family are unavailable.",
+    "Publication alone does not establish sampling of every clip or the effect of each family on policy performance."
+  ],
+  "coverage": {
+    "peg": "Two runs through their last timestamped learner activity, pooled for shares.",
+    "cable": "One run through the 40-minute checkpoint.",
+    "screw": "One run through the last timestamped learner activity. Four clips arrived after the 60-minute checkpoint."
+  }
+}

@@ -1,0 +1,77 @@
+/* Keep the task and comparison selectors next to the active player. */
+#gallery .toolbar{margin-top:16px;gap:8px 14px;scroll-margin-top:12px}
+#gallery .toolbar .tabs button,#gallery .safety-modes button{padding-block:6px;font-size:.9rem}
+#gallery #count{font-size:.8rem;flex:1 1 240px;text-align:right;line-height:1.45;text-wrap:balance}
+#gallery .film-count-short{display:none}
+#gallery .links{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
+  margin:14px 0 0;padding:4px;border:1px solid #cfdcd4;border-bottom:0;
+  border-radius:14px 14px 0 0;background:#e7efeb;scroll-margin-top:12px
+}
+#gallery .links a{
+  display:grid;place-items:center;min-height:40px;padding:6px 8px;border-radius:9px;
+  text-align:center;color:var(--muted);font-size:.9rem;font-weight:630;
+  line-height:1.3;text-wrap:balance
+}
+#gallery .links a:hover{background:#f6faf7;color:var(--green);text-decoration:none}
+#gallery .links a[aria-current]{background:white;color:var(--green);box-shadow:0 1px 3px #18372721}
+#cards>.card{margin:0 0 10px;padding:14px 18px 8px;border-radius:0 0 14px 14px}
+/* The visible task and section selectors already give these headings. */
+#cards>.card>.kicker,#cards>.card>h3{
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap
+}
+#cards .tools{padding:0;border:0}
+#cards .tools select{min-width:0;text-overflow:ellipsis}
+#cards .tools select,#cards .tools .step{min-height:34px;font-size:.9rem}
+#cards .player{margin:10px 0;border-radius:8px}
+#cards .player video{max-height:72vh}
+#cards .safety-modes{width:fit-content;max-width:100%;margin:0 0 10px}
+#cards .safety-modes button:only-child{padding:4px 10px;cursor:default;background:#f0f4f1;color:var(--green)}
+#cards .safety-cutoff{margin:0}
+#cards .safety-scores{margin:8px 0 12px}
+#gallery .film-detail,#cards .endpoint-archive{margin:0;padding:0;border-top:1px solid var(--line)}
+#gallery .film-detail>summary,#cards .endpoint-archive>summary,#gallery details.note>summary{
+  padding:9px 0;color:var(--green);font-size:.9rem;font-weight:620;line-height:1.45
+}
+#gallery .film-detail[open]{padding-bottom:10px}
+#gallery .film-detail .media-links{gap:6px 18px;margin:6px 0}
+#gallery .film-detail>p{margin:5px 0 10px}
+#gallery .trail-info{margin-top:8px;border:0}
+#gallery details.note{padding:0 10px;border:0;background:transparent}
+#gallery details.note[open]{padding-bottom:8px}
+@media(min-width:761px){
+  #cards .tools{flex-wrap:nowrap}
+  #cards .tools label{flex:none}
+}
+@media(min-width:900px){
+  #cards .safety-card>.safety-modes{float:left;margin:0 18px 10px 0}
+  #cards .safety-card>.tools{min-height:42px}
+  #cards .safety-content{clear:both}
+}
+@media(max-width:760px){
+  #gallery .links{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+  #gallery .links a{font-size:.84rem;min-height:42px;padding:5px}
+  #gallery .toolbar .tabs button,#gallery .safety-modes button{font-size:.83rem}
+  #gallery #count{flex-basis:135px;font-size:.74rem}
+  #gallery .film-count-short{display:inline}
+  #gallery .film-count-full{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  #cards>.card{padding:10px 10px 4px}
+  #cards .tools{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:5px}
+  #cards .tools label{grid-column:1/-1}
+  #cards .tools select{width:100%}
+  #cards .tools .step{padding-inline:5px}
+  #cards .player video{max-height:none}
+  #cards .safety-modes{width:100%}
+  #cards .safety-cutoff{flex-basis:100%}
+  #cards .safety-scores{gap:6px}
+  #cards .safety-score{font-size:.79rem;padding-inline:6px}
+}
+@media(max-width:400px){
+  /* Leave room below the wide two-row comparison for native video controls. */
+  #cards .safety-player video:not(:fullscreen){min-height:calc(44vw + 14px);object-position:50% 0}
+  #gallery .toolbar{column-gap:6px}
+  #gallery #count{flex-basis:105px}
+  #gallery #toggle-trails{padding-inline:9px;font-size:.8rem}
+  #gallery .film-detail>summary{font-size:.83rem}
+  #cards .safety-score{font-size:.75rem;padding-inline:4px}
+}
