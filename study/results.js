@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const {tasks, totals} = window.RESEARCH.stats;
+  const {tasks} = window.RESEARCH.stats;
+  const {tasks: inputs, total} = window.ROBOTUTOR_INPUTS;
   const names = {peg:'Peg insertion', cable:'Cable clipping', screw:'Screw assembly', toy:'PutToy'};
   const story = {
     peg:'Human control fell as the robot learned to line up the collar. The final two policies completed 6 and 7 of their 10 unaided trials.',
@@ -17,12 +18,13 @@
   const tracks = ['coverage','errorbook','handback'];
   const labels = ['Correction augmentation','Correction recovery','Handback'];
   const runs = Object.entries(names).flatMap(([key,name]) => tasks[key].usage.history.map(run =>
-    ({key,run,label:name+(tasks[key].usage.runs>1?' · '+run.seed:'')})));
+    ({key,run,label:name+(tasks[key].usage.runs>1?' · '+run.seed:''),
+      counts:inputs[key].runs.find(r=>r.seed===run.seed)})));
   const byId = id => document.getElementById(id);
   const pct = n => Number(n.toFixed(1))+'%';
   const num = n => n.toLocaleString('en-US');
   const box = byId('plot'), usage = byId('usage-plot');
-  let key = 'peg', current = 0, view = 'clips', selected = 0;
+  let key = 'peg', current = 0, view = 'shares', selected = 0;
   const stroke = (d,color,extra='') =>
     '<path d="'+d+'" stroke="'+color+'" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round" '+extra+'/>';
   const label = (x,y,text,anchor='middle') =>
@@ -110,6 +112,41 @@
     if(view==='history') renderUsage();
   }
   const legend = () => '<div class="rt-family">'+tracks.map((k,i)=>'<span><i class="rt-'+k+'"></i>'+labels[i]+'</span>').join('')+'</div>';
+  const percent=(n,d)=>(100*n/d).toFixed(2)+'%';
+  const taskInputs=Object.keys(names).map(k=>[names[k],inputs[k]]);
+  function sharePlot(){
+    const axis=[0,2,4,6,8,10];
+    const guide=axis.map(t=>'<span>'+t+'%</span>').join('');
+    const summary='<div class="share-head share-grid"><span>Task</span>'+
+      '<span class="share-key data">All data</span><div class="share-axis" aria-hidden="true">'+guide+'</div>'+
+      '<span class="share-key draws">Online training draws</span></div>';
+    const metric=(type,n,d,label)=>'<div class="share-stat '+type+'"><span class="share-key">'+label+'</span>'+
+      '<strong>'+percent(n,d)+'</strong><small>'+num(n)+' / '+num(d)+'</small></div>';
+    const rows=taskInputs.map(([name,d])=>{
+      // The plotted domain is 0–10%. Preserve the unrounded ratios for point placement.
+      const start=1000*d.generated/d.transitions, end=1000*d.uses/d.online_draws;
+      return '<div class="share-row share-grid"><div class="share-name"><strong>'+name+'</strong>'+
+        '<small>'+num(d.clips)+' generated clips</small></div>'+
+        metric('data',d.generated,d.transitions,'All data')+
+        '<div class="share-track" aria-hidden="true"><i style="left:'+start+'%;width:'+(end-start)+'%"></i></div>'+
+        metric('draws',d.uses,d.online_draws,'Online training draws')+'</div>';
+    }).join('');
+    return '<div class="share-plot">'+summary+rows+'</div>';
+  }
+  function countTable(id,caption,columns,cells){
+    const body=[...taskInputs,['All tasks',total]].map(([name,d])=>
+      '<tr><th scope="row">'+name+'</th>'+cells(d).map(x=>'<td>'+(typeof x==='number'?num(x):x)+'</td>').join('')+'</tr>').join('');
+    byId(id).innerHTML='<table aria-label="'+caption+'"><thead><tr><th scope="col">Task</th>'+
+      columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+  }
+  countTable('source-counts','Logged data by source',
+    ['Demos','Real online','Generated','All transitions','Generated share'],
+    d=>[d.demos,d.online,d.generated,d.transitions,percent(d.generated,d.transitions)]);
+  countTable('draw-counts','Online and all training draws',
+    ['Generated draws','Online draws','Online share','Batches with generated data','All draws','All stages share'],
+    d=>[d.uses,d.online_draws,percent(d.uses,d.online_draws),
+      num(d.with_generated)+' / '+num(d.online_batches)+' ('+percent(d.with_generated,d.online_batches)+')',
+      d.all_draws,percent(d.uses,d.all_draws)]);
   function mix() {
     return legend()+'<div class="rt-bars">'+Object.entries(names).map(([k,name])=>{
       const u=tasks[k].usage;
@@ -117,7 +154,7 @@
         const value=pct(u.percent[track]);
         return '<div class="rt-'+track+'" style="width:'+u.percent[track]+'%" title="'+labels[i]+' · '+u.counts[track]+' of '+u.clips+'" aria-label="'+labels[i]+', '+u.counts[track]+' clips, '+value+'"><b>'+value+'</b><span>'+u.counts[track]+'</span></div>';
       }).join('');
-      return '<div class="rt-bar"><div><strong>'+name+'</strong><small>'+u.clips+' clips · '+u.runs+(u.runs===1?' run':' runs')+'</small></div><div class="rt-segments">'+parts+'</div><div class="rt-uses"><strong>'+num(u.uses)+'</strong><small>replay uses</small></div></div>';
+      return '<div class="rt-bar"><div><strong>'+name+'</strong><small>'+u.clips+' clips · '+u.runs+(u.runs===1?' run':' runs')+'</small></div><div class="rt-segments">'+parts+'</div><div class="rt-uses"><strong>'+num(inputs[k].uses)+'</strong><small>generated draws</small></div></div>';
     }).join('')+'</div>';
   }
   function timeline(root,run,uses) {
@@ -151,21 +188,27 @@
   }
   function renderUsage(){
     const history=view==='history';
-    byId('usage-title').textContent=history?'One training run at a time':'Generated clips by task';
+    byId('usage-title').textContent={shares:'Generated share by task',clips:'Generated clips by task',history:'One training run at a time'}[view];
     byId('usage-tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-    if(!history){
-      usage.innerHTML=mix();
-      byId('usage-note').textContent='Bars show the share of published clips in each family. Replay uses count sampled transitions and give recorded lower bounds. The run logs extend past some evaluation checkpoints.';
+    if(view==='shares'){
+      usage.innerHTML=sharePlot();
+      const c=inputs.cable;
+      byId('usage-note').textContent='In cable clipping, the learner drew from just '+num(c.generated)+' generated steps '+num(c.uses)+' times. Across all four tasks, '+num(total.with_generated)+' of '+num(total.online_batches)+' online batches ('+pct(100*total.with_generated/total.online_batches)+') included at least one generated step.';
       return;
     }
-    const {key:k,run}=runs[selected];
+    if(!history){
+      usage.innerHTML=mix();
+      byId('usage-note').textContent='Each bar covers generated clips only. The numbers beneath the percentages count clips. The right column counts repeated draws from all three families during online training.';
+      return;
+    }
+    const {key:k,run,counts}=runs[selected];
     usage.innerHTML='<div class="rt-run-picks" role="group" aria-label="Select a training run">'+runs.map(({label},i)=>'<button type="button" data-run="'+i+'" aria-pressed="'+(i===selected)+'">'+label+'</button>').join('')+'</div>'+
       legend()+'<div class="rt-history"><div><strong>Clips published</strong><div class="rt-history-svg"></div></div><div><strong>Transition uses in training</strong><div class="rt-history-svg"></div></div></div>';
     const detail=k==='cable'?'All eight clips arrived within six minutes. Replay continued long after publication stopped. ':k==='toy'||k==='screw'?'Four clips arrived after the 60-minute checkpoint. ':'The two peg runs are shown separately. ';
-    byId('usage-note').textContent=detail+'Dots show saved milestones. This run logged '+num(run.events.length)+' clips and at least '+num(run.uses)+' transition uses, including any later batch counters.';
+    byId('usage-note').textContent=detail+'The dots show saved milestones. Across the recorded online batches, '+num(counts.uses)+' of '+num(counts.online_draws)+' draws came from generated steps ('+percent(counts.uses,counts.online_draws)+').';
     drawHistory();
   }
-  byId('usage-copy').textContent='Across '+totals.runs+' runs, RoboTutor published '+num(totals.clips)+' clips containing '+num(totals.transitions)+' transitions. Training batches drew those transitions at least '+num(totals.uses)+' times.';
+  byId('usage-copy').innerHTML='Across five runs, '+num(total.clips)+' generated clips supplied '+num(total.generated)+' of '+num(total.transitions)+' training steps <b class="data">('+percent(total.generated,total.transitions)+')</b>. The learner sampled these steps repeatedly. They accounted for <b class="draws">'+percent(total.uses,total.online_draws)+'</b> of all draws for online training.';
   usage.addEventListener('click',e=>{
     const target=e.target.closest('button[data-run]');
     if(!target)return;

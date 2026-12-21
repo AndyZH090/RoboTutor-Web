@@ -20,9 +20,12 @@ The action viewer provides the initial observation and 12 future steps. Its TCP 
 ## Data and playback
 
 - [Evaluation protocol and data limitations](study/data-notes.md)
-- [Training and evaluation records](study/results.json)
+- [Generated data shares by task and run](study/training-shares.csv)
+- [Training and evaluation records](study/training-results.json)
 - [Episode timings and intervention intervals](study/outcomes.json)
 - [Model and training diagram](figures/overview.png)
 - [Earlier version of the site](https://andyzh090.github.io/RoboTutor-Web/archive-20261215.html)
+
+The [training data view](https://andyzh090.github.io/RoboTutor-Web/#training-usage) compares the share of generated steps in the source data with their share of online update draws. The five runs contain 4,032 generated steps among 112,519 recorded transitions (3.58%). Repeated draws account for 2,919,148 of 39,065,600 online training inputs (7.47%). These percentages describe data usage. A controlled comparison is needed to estimate the change in performance caused by augmentation.
 
 Serve the repository root with a static HTTP server, for example `python3 -m http.server 8000`. Open [the local page](http://localhost:8000/). No build, model weights or robot connection are required. The current site starts at `index.html` and uses the scripts and styles in `study/`. The [Manrope font license](study/OFL.txt) accompanies the local font.

@@ -12,11 +12,12 @@
 <link rel="icon" href="figures/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="study/manrope.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="study/project.css">
-<link rel="stylesheet" href="study/plots.css">
+<link rel="stylesheet" href="study/plots.css?v=shares1">
 <script defer src="study/catalog.js"></script>
 <script defer src="study/toy.js"></script>
 <script defer src="study/geometry.js"></script>
-<script defer src="study/results.js"></script>
+<script defer src="study/shares.js"></script>
+<script defer src="study/results.js?v=shares1"></script>
 <script defer src="study/project.js"></script>
 </head>
 <body id="top">
@@ -128,18 +129,26 @@
 </section>
 <section id="training-usage" class="tint"><div class="wrap section">
   <p class="eyebrow">04 &nbsp; / &nbsp; Training data</p>
-  <div class="columns"><h2>Which examples reached the learner?</h2><p id="usage-copy"></p></div>
-  <div class="usage"><div class="line"><h3 id="usage-title">Generated clips by task</h3><div class="choices" id="usage-tabs" role="group" aria-label="Training data view"><button data-view="clips" aria-pressed="true">Clip mix</button><button data-view="history" aria-pressed="false">Replay over time</button></div></div>
+  <div class="columns"><h2>How much generated data did RoboTutor use?</h2><p id="usage-copy"></p></div>
+  <div class="usage"><div class="line"><h3 id="usage-title">Generated share by task</h3><div class="choices" id="usage-tabs" role="group" aria-label="Training data view"><button data-view="shares" aria-pressed="true">Data share</button><button data-view="clips" aria-pressed="false">Clip mix</button><button data-view="history" aria-pressed="false">Replay over time</button></div></div>
     <div id="usage-plot"></div>
-    <p class="fine" id="usage-note"></p>
+    <p class="fine" id="usage-note" aria-live="polite"></p>
+    <div class="resources share-links"><a href="study/training-shares.csv" download>Download counts and shares · CSV ↓</a><a href="study/training-results.json" download>Full data · JSON ↓</a></div>
   </div>
-  <details class="fold"><summary>How to interpret these counts</summary>
-    <p>Each clip contains 12 generated transitions. A clip enters the count when it becomes available in replay. A repeated draw counts as another use. These counts cannot isolate how much a given family contributed to success.</p>
+  <details class="fold" id="share-counts"><summary>Data sources and calculations for each task</summary>
+    <p><strong>Dataset share.</strong> One transition represents one action and the resulting observation. We divide generated transitions by the sum of demonstration steps, real steps in completed training episodes and published generated steps. Each generated clip supplies 12 steps. The two peg runs share one demonstration set. Human takeovers already count as real steps.</p>
+    <div class="table" id="source-counts"></div>
+    <p><strong>Online training share.</strong> We divide generated draws by all draws in online updates, including updates that use only real data. A step can be sampled many times. We count batches of 256 through the last saved block of 100 batches in each learner session, including the sessions before and after a peg restart.</p>
+    <div class="table" id="draw-counts"></div>
+    <p>The last column also includes demonstration-only behavior cloning warm-up and critic calibration. The source counts cover full training logs, which can continue beyond the performance plots and the last batch counter. Publishing a clip makes it available for replay. The logs cannot tell us whether every clip was used or how much it changed success.</p>
+  </details>
+  <details class="fold"><summary>How to read the three clip families</summary>
+    <p>Clip mix divides each family’s count by all generated clips in its task. Replay over time shows cumulative publication and sampling milestones for a single run. Batch counters can extend past the last plotted milestone.</p>
     <p>The logged recovery variant starts at takeover. The earlier-start examples above show a separate offline construction. Training used a learned Q-value gate. In the offline screening examples we compare mean absolute RGB differences in the fixed camera over frames 1–12, scaled by 255. The cable examples use the prediction under the original actions as a reference. The other tasks use the corresponding recording.</p>
-    <div class="resources"><a href="archive-20261215.html#screw-archive">Training predictions from screw assembly ↗</a><a href="study/results.json" download>Full data · JSON ↓</a></div>
+    <div class="resources"><a href="archive-20261215.html#screw-archive">Training predictions from screw assembly ↗</a><a href="study/data-notes.md">Protocol and review flags ↗</a></div>
   </details>
 </div></section>
 </main>
-<footer><div class="wrap line"><a class="brand" href="#top"><img src="figures/mark.svg" alt="" width="30" height="30">RoboTutor</a><div class="resources"><a download href="study/checkpoints.csv">Results CSV ↓</a><a download href="study/results.json">Training data ↓</a><a href="archive-20261215.html">Archive ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
+<footer><div class="wrap line"><a class="brand" href="#top"><img src="figures/mark.svg" alt="" width="30" height="30">RoboTutor</a><div class="resources"><a download href="study/checkpoints.csv">Results CSV ↓</a><a download href="study/training-shares.csv">Data shares ↓</a><a download href="study/training-results.json">Training data ↓</a><a href="archive-20261215.html">Archive ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
 </body>
 </html>
