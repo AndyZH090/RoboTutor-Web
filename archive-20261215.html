@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer"><meta name="description" content="RoboTutor: human interventions as practice for an interactive world model and a real-robot policy.">
+  <title>RoboTutor · Interactive World Model Practice</title>
+  <link rel="icon" href="figures/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=screw_20261215"><link rel="stylesheet" href="evidence_20261205.css"><link rel="stylesheet" href="evidence_20261205_r2.css"><link rel="stylesheet" href="evidence_20261206_r3.css"><link rel="stylesheet" href="safety_20261208_stage.css">
+  <link rel="stylesheet" href="screw_assembly_20261215.css">
+  <script defer src="catalog_cable_diverse_20261204_v2.js"></script><script defer src="tracking_cable_diverse_20261204.js"></script><script defer src="playback_cable_diverse_20261204_v2.js"></script><script defer src="previews_cable_diverse_20261204.js"></script><script defer src="evidence_catalog_20261205.js"></script><script defer src="evidence_catalog_20261205_r2.js?v=paper_webp_20261206"></script><script defer src="media_catalog_20261206_r3.js"></script><script defer src="media_catalog_20261206_r4.js"></script><script defer src="evidence_ui_20261208.js"></script><script defer src="safety_catalog_20261208.js"></script><script defer src="safety_catalog_20261208_stage.js"></script><script defer src="safety_fixed_pairs_catalog_20261208.js"></script><script defer src="safety_short_captions_20261210.js"></script><script defer src="safety_detail_short_captions_20261210.js"></script><script defer src="screw_catalog_20261215.js"></script><script defer src="safety_ui_20261208_fixed_pairs.js?v=screw_20261215"></script><script defer src="safety_endpoint_catalog_20261208.js"></script><script defer src="safety_fixed_pairs_wrapper_20261208.js?v=screw_20261215"></script><script defer src="gallery.js?v=screw_20261215"></script>
+  <script defer src="screw_assembly_20261215.js"></script>
+  <link rel="stylesheet" href="training_usage_20261215.css"><script defer src="training_usage_catalog_20261215.js"></script><script defer src="training_usage_ui_20261215.js"></script>
+  <link rel="stylesheet" href="safety_endpoint_review_20261208.css">
+  <link rel="stylesheet" href="filmroom_compact_20261215.css">
+</head>
+<body id="top">
+<a class="skip" href="#gallery">Skip to the videos</a>
+<header><div class="wrap bar"><a class="brand" href="#top"><img src="figures/mark.svg" alt="">RoboTutor</a><nav><a href="#method">Method</a><a href="#results">Results</a><a href="#gallery">Film room</a><a href="#training-usage">Training usage</a></nav></div></header>
+<main>
+<section class="hero wrap">
+  <p class="kicker">Real-world robot learning</p>
+  <h1>RoboTutor<span>.</span></h1><p class="subtitle">Real-World Visual Reinforcement Learning<br>with Interactive World Model Augmentation</p>
+  <p class="intro">One human intervention teaches a robot <em>where</em> to adjust, <em>when</em> to correct and <em>how</em> to take back control.</p>
+  <a class="cta" href="#gallery">Explore paired rollouts <span aria-hidden="true">↓</span></a>
+</section>
+<section class="wrap teaser" aria-labelledby="peek-title">
+  <div class="tabs peek-picker" role="group" aria-label="Choose a close-up"><button type="button" data-peek="screw" aria-pressed="true">Screw assembly</button><button type="button" data-peek="peg" aria-pressed="false">Peg insertion</button></div>
+  <div class="row-head"><div><p class="kicker">A closer look · Peg insertion</p><h2 id="peek-title">Catch the deviation before takeover.</h2></div><a id="peek-link" href="#earlier">Inspect the full clip →</a></div>
+  <div class="triptych"><figure><img src="peek/real.webp" alt="Full recorded dual-camera observation at takeover"><figcaption>Recorded intervention</figcaption></figure><figure><img src="peek/factual.webp" alt="Same time, original actions in the world model"><figcaption>Prediction · original actions</figcaption></figure><figure><img src="peek/constructed.webp" alt="Same time, earlier correction in the world model"><figcaption>Prediction · earlier correction</figcaption></figure></div>
+  <p id="peek-note" class="caption">Frame 6 of the same source window. Wrist and fixed-camera images are shown in full. The circle, when available, tracks the visible red ring.</p>
+</section>
+<section class="wrap reading" id="method"><div class="topline"><p class="kicker">01 / Method</p><h2>From a correction to targeted practice.</h2></div>
+  <p>RoboTutor changes the actions around a human intervention. Cosmos predicts the resulting motion, and a critic screens the generated samples before the policy learns from them.</p>
+  <details class="method-diagram"><summary>Explore the learning loop</summary>
+  <figure class="plate"><a href="figures/overview.png"><img src="figures/overview.png" loading="lazy" alt="World model, action construction, policy learning and mastery feedback in the RoboTutor loop"></a><figcaption>The interactive world model and the real-robot policy form a learning loop.</figcaption></figure>
+    <p class="caption">A LoRA adapter specializes the action-conditioned world model for each task. The learner combines actor–critic updates with corrective behavior cloning. Differences between the reference and the current policy guide which interventions to revisit.</p>
+  </details>
+  <div class="method-window" aria-label="Screw assembly examples"><strong>See it in screw assembly</strong><a href="?task=screw#coverage">Vary the route</a><a href="?task=screw#earlier">Correct sooner</a><a href="?task=screw#handback">Return control</a><a href="?task=screw#safety">Screen a prediction</a></div>
+</section>
+<section class="wrap reading" id="results">
+  <div class="topline"><p class="kicker">02 / Real-robot results</p><h2 id="result-title">Screw assembly on the real robot.</h2></div>
+  <div class="tabs result-picker" role="group" aria-label="Choose a real-robot result">
+    <button type="button" data-result="screw" aria-pressed="true">Screw assembly</button>
+    <button type="button" data-result="cable" aria-pressed="false">Cable clipping</button>
+  </div>
+  <div id="screw-result">
+    <p>Follow the plate from pickup to placement, then watch the gripper align the screw. Switch episodes to compare human involvement.</p>
+    <figure class="plate recording">
+      <div class="row-head episode-heading">
+        <div class="tabs episode-picker" role="group" aria-label="Choose a recorded episode">
+          <button type="button" data-episode="68" aria-pressed="true">Episode 68</button>
+          <button type="button" data-episode="01" aria-pressed="false">Episode 1</button>
+        </div>
+        <span class="episode-count" aria-live="polite">0 of 204 steps under human control</span>
+      </div>
+      <div class="shot-labels"><span>Wrist camera</span><span>Fixed camera</span></div>
+      <video controls muted playsinline preload="none" width="1104" height="414" aria-label="Screw assembly, episode 68, recorded wrist and fixed views" poster="media/screw_20261215/episodes/episode_68.webp" src="media/screw_20261215/episodes/episode_68.mp4"></video>
+      <div class="chapter-list" role="group" aria-label="Jump to a step in the recording"></div>
+      <figcaption id="episode-context">At 45.2 minutes of training, the policy completed all 204 steps without a human takeover.</figcaption>
+      <div class="media-links">
+        <a download href="media/screw_20261215/episodes/episode_68.mp4" id="episode-download">Download episode 68</a>
+        <a href="media/screw_20261215/episodes/episodes.json" download>Episode records</a>
+      </div>
+    </figure>
+    <details class="training-overview">
+      <summary>How often did the operator step in during the first hour?</summary>
+      <a href="figures/screw_20261215/interventions.svg"><img loading="lazy" src="figures/screw_20261215/interventions.svg" alt="Human intervention share across 90 completed episodes, with the recorded episodes highlighted. The five-episode mean fell from 97.3% at minute five to 11.9% at minute sixty."></a>
+      <p class="caption">Seed 42 · Each dot shows the share of steps under human control in one completed episode. The line averages the last five episodes. The two recordings above are examples from this run.</p>
+      <div class="media-links"><a href="figures/screw_20261215/interventions.svg" download>Download SVG</a><a href="figures/screw_20261215/interventions.csv" download>Download all 90 episodes</a></div>
+    </details>
+  </div>
+  <div id="cable-result" hidden>
+  <p>The quantitative evaluations below are from the training experiments. The counterfactual films further down were generated separately for qualitative inspection.</p>
+  <figure class="plate"><a href="figures/training-curves.png"><img src="figures/training-curves.png" loading="lazy" alt="Cable-clipping success, intervention and episode length over training time"></a><figcaption>Training time is measured in minutes. Open the figure for the original resolution.</figcaption></figure>
+  <details class="robust"><summary>Robustness evaluation at the 40-minute checkpoint</summary><div><img src="figures/robustness.png" alt="Robustness evaluation, nominal versus disturbed" loading="lazy"><img src="figures/robustness-table.png" alt="Robustness evaluation table" loading="lazy"></div></details>
+  </div>
+</section>
+<section class="filmroom" id="gallery"><div class="wrap">
+  <p class="kicker">03 / Paired world-model rollouts</p><h2>One intervention, three kinds of practice.</h2>
+  <p class="intro">Same starting image, same random seed. Compare the recording with two Cosmos predictions over 12 actions.</p>
+  <div class="toolbar"><div role="group" aria-label="Choose the task" class="tabs"><button data-task="peg" type="button">Peg insertion</button><button data-task="cable" type="button">Cable clipping</button><button data-task="screw" type="button">Screw assembly</button></div><div class="tabs"><button id="toggle-trails" type="button" aria-pressed="false" aria-controls="cards">Show gripper trails</button></div><span id="count" aria-live="polite"></span></div>
+  <p id="trail-legend" class="caption" hidden>Bright dots track the visible gripper-tip center in the fixed-camera image. Trails accumulate from frame 0 to the current frame. Each recording and prediction is tracked independently. These are 2D image estimates, not calibrated 3D TCP measurements; uncertain points are omitted. The frame sequences below remain unannotated. The trail toggle applies to the three practice sections.</p>
+  <p class="links"><a href="#coverage">Correction augmentation</a><a href="#earlier">Earlier correction</a><a href="#handback">Handback</a><a href="#safety">Safety filtering</a></p>
+  <div id="cards" aria-label="Three practice families and safety filtering"></div>
+  <noscript><p>Enable JavaScript to select examples. The comparisons are also available as ordinary MP4 files in the repository’s media directory.</p></noscript>
+  <details class="note"><summary>Reading the films</summary><p>Each prediction uses the same real observation at frame 0. The sequence shows the recording, the original-action prediction and the constructed-action prediction. TCP paths come from integrating commands in a shared coordinate frame. Predicted images can drift even when command endpoints match.</p><p>The examples use selected offline action changes, sometimes larger than those used in training. For original training clips, see <a href="#screw-archive">the training archive</a>.</p></details>
+</div></section>
+<section class="wrap reading training-usage" id="training-usage" aria-labelledby="training-usage-title">
+  <div class="topline"><p class="kicker">04 / Training practice</p><h2 id="training-usage-title">Which samples reached training?</h2></div>
+  <p>Training batches included all three families for every task. The bars count distinct clips. The timeline tracks repeated sampling.</p>
+  <div class="tabs usage-view-tabs" role="group" aria-label="Choose the training evidence view"><button type="button" data-usage-view="composition" aria-pressed="true">Overall shares</button><button type="button" data-usage-view="timeline" aria-pressed="false">Across training</button></div>
+  <figure class="plate usage-figure">
+    <a id="usage-figure-open" href="figures/training_usage_20261215/published_composition.svg"><picture>
+      <source id="usage-figure-narrow" media="(max-width: 760px)" srcset="figures/training_usage_20261215/published_composition_mobile.svg">
+      <img id="usage-figure-image" src="figures/training_usage_20261215/published_composition.svg" loading="lazy" alt="Published clips for correction augmentation, earlier correction and handback, respectively. Peg insertion had 78, 39 and 36. Cable clipping had 5, 2 and 1. Screw assembly had 48, 24 and 15.">
+    </picture></a>
+    <figcaption id="usage-figure-caption" aria-live="polite">Each clip contains 12 transitions. Shares reflect actual publications to learner replay. Peg insertion pools two seeds. Cable clipping and screw assembly each show one run.</figcaption>
+  </figure>
+  <div class="media-links usage-downloads"><a id="usage-download-svg" href="figures/training_usage_20261215/published_composition.svg" download>Download SVG</a><a id="usage-download-png" href="figures/training_usage_20261215/published_composition.png" download>Download PNG</a><a id="usage-download-pdf" href="figures/training_usage_20261215/published_composition.pdf" download>Download PDF</a><a href="figures/training_usage_20261215/training_usage_data.json" download>Download data &amp; evidence</a></div>
+  <details class="usage-breakdown"><summary>Replay counts and training variants by task</summary>
+  <p class="caption usage-family-note">Family names follow the film room. All clips in the “Earlier correction” family used RECOVER_0, the zero-step-lead variant that starts the correction at the recorded takeover.</p>
+  <div class="usage-run-cards">
+    <article class="card usage-run"><p class="kicker">Peg insertion · seeds 42 &amp; 100</p><h3>153 published clips</h3><p class="usage-count">1,836 unique generated transitions</p><p class="usage-replay"><strong>≥908,597</strong> recorded replay uses</p><p class="caption">The two runs cover 46.7 and 43.2 active minutes. The replay count combines the last saved milestone from each run.</p></article>
+    <article class="card usage-run"><p class="kicker">Cable clipping · one run</p><h3>8 published clips</h3><p class="usage-count">96 unique generated transitions</p><p class="usage-replay"><strong>≥682,752</strong> recorded replay uses</p><p class="caption">The last clip arrived at 5.83 minutes. The learner kept sampling from this pool through the 40-minute checkpoint.</p></article>
+    <article class="card usage-run"><p class="kicker">Screw assembly · seed 42</p><h3>87 published clips</h3><p class="usage-count">1,044 unique generated transitions</p><p class="usage-replay"><strong>≥680,224</strong> recorded replay uses</p><p class="caption">The learner had 83 clips available at the 60-minute checkpoint. Four more arrived before the last recorded activity at 62.1 active minutes.</p></article>
+  </div>
+  </details>
+  <details class="run-archive" id="screw-archive">
+    <summary>See three clips from the screw assembly training run</summary>
+    <p class="caption">These predictions come from the 87 clips published to replay during training. The film room above uses separate offline predictions to make each action change easier to see.</p>
+    <div class="tabs" aria-label="Choose a training clip" role="group">
+      <button type="button" data-archive="coverage" aria-pressed="true">Augmentation</button>
+      <button type="button" data-archive="errorbook" aria-pressed="false">Correction</button>
+      <button type="button" data-archive="handback" aria-pressed="false">Handback</button>
+    </div>
+    <div class="archive-views"><span>Recorded video</span><span>Training prediction</span></div>
+    <video width="1024" height="256" controls muted playsinline preload="none" aria-label="Recorded video and screw assembly training prediction" src="media/screw_20261215/archive/coverage.mp4" poster="media/screw_20261215/archive/coverage.webp"></video>
+    <p class="caption" aria-live="polite" id="archive-context"></p>
+    <div class="media-links">
+      <a download data-file="" href="media/screw_20261215/archive/coverage.mp4">Comparison MP4</a>
+      <a download data-file="_recorded" href="media/screw_20261215/archive/coverage_recorded.mp4">Recording</a>
+      <a download data-file="_prediction" href="media/screw_20261215/archive/coverage_prediction.mp4">Training prediction</a>
+      <a download href="media/screw_20261215/archive/archive.json">Clip records</a>
+    </div>
+  </details>
+  <p class="caption usage-takeaway">These counts measure use in training. They cannot isolate each family’s effect on success.</p>
+  <details class="usage-method"><summary>Counting rules and training coverage</summary><ul>
+    <li>Each completed clip counts once per generated sample ID within a run, when the system publishes it for learner replay. The records do not show whether the learner sampled every clip.</li>
+    <li>One replay use is one synthetic transition in a learning batch. Sampling the same transition again adds another use. Full replay totals by family are unavailable, so the shares describe published clips.</li>
+    <li>The timeline shows replay counters saved every 1,000 real interactions. Card totals are lower bounds. Peg uses the final saved milestones. Cable uses a batch log one learner step before its 40-minute checkpoint. Screw uses the last batch log at learner step 16,749, after the final milestone of 673,802 uses at 60.29 minutes.</li>
+    <li>These runs used Q-gated synthetic replay with HRA off. The safety section demonstrates a separate offline image-deviation check.</li>
+  </ul></details>
+</section>
+
+</main><footer class="wrap"><span>RoboTutor · Real-world robot learning</span><a href="#top">Back to top ↑</a></footer></body></html>
