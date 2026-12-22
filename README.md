@@ -15,6 +15,15 @@ RoboTutor uses a video world model to explore alternative actions around human i
 
 Select a task on the homepage to play two full training episodes together. Orange intervals indicate human control. Each pair shows two selected successes. [Checkpoint counts](study/checkpoints.csv) cover separate autonomous tests.
 
+The [camera views](https://andyzh090.github.io/RoboTutor-Web/#cameras) pair a wrist image with a fixed image from the same recorded observation. Each pair links to two original 640 × 480 JPEGs. Open a pair for a larger view or download all eight photos in one ZIP.
+
+| Task | Source | Wrist camera | Fixed camera |
+| --- | --- | --- | --- |
+| Peg insertion | Episode 76, step 97 | [Wrist](study/cameras/peg-insertion-wrist.jpg) | [Fixed](study/cameras/peg-insertion-fixed.jpg) |
+| Cable clipping | Human demonstration 1, step 60 | [Wrist](study/cameras/cable-clipping-wrist.jpg) | [Fixed](study/cameras/cable-clipping-fixed.jpg) |
+| Screw assembly | Episode 68, step 192 | [Wrist](study/cameras/screw-assembly-wrist.jpg) | [Fixed](study/cameras/screw-assembly-fixed.jpg) |
+| PutToy | Episode 35, step 153 | [Wrist](study/cameras/puttoy-wrist.jpg) | [Fixed](study/cameras/puttoy-fixed.jpg) |
+
 The action viewer provides the initial observation and 12 future steps. Its TCP paths come from commands. Gripper trails estimate positions in the camera image. The offline image-deviation screen illustrates a reason to reject a prediction. The learned critic used in training made a separate decision.
 
 ## Data and playback

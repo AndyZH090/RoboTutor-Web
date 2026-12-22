@@ -13,6 +13,8 @@
 <link rel="preload" as="font" href="study/manrope.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="study/project.css">
 <link rel="stylesheet" href="study/plots.css?v=shares1">
+<link rel="stylesheet" href="study/cameras.css">
+<script defer src="study/cameras.js"></script>
 <script defer src="study/catalog.js"></script>
 <script defer src="study/toy.js"></script>
 <script defer src="study/geometry.js"></script>
@@ -24,7 +26,7 @@
 <a class="skip" href="#main">Skip to research</a>
 <header class="mast"><div class="wrap">
   <a href="#top" class="brand"><img src="figures/mark.svg" width="34" height="34" alt="">RoboTutor</a>
-  <nav aria-label="Main"><a href="#tasks">Tasks</a><a href="#method">Method</a><a href="#gallery">Comparisons</a><a href="#results">Results</a><a href="#training-usage">Training data</a></nav>
+  <nav aria-label="Main"><a href="#tasks">Tasks</a><a href="#method">Method</a><a href="#cameras">Cameras</a><a href="#gallery" aria-label="Comparisons"><span class="wide-label">Comparisons</span><span class="short-label">Clips</span></a><a href="#results">Results</a><a href="#training-usage" aria-label="Training data"><span class="wide-label">Training data</span><span class="short-label">Data</span></a></nav>
   <a class="repo" href="https://github.com/AndyZH090/RoboTutor-Web" target="_blank" rel="noopener">Project files <span aria-hidden="true">↗</span></a>
 </div></header>
 <main id="main">
@@ -78,8 +80,86 @@
     <a href="figures/overview.png" download>Download architecture figure ↓</a>
   </details>
 </section>
+<section id="cameras" class="wrap section" aria-labelledby="cameras-title">
+  <p class="eyebrow">02 &nbsp; / &nbsp; Camera views</p>
+  <div class="line camera-intro">
+    <div><h2 id="cameras-title">What the robot sees</h2>
+      <p class="intro">The wrist camera follows the gripper. The fixed camera shows the surrounding workspace. Each pair captures the same step on the real robot.</p>
+    </div>
+    <button class="button dark" id="camera-zip" hidden>Download all 8 photos <span aria-hidden="true">↓</span></button>
+  </div>
+  <div class="subline camera-help"><span>Select a photo to enlarge both views.</span><span id="camera-status" role="status">Original JPEGs · 640 × 480</span></div>
+  <div class="camera-grid">
+    <article class="camera-case">
+      <div class="line camera-case-title"><h3>Peg insertion</h3><span>Training episode 76 · Step 97</span></div>
+      <div class="camera-pair">
+        <figure>
+          <a class="camera-photo" href="study/cameras/peg-insertion-wrist.jpg" aria-label="Enlarge Peg insertion camera pair from the wrist camera"><img loading="lazy" width="640" height="480" src="study/cameras/peg-insertion-wrist.jpg" alt="Close view of the wooden peg inside the square opening"></a>
+          <figcaption>Wrist camera<a href="study/cameras/peg-insertion-wrist.jpg" download aria-label="Download Peg insertion wrist camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+        <figure>
+          <a class="camera-photo" href="study/cameras/peg-insertion-fixed.jpg" aria-label="Enlarge Peg insertion camera pair from the fixed camera"><img loading="lazy" width="640" height="480" src="study/cameras/peg-insertion-fixed.jpg" alt="The gripper lowers the red collar over the upright peg"></a>
+          <figcaption>Fixed camera<a href="study/cameras/peg-insertion-fixed.jpg" download aria-label="Download Peg insertion fixed camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+      </div>
+      <p class="camera-action">The square peg enters the red collar.</p>
+    </article>
+    <article class="camera-case">
+      <div class="line camera-case-title"><h3>Cable clipping</h3><span>Human demonstration 1 · Step 60</span></div>
+      <div class="camera-pair">
+        <figure>
+          <a class="camera-photo" href="study/cameras/cable-clipping-wrist.jpg" aria-label="Enlarge Cable clipping camera pair from the wrist camera"><img loading="lazy" width="640" height="480" src="study/cameras/cable-clipping-wrist.jpg" alt="Blue cable held at the orange clip by the gripper"></a>
+          <figcaption>Wrist camera<a href="study/cameras/cable-clipping-wrist.jpg" download aria-label="Download Cable clipping wrist camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+        <figure>
+          <a class="camera-photo" href="study/cameras/cable-clipping-fixed.jpg" aria-label="Enlarge Cable clipping camera pair from the fixed camera"><img loading="lazy" width="640" height="480" src="study/cameras/cable-clipping-fixed.jpg" alt="The span of the cable across the table and the clip below the gripper"></a>
+          <figcaption>Fixed camera<a href="study/cameras/cable-clipping-fixed.jpg" download aria-label="Download Cable clipping fixed camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+      </div>
+      <p class="camera-action">The gripper presses the cable into the clip.</p>
+    </article>
+    <article class="camera-case">
+      <div class="line camera-case-title"><h3>Screw assembly</h3><span>Training episode 68 · Step 192</span></div>
+      <div class="camera-pair">
+        <figure>
+          <a class="camera-photo" href="study/cameras/screw-assembly-wrist.jpg" aria-label="Enlarge Screw assembly camera pair from the wrist camera"><img loading="lazy" width="640" height="480" src="study/cameras/screw-assembly-wrist.jpg" alt="A screw held just above the mounting hole"></a>
+          <figcaption>Wrist camera<a href="study/cameras/screw-assembly-wrist.jpg" download aria-label="Download Screw assembly wrist camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+        <figure>
+          <a class="camera-photo" href="study/cameras/screw-assembly-fixed.jpg" aria-label="Enlarge Screw assembly camera pair from the fixed camera"><img loading="lazy" width="640" height="480" src="study/cameras/screw-assembly-fixed.jpg" alt="The gripper over the corner of the plate inside the red fixture"></a>
+          <figcaption>Fixed camera<a href="study/cameras/screw-assembly-fixed.jpg" download aria-label="Download Screw assembly fixed camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+      </div>
+      <p class="camera-action">The screw tip lines up with the plate opening.</p>
+    </article>
+    <article class="camera-case">
+      <div class="line camera-case-title"><h3>PutToy</h3><span>Training episode 35 · Step 153</span></div>
+      <div class="camera-pair">
+        <figure>
+          <a class="camera-photo" href="study/cameras/puttoy-wrist.jpg" aria-label="Enlarge PutToy camera pair from the wrist camera"><img loading="lazy" width="640" height="480" src="study/cameras/puttoy-wrist.jpg" alt="Fingertips holding the pink plush rabbit near the drawer rim"></a>
+          <figcaption>Wrist camera<a href="study/cameras/puttoy-wrist.jpg" download aria-label="Download PutToy wrist camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+        <figure>
+          <a class="camera-photo" href="study/cameras/puttoy-fixed.jpg" aria-label="Enlarge PutToy camera pair from the fixed camera"><img loading="lazy" width="640" height="480" src="study/cameras/puttoy-fixed.jpg" alt="Robot carrying the rabbit above an open translucent drawer"></a>
+          <figcaption>Fixed camera<a href="study/cameras/puttoy-fixed.jpg" download aria-label="Download PutToy fixed camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+      </div>
+      <p class="camera-action">The rabbit is held above the open drawer.</p>
+    </article>
+  </div>
+</section>
+<dialog id="camera-dialog" aria-labelledby="camera-title">
+  <div class="line">
+    <div><p id="camera-record" class="eyebrow"></p><h3 id="camera-title"></h3></div>
+    <button class="close" id="camera-close" aria-label="Close camera views" autofocus>×</button>
+  </div>
+  <div class="camera-pair" id="camera-enlarged"></div>
+  <div class="line camera-foot"><p id="camera-caption" aria-live="polite"></p>
+    <div class="row switch"><button id="camera-prev" aria-label="Previous camera pair">←</button><span id="camera-index"></span><button id="camera-next" aria-label="Next camera pair">→</button></div>
+  </div>
+</dialog>
 <section id="gallery" class="tint"><div class="wrap section">
-  <p class="eyebrow">02 &nbsp; / &nbsp; Action comparisons</p>
+  <p class="eyebrow">03 &nbsp; / &nbsp; Action comparisons</p>
   <h2>What changes in 12 steps?</h2>
   <p class="intro">Choose a task and an intervention. Follow the tool center point (TCP) to see how a small change in the command sequence affects the predicted motion.</p>
   <div class="choices" id="film-tasks" role="group" aria-label="Comparison task"></div>
@@ -109,7 +189,7 @@
   <div class="subline"><span>TCP plots integrate commands. Trails estimate gripper position in the camera image.</span><a href="archive-20261215.html#gallery">Earlier film archive ↗</a></div>
 </div></section>
 <section class="wrap section results" id="results">
-  <p class="eyebrow">03 &nbsp; / &nbsp; Experiments</p>
+  <p class="eyebrow">04 &nbsp; / &nbsp; Experiments</p>
   <h2>How often did a person step in?</h2>
   <p class="intro">On all four tasks, people controlled more than half of the steps in the first five minutes and less than 12% in the last five. We also tested saved policies without help to see how often the robot could finish each task on its own.</p>
   <div class="choices" id="result-tasks" role="group" aria-label="Results task"></div>
@@ -128,7 +208,7 @@
   </details>
 </section>
 <section id="training-usage" class="tint"><div class="wrap section">
-  <p class="eyebrow">04 &nbsp; / &nbsp; Training data</p>
+  <p class="eyebrow">05 &nbsp; / &nbsp; Training data</p>
   <div class="columns"><h2>How much generated data did RoboTutor use?</h2><p id="usage-copy"></p></div>
   <div class="usage"><div class="line"><h3 id="usage-title">Generated share by task</h3><div class="choices" id="usage-tabs" role="group" aria-label="Training data view"><button data-view="shares" aria-pressed="true">Data share</button><button data-view="clips" aria-pressed="false">Clip mix</button><button data-view="history" aria-pressed="false">Replay over time</button></div></div>
     <div id="usage-plot"></div>
