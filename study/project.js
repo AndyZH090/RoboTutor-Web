@@ -95,8 +95,17 @@
     set('play-pair',pairVideos().some(v=>!v.paused) ? 'Pause both' : 'Play both');
   }
   function pausePair(){pairVideos().forEach(v=>v.pause())}
+  function releasePair(){
+    // A paused, detached video can keep its range request open in Firefox.
+    for(const v of pairVideos()){
+      v.onplay=v.onpause=v.onended=v.onerror=v.ontimeupdate=v.onseeked=null;
+      v.pause();
+      v.removeAttribute('src');
+      v.load();
+    }
+  }
   function drawPair(){
-    pausePair();
+    releasePair();
     const record=replay[task];
     $('episodes').hidden=false;
     qa('.task').forEach(b=>b.setAttribute('aria-expanded',b.dataset.task===task));
@@ -109,7 +118,7 @@
       const subtitle=i?'Later · Policy alone':'Early · With human help';
       const marks=ep.intervention_intervals_inclusive.map(([a,b])=>`<b style="left:${a*100/ep.steps}%;width:${(b-a+1)*100/ep.steps}%"></b>`).join('');
       return `<figure><figcaption class="line">${subtitle}<span>Episode ${ep.episode} · ${ep.training_minutes.toFixed(1)} min</span></figcaption>
-      <video controls muted playsinline preload="metadata" aria-label="${title(task)} · ${subtitle}" poster="${root+ep.poster}" src="${root+ep.video}"></video>
+      <video controls muted playsinline preload="none" aria-label="${title(task)} · ${subtitle}" poster="${root+ep.poster}" src="${root+ep.video}"></video>
       <div class="rail" aria-hidden="true">${marks}<i></i></div>
       <div class="line fine"><span>${ep.intervention_steps} of ${ep.steps} steps under human control</span><a href="${root+ep.video}" download>MP4 ↓</a></div></figure>`;
     }).join('');
@@ -140,7 +149,7 @@
     showPair();
   };
   $('collapse').onclick=()=>{
-    pausePair();
+    releasePair();
     $('episodes').hidden=true;
     qa('.task').forEach(b=>b.setAttribute('aria-expanded','false'));
     document.querySelector('.task[data-task="'+task+'"]').focus({preventScroll:true});
@@ -191,8 +200,11 @@
     const b=e.target.closest('[data-frame]');
     if(b)pauseAt(Number(b.dataset.frame));
   };
-  movie.onplay=pausePair;
-  function setVideo(preserve=false){
+  // Bound the wait for a stalled first frame. Keep the chosen video, playback
+  // time and speed on a retry, and ignore events from a superseded choice.
+  let startupTimer;
+  function setVideo(preserve=false,retried=false){
+    clearTimeout(startupTimer);
     const item=current(), video=trails&&item.tracked?item.tracked:item;
     const rev=++revision;
     requestedFrame=null;
@@ -201,6 +213,22 @@
     pending=preserve?state:null;
     movie.pause();
     $('feedback').hidden=true;
+    movie.onplay=()=>{
+      pausePair();
+      clearTimeout(startupTimer);
+      if(movie.readyState>=3)return;
+      const start=movie.currentTime;
+      startupTimer=setTimeout(()=>{
+        if(rev!==revision || movie.paused || movie.error || movie.readyState>=3 || movie.currentTime>start+0.25)return;
+        if(!retried){setVideo(true,true);return}
+        $('feedback').querySelector('span').textContent='Still waiting for the video.';
+        $('feedback').hidden=false;
+      },8500);
+    };
+    movie.onplaying=()=>{
+      clearTimeout(startupTimer);
+      $('feedback').hidden=true;
+    };
     movie.onerror=()=>{
       if(rev!==revision||!movie.error)return;
       $('feedback').hidden=false;
@@ -213,11 +241,13 @@
       else if(state.time>0)movie.currentTime=Math.min(state.time,Math.max(0,movie.duration-0.05));
       pending=null;
     };
-    movie.preload=preserve?'metadata':'none';
+    movie.preload=preserve?'auto':'none';
     movie.poster=video.poster||item.poster;
     movie.src=video.movie;
     movie.setAttribute('aria-label',[title(task),modes[mode][0],item.label,trails&&item.tracked?'with trails':''].join(' '));
-    movie.load();
+    // Setting src already starts resource selection. Calling load() here can
+    // override preload="none" and fetch each movie as the user switches tasks.
+    if(retried)movie.load();
     if(state.playing)movie.play().catch(()=>{});
     $('trails').hidden=!item.tracked;
     $('trails').setAttribute('aria-pressed',!!(trails&&item.tracked));
