@@ -2,18 +2,20 @@
   'use strict';
   const {tasks} = window.RESEARCH.stats;
   const {tasks: inputs, total} = window.ROBOTUTOR_INPUTS;
-  const names = {peg:'Peg insertion', cable:'Cable clipping', screw:'Screw assembly', toy:'PutToy'};
+  const names = {peg:'Peg insertion', cable:'Cable clipping', screw:'Screw assembly', toy:'PutToy', trash:'Trash can'};
   const story = {
     peg:'Human control fell as the robot learned to line up the collar. The final two policies completed 6 and 7 of their 10 unaided trials.',
     cable:'By 25 minutes, the robot seated the cable in all ten tests. It repeated that result at each of the next three checkpoints.',
     screw:'Fewer interventions did not guarantee a successful fit. At 60 minutes the same policy completed 5 of 10 trials in one batch and 3 of 10 in another.',
-    toy:'The 40-minute policy has no complete test batch. At 55 minutes, the robot completed both batches of ten unaided trials.'
+    toy:'The 40-minute policy has no complete test batch. At 55 minutes, the robot completed both batches of ten unaided trials.',
+    trash:'The robot pressed the red patch to close the lid in 19 of 20 unaided trials. The two batches tested the same 40-minute policy, with 9 and 10 successes each.'
   };
   const notes = {
     peg:'Pooled by trial count. The 20, 30 and 35 minute evaluations cover one run each. The other checkpoints cover both runs.',
     cable:'One training run and ten autonomous trials per checkpoint. Each intervention point covers the preceding five minutes.',
     screw:'No complete batch at 25 min. The 50 and 55 min labels need review because the gripper stayed open in trials marked successful.',
-    toy:'Complete logs only. The separately entered 40 min rate is omitted. Labels at 35 min need review. The 55 min point stands alone because adjacent checkpoints lack complete tests.'
+    toy:'Complete logs only. The separately entered 40 min rate is omitted. Labels at 35 min need review. The 55 min point stands alone because adjacent checkpoints lack complete tests.',
+    trash:'Only the 40-minute policy has complete test batches. The blue square shows that evaluation. The green line shows human control during training.'
   };
   const tracks = ['coverage','errorbook','handback'];
   const labels = ['Correction augmentation','Correction recovery','Handback'];
@@ -99,7 +101,7 @@
     byId('run-scope').textContent=t.usage.runs+(t.usage.runs===1?' run':' runs')+' · '+end+' min';
     byId('result-name').textContent=names[key];
     byId('result-story').textContent=story[key];
-    byId('result-facts').innerHTML='<div><dt>Human control · first and last 5 min</dt><dd>'+pct(first.percent)+' → '+pct(final.percent)+'</dd></div>'+
+    byId('result-facts').innerHTML='<div><dt>Human control · first and last 5 min shown</dt><dd>'+pct(first.percent)+' → '+pct(final.percent)+'</dd></div>'+
       '<div><dt>Unaided success · '+last.minute+' min</dt><dd>'+last.wins+' / '+last.trials+' <small>('+pct(last.percent)+')</small></dd></div>';
     byId('plot-note').textContent=notes[key];
     byId('checks').innerHTML='<table aria-label="'+names[key]+' checkpoint counts"><thead><tr><th>Minute</th><th>Human steps / all steps</th><th>Successes / trials</th><th>Success rate</th></tr></thead><tbody>'+
@@ -193,7 +195,7 @@
     if(view==='shares'){
       usage.innerHTML=sharePlot();
       const c=inputs.cable;
-      byId('usage-note').textContent='In cable clipping, the learner drew from just '+num(c.generated)+' generated steps '+num(c.uses)+' times. Across all four tasks, '+num(total.with_generated)+' of '+num(total.online_batches)+' online batches ('+pct(100*total.with_generated/total.online_batches)+') included at least one generated step.';
+      byId('usage-note').textContent='In cable clipping, the learner drew from just '+num(c.generated)+' generated steps '+num(c.uses)+' times. Across all five tasks, '+num(total.with_generated)+' of '+num(total.online_batches)+' online batches ('+pct(100*total.with_generated/total.online_batches)+') included at least one generated step.';
       return;
     }
     if(!history){
@@ -204,11 +206,11 @@
     const {key:k,run,counts}=runs[selected];
     usage.innerHTML='<div class="rt-run-picks" role="group" aria-label="Select a training run">'+runs.map(({label},i)=>'<button type="button" data-run="'+i+'" aria-pressed="'+(i===selected)+'">'+label+'</button>').join('')+'</div>'+
       legend()+'<div class="rt-history"><div><strong>Clips published</strong><div class="rt-history-svg"></div></div><div><strong>Transition uses in training</strong><div class="rt-history-svg"></div></div></div>';
-    const detail=k==='cable'?'All eight clips arrived within six minutes. Replay continued long after publication stopped. ':k==='toy'||k==='screw'?'Four clips arrived after the 60-minute checkpoint. ':'The two peg runs are shown separately. ';
+    const detail=k==='trash'?'The learner received 49 clips by minute 40 and 22 more later. ':k==='cable'?'All eight clips arrived within six minutes. Replay continued long after publication stopped. ':k==='toy'||k==='screw'?'Four clips arrived after the 60-minute checkpoint. ':'The two peg runs are shown separately. ';
     byId('usage-note').textContent=detail+'The dots show saved milestones. Across the recorded online batches, '+num(counts.uses)+' of '+num(counts.online_draws)+' draws came from generated steps ('+percent(counts.uses,counts.online_draws)+').';
     drawHistory();
   }
-  byId('usage-copy').innerHTML='Across five runs, '+num(total.clips)+' generated clips supplied '+num(total.generated)+' of '+num(total.transitions)+' training steps <b class="data">('+percent(total.generated,total.transitions)+')</b>. The learner sampled these steps repeatedly. They accounted for <b class="draws">'+percent(total.uses,total.online_draws)+'</b> of all draws for online training.';
+  byId('usage-copy').innerHTML='Across six runs, '+num(total.clips)+' generated clips supplied '+num(total.generated)+' of '+num(total.transitions)+' training steps <b class="data">('+percent(total.generated,total.transitions)+')</b>. The learner sampled these steps repeatedly. They accounted for <b class="draws">'+percent(total.uses,total.online_draws)+'</b> of all draws for online training.';
   usage.addEventListener('click',e=>{
     const target=e.target.closest('button[data-run]');
     if(!target)return;

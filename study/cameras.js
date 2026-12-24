@@ -92,7 +92,7 @@
       anchor.click();
       anchor.remove();
       setTimeout(()=>URL.revokeObjectURL(anchor.href),60000);
-      status.textContent='ZIP ready · 8 original JPEGs';
+      status.textContent='ZIP ready · '+files.length+' original JPEGs';
     }catch{
       status.textContent='Could not prepare the ZIP. Retry or use the individual JPG links.';
     }finally{bundle.disabled=false}

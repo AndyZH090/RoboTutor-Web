@@ -5,6 +5,17 @@
 .camera-help{margin:24px 0 14px}
 .camera-grid,.camera-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .camera-grid{gap:26px 32px}
+@media(min-width:1060px){
+ .camera-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.5vw,22px)}
+ .camera-grid .camera-pair{grid-template-columns:1fr}
+ .camera-grid .camera-case-title{display:grid;gap:3px}
+ .camera-grid .camera-case-title h3{font-size:19px}
+ .camera-grid .camera-case-title span{font-size:clamp(11px,1vw,12px)}
+}
+@media(min-width:721px) and (max-width:1059px){
+ .camera-case:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
+ .camera-grid .camera-case-title{flex-direction:column;gap:3px}
+}
 .camera-case{border-top:1px solid #c9dcda;padding-top:16px;min-width:0}
 .camera-case-title{align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:14px}
 .camera-case-title h3{font-size:21px}

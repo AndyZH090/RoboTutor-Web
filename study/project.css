@@ -52,11 +52,11 @@ h1 span{color:var(--green)}
 .tasks{padding-bottom:54px}
 .tasks h2{font-size:clamp(22px,2vw,27px)}
 .tasks>.line span,.fine,.subline{font-size:13px;line-height:1.55;color:var(--muted);font-weight:550}
-.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.45vw,20px);margin-top:21px}
+.reel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.45vw,20px);margin-top:21px}
 .task{text-align:left;position:relative;border-radius:14px;color:var(--ink);align-self:start}
 .shot{display:block;border-radius:14px;overflow:hidden;background:#d4e8e1;position:relative}
 .shot img{width:100%;aspect-ratio:1.52;object-fit:cover;transition:transform .35s}
-.task[data-task="toy"] img{object-position:center top}
+.task[data-task="trash"] img,.task[data-task="toy"] img{object-position:center top}
 .task[data-task="cable"] img{object-position:center bottom}
 .shot:after{content:"";position:absolute;inset:0;border:1px solid #142f3b1a;border-radius:inherit;background:linear-gradient(145deg,transparent 54%,#0b282b4a)}
 .playicon{position:absolute;right:13px;bottom:13px;padding:10px;width:38px;height:38px;background:#fffffff2;border-radius:100%;display:grid;place-items:center;z-index:1}
@@ -183,13 +183,18 @@ footer .resources{font-size:13px}
   .repo{display:none}.hero{grid-template-columns:1.3fr 1fr}.arm{margin-left:-4%}.mode{flex-direction:column;align-items:start;padding:12px}
   .playergrid{grid-template-columns:1fr}.screen video{aspect-ratio:auto;min-height:180px}
   .exp-grid{grid-template-columns:1fr}.result-text dl{max-width:500px}.chart{padding:26px}
-  .reel{grid-template-columns:repeat(2,1fr);gap:24px 17px}.pair figcaption{align-items:start;flex-direction:column;gap:1px}
+  .reel{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 17px}
+  .task{grid-column:span 2}
+  .task:nth-child(4){grid-column:2/span 2}
+ .pair figcaption{align-items:start;flex-direction:column;gap:1px}
   .columns{grid-template-columns:1fr;gap:18px}.loop{gap:18px}.loop h3{font-size:19px}
 }
 @media(max-width:720px){
   .event{padding:20px 12px 12px}.event .line{flex-direction:column;align-items:start;gap:5px;padding-inline:7px}
   .control-line{margin:41px 3px 10px}.control-line div{font-size:12px;display:grid;place-items:center;line-height:1.25}
   .windows{grid-template-columns:1fr}.windows a{font-size:13px;padding:10px 8px}.windows b{font-size:14px;margin-bottom:2px}
+  .screen video{min-height:220px}
+  .viewer:has(#trails[hidden]) video{min-height:200px}
   .frames button{padding:7px 11px}
   :root{--nav:94px}.wrap{width:90%}.mast .wrap{display:grid;grid-template-columns:auto auto;gap:0;padding:8px 0 0}
   .brand{font-size:18px;gap:7px}.brand img{width:28px;height:28px}.repo{display:flex;font-size:12px;padding:5px 12px;justify-self:end}
@@ -199,6 +204,10 @@ footer .resources{font-size:13px}
   .lead,.intro,.columns p{font-size:15px;margin:14px 0 0}.columns p{margin:0}.ctas{gap:8px;margin-top:21px}.button{padding:10px 14px;font-size:13px;min-height:43px;gap:9px}
   .arm{margin:0 auto;width:min(100%,370px)}
   .tasks>.line,.usage>.line,footer .line,.pair .fine{flex-direction:column;align-items:flex-start;gap:7px}
+  .reel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reel .task{grid-column:auto}
+  .reel .task:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+  #film-tasks button:last-child:nth-child(odd),#result-tasks button:last-child:nth-child(odd){grid-column:1/-1}
   .tasks{padding-bottom:36px}.task strong{font-size:16px;margin-top:8px}.task small{font-size:12px}.reel{gap:18px 12px;margin-top:15px}
   .playicon{width:30px;height:30px;right:7px;bottom:7px;padding:5px}
   .pair,.loop{grid-template-columns:1fr}.loop{margin-top:24px}.loop article{padding-block:12px 4px}.loop h3{margin:8px 0}

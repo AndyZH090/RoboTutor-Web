@@ -1,0 +1,212 @@
+{
+  "source": "Selected successful UR5 online training episodes. Episode 1 is compared with a later episode with zero intervention steps. These examples do not measure evaluation success rates.",
+  "timing": "Each clip contains all observations plus the terminal frame. Frames are uniformly spaced across the logged episode duration. Human intervention intervals use inclusive, zero-based step indices.",
+  "tasks": {
+    "cable": {
+      "title": "Cable clipping",
+      "description": "Grasp the flexible blue cable, guide it over the orange clip, and press it into place.",
+      "camera": "Global camera. The 128 × 128 policy observation is cropped to 4:3 and upscaled.",
+      "early": {
+        "episode": 1,
+        "steps": 61,
+        "training_minutes": 0.7738956801282862,
+        "intervention_steps": 57,
+        "intervention_intervals_inclusive": [
+          [
+            4,
+            60
+          ]
+        ],
+        "frames": 62,
+        "elapsed_seconds": 8.875749111175537,
+        "fps": 6.98532590149016,
+        "success": true,
+        "poster_frame": 48,
+        "video": "early/cable.mp4",
+        "poster": "early/cable.jpg"
+      },
+      "late": {
+        "episode": 180,
+        "steps": 30,
+        "training_minutes": 36.09281863390158,
+        "intervention_steps": 0,
+        "intervention_intervals_inclusive": [],
+        "frames": 31,
+        "elapsed_seconds": 3.7486660480499268,
+        "fps": 8.26960833923692,
+        "success": true,
+        "poster_frame": 18,
+        "video": "cable.mp4",
+        "poster": "cable.jpg"
+      }
+    },
+    "peg": {
+      "title": "Peg insertion",
+      "description": "Lift the red square collar, align it with the upright wooden peg, and lower it onto the base.",
+      "camera": "Global camera, 640 × 480.",
+      "early": {
+        "episode": 1,
+        "steps": 142,
+        "training_minutes": 1.262043757798771,
+        "intervention_steps": 26,
+        "intervention_intervals_inclusive": [
+          [
+            105,
+            110
+          ],
+          [
+            114,
+            131
+          ],
+          [
+            135,
+            136
+          ]
+        ],
+        "frames": 143,
+        "elapsed_seconds": 18.662367820739746,
+        "fps": 7.662478904931558,
+        "success": true,
+        "poster_frame": 130,
+        "video": "early/peg.mp4",
+        "poster": "early/peg.jpg"
+      },
+      "late": {
+        "episode": 76,
+        "steps": 117,
+        "training_minutes": 37.451113949685045,
+        "intervention_steps": 0,
+        "intervention_intervals_inclusive": [],
+        "frames": 118,
+        "elapsed_seconds": 15.392870664596558,
+        "fps": 7.665886548534492,
+        "success": true,
+        "poster_frame": 97,
+        "video": "peg.mp4",
+        "poster": "peg.jpg"
+      }
+    },
+    "screw": {
+      "title": "Screw assembly",
+      "description": "Seat the plate by its yellow handle, then pick up the upright screw and insert it into a mounting hole.",
+      "camera": "Global camera, 640 × 480.",
+      "early": {
+        "episode": 1,
+        "steps": 190,
+        "training_minutes": 1.2959708743498293,
+        "intervention_steps": 185,
+        "intervention_intervals_inclusive": [
+          [
+            3,
+            187
+          ]
+        ],
+        "frames": 191,
+        "elapsed_seconds": 24.594877243041992,
+        "fps": 7.765844825184566,
+        "success": true,
+        "poster_frame": 91,
+        "video": "early/screw.mp4",
+        "poster": "early/screw.jpg"
+      },
+      "late": {
+        "episode": 68,
+        "steps": 204,
+        "training_minutes": 45.22719840226637,
+        "intervention_steps": 0,
+        "intervention_intervals_inclusive": [],
+        "frames": 205,
+        "elapsed_seconds": 26.21405053138733,
+        "fps": 7.820233639559941,
+        "success": true,
+        "poster_frame": 89,
+        "video": "screw.mp4",
+        "poster": "screw.jpg"
+      }
+    },
+    "toy": {
+      "title": "Put Toy",
+      "description": "Pick up the pink plush toy, place it in the open drawer, then push the drawer closed.",
+      "camera": "Global camera, 640 × 480.",
+      "early": {
+        "episode": 1,
+        "steps": 233,
+        "training_minutes": 1.447011239649146,
+        "intervention_steps": 232,
+        "intervention_intervals_inclusive": [
+          [
+            0,
+            133
+          ],
+          [
+            135,
+            232
+          ]
+        ],
+        "frames": 234,
+        "elapsed_seconds": 29.577577829360962,
+        "fps": 7.911398318280909,
+        "success": true,
+        "poster_frame": 122,
+        "video": "early/toy.mp4",
+        "poster": "early/toy.jpg"
+      },
+      "late": {
+        "episode": 35,
+        "steps": 265,
+        "training_minutes": 26.798426038049122,
+        "intervention_steps": 0,
+        "intervention_intervals_inclusive": [],
+        "frames": 266,
+        "elapsed_seconds": 33.21982026100159,
+        "fps": 8.007267888217832,
+        "success": true,
+        "poster_frame": 138,
+        "video": "toy.mp4",
+        "poster": "toy.jpg"
+      }
+    },
+    "trash": {
+      "title": "Trash can",
+      "description": "Push the hinged lid down with the closed gripper, then press the red mark to shut the bin.",
+      "camera": "Fixed camera, 640 × 480, encoded at 480 × 360.",
+      "early": {
+        "episode": 1,
+        "steps": 58,
+        "training_minutes": 1.0859548927498206,
+        "intervention_steps": 56,
+        "intervention_intervals_inclusive": [
+          [
+            0,
+            52
+          ],
+          [
+            54,
+            56
+          ]
+        ],
+        "frames": 59,
+        "elapsed_seconds": 8.396079540252686,
+        "fps": 7.027089216609141,
+        "success": true,
+        "poster_frame": 47,
+        "video": "early/trash.mp4",
+        "poster": "early/trash.jpg"
+      },
+      "late": {
+        "episode": 126,
+        "steps": 55,
+        "training_minutes": 44.73232755973392,
+        "intervention_steps": 0,
+        "intervention_intervals_inclusive": [],
+        "frames": 56,
+        "elapsed_seconds": 6.938133478164673,
+        "fps": 8.07133506104892,
+        "success": true,
+        "poster_frame": 42,
+        "video": "trash.mp4",
+        "poster": "trash.jpg"
+      }
+    }
+  }
+}

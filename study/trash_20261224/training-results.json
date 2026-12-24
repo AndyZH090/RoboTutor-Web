@@ -1,0 +1,3455 @@
+{
+  "tasks": {
+    "peg": {
+      "minutes": 40,
+      "intervention": [
+        {
+          "minute": 5,
+          "humanSteps": 1056,
+          "steps": 2022,
+          "episodes": 15,
+          "percent": 52.225519287833826
+        },
+        {
+          "minute": 10,
+          "humanSteps": 998,
+          "steps": 3098,
+          "episodes": 22,
+          "percent": 32.21433182698515
+        },
+        {
+          "minute": 15,
+          "humanSteps": 537,
+          "steps": 2800,
+          "episodes": 20,
+          "percent": 19.178571428571427
+        },
+        {
+          "minute": 20,
+          "humanSteps": 509,
+          "steps": 3074,
+          "episodes": 22,
+          "percent": 16.558230318802863
+        },
+        {
+          "minute": 25,
+          "humanSteps": 498,
+          "steps": 2568,
+          "episodes": 18,
+          "percent": 19.39252336448598
+        },
+        {
+          "minute": 30,
+          "humanSteps": 446,
+          "steps": 3040,
+          "episodes": 22,
+          "percent": 14.671052631578947
+        },
+        {
+          "minute": 35,
+          "humanSteps": 510,
+          "steps": 3050,
+          "episodes": 21,
+          "percent": 16.721311475409838
+        },
+        {
+          "minute": 40,
+          "humanSteps": 268,
+          "steps": 2900,
+          "episodes": 21,
+          "percent": 9.241379310344827
+        }
+      ],
+      "success": [
+        {
+          "minute": 5,
+          "wins": 0,
+          "trials": 30,
+          "percent": 0.0,
+          "review": false,
+          "flags": 0,
+          "runs": 2,
+          "seeds": [
+            42,
+            100
+          ]
+        },
+        {
+          "minute": 10,
+          "wins": 3,
+          "trials": 30,
+          "percent": 10.0,
+          "review": false,
+          "flags": 0,
+          "runs": 2,
+          "seeds": [
+            42,
+            100
+          ]
+        },
+        {
+          "minute": 15,
+          "wins": 14,
+          "trials": 30,
+          "percent": 46.666666666666664,
+          "review": false,
+          "flags": 0,
+          "runs": 2,
+          "seeds": [
+            42,
+            100
+          ]
+        },
+        {
+          "minute": 20,
+          "wins": 7,
+          "trials": 10,
+          "percent": 70.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            100
+          ]
+        },
+        {
+          "minute": 25,
+          "wins": 13,
+          "trials": 20,
+          "percent": 65.0,
+          "review": false,
+          "flags": 0,
+          "runs": 2,
+          "seeds": [
+            42,
+            100
+          ]
+        },
+        {
+          "minute": 30,
+          "wins": 17,
+          "trials": 20,
+          "percent": 85.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            100
+          ]
+        },
+        {
+          "minute": 35,
+          "wins": 7,
+          "trials": 10,
+          "percent": 70.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            100
+          ]
+        },
+        {
+          "minute": 40,
+          "wins": 13,
+          "trials": 20,
+          "percent": 65.0,
+          "review": false,
+          "flags": 0,
+          "runs": 2,
+          "seeds": [
+            42,
+            100
+          ]
+        }
+      ],
+      "latest": {
+        "minute": 40,
+        "wins": 13,
+        "trials": 20,
+        "percent": 65.0,
+        "review": false,
+        "flags": 0,
+        "runs": 2,
+        "seeds": [
+          42,
+          100
+        ]
+      },
+      "usage": {
+        "clips": 153,
+        "transitions": 1836,
+        "counts": {
+          "coverage": 78,
+          "errorbook": 39,
+          "handback": 36
+        },
+        "percent": {
+          "coverage": 50.98039215686274,
+          "errorbook": 25.49019607843137,
+          "handback": 23.529411764705884
+        },
+        "uses": 969957,
+        "batches": 44098,
+        "runs": 2,
+        "history": [
+          {
+            "seed": 42,
+            "minutes": 46.7047,
+            "uses": 504808,
+            "batches": 22598,
+            "events": [
+              {
+                "minute": 2.632869,
+                "track": "coverage"
+              },
+              {
+                "minute": 2.639966,
+                "track": "coverage"
+              },
+              {
+                "minute": 4.64613,
+                "track": "errorbook"
+              },
+              {
+                "minute": 5.866361,
+                "track": "handback"
+              },
+              {
+                "minute": 5.871408,
+                "track": "coverage"
+              },
+              {
+                "minute": 5.878081,
+                "track": "coverage"
+              },
+              {
+                "minute": 8.083093,
+                "track": "errorbook"
+              },
+              {
+                "minute": 8.089607,
+                "track": "handback"
+              },
+              {
+                "minute": 8.094479,
+                "track": "coverage"
+              },
+              {
+                "minute": 8.098997,
+                "track": "errorbook"
+              },
+              {
+                "minute": 8.105916,
+                "track": "coverage"
+              },
+              {
+                "minute": 9.829875,
+                "track": "handback"
+              },
+              {
+                "minute": 9.834707,
+                "track": "coverage"
+              },
+              {
+                "minute": 9.841604,
+                "track": "coverage"
+              },
+              {
+                "minute": 11.521974,
+                "track": "errorbook"
+              },
+              {
+                "minute": 11.52924,
+                "track": "handback"
+              },
+              {
+                "minute": 11.534308,
+                "track": "coverage"
+              },
+              {
+                "minute": 11.538919,
+                "track": "errorbook"
+              },
+              {
+                "minute": 11.544044,
+                "track": "handback"
+              },
+              {
+                "minute": 11.548685,
+                "track": "coverage"
+              },
+              {
+                "minute": 13.312318,
+                "track": "coverage"
+              },
+              {
+                "minute": 13.320549,
+                "track": "errorbook"
+              },
+              {
+                "minute": 13.326242,
+                "track": "handback"
+              },
+              {
+                "minute": 13.336025,
+                "track": "coverage"
+              },
+              {
+                "minute": 13.343916,
+                "track": "coverage"
+              },
+              {
+                "minute": 13.351872,
+                "track": "coverage"
+              },
+              {
+                "minute": 18.675979,
+                "track": "errorbook"
+              },
+              {
+                "minute": 18.682797,
+                "track": "handback"
+              },
+              {
+                "minute": 18.689694,
+                "track": "coverage"
+              },
+              {
+                "minute": 18.6948,
+                "track": "errorbook"
+              },
+              {
+                "minute": 18.701809,
+                "track": "handback"
+              },
+              {
+                "minute": 18.70691,
+                "track": "coverage"
+              },
+              {
+                "minute": 18.711864,
+                "track": "coverage"
+              },
+              {
+                "minute": 18.718096,
+                "track": "coverage"
+              },
+              {
+                "minute": 20.106005,
+                "track": "errorbook"
+              },
+              {
+                "minute": 20.1112,
+                "track": "handback"
+              },
+              {
+                "minute": 20.116283,
+                "track": "coverage"
+              },
+              {
+                "minute": 20.122383,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.633836,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.638742,
+                "track": "errorbook"
+              },
+              {
+                "minute": 25.645812,
+                "track": "handback"
+              },
+              {
+                "minute": 25.652719,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.659073,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.666201,
+                "track": "errorbook"
+              },
+              {
+                "minute": 25.67236,
+                "track": "handback"
+              },
+              {
+                "minute": 25.677764,
+                "track": "coverage"
+              },
+              {
+                "minute": 27.02692,
+                "track": "errorbook"
+              },
+              {
+                "minute": 27.033648,
+                "track": "handback"
+              },
+              {
+                "minute": 29.654768,
+                "track": "coverage"
+              },
+              {
+                "minute": 29.659469,
+                "track": "coverage"
+              },
+              {
+                "minute": 29.666271,
+                "track": "coverage"
+              },
+              {
+                "minute": 29.67279,
+                "track": "errorbook"
+              },
+              {
+                "minute": 29.677919,
+                "track": "handback"
+              },
+              {
+                "minute": 29.682965,
+                "track": "coverage"
+              },
+              {
+                "minute": 32.88798,
+                "track": "coverage"
+              },
+              {
+                "minute": 32.893545,
+                "track": "errorbook"
+              },
+              {
+                "minute": 32.900141,
+                "track": "handback"
+              },
+              {
+                "minute": 32.907037,
+                "track": "coverage"
+              },
+              {
+                "minute": 32.913879,
+                "track": "coverage"
+              },
+              {
+                "minute": 32.920381,
+                "track": "errorbook"
+              },
+              {
+                "minute": 32.926133,
+                "track": "handback"
+              },
+              {
+                "minute": 32.932091,
+                "track": "coverage"
+              },
+              {
+                "minute": 33.973899,
+                "track": "errorbook"
+              },
+              {
+                "minute": 33.980316,
+                "track": "handback"
+              },
+              {
+                "minute": 35.710684,
+                "track": "coverage"
+              },
+              {
+                "minute": 35.715546,
+                "track": "coverage"
+              },
+              {
+                "minute": 35.722493,
+                "track": "coverage"
+              },
+              {
+                "minute": 35.729438,
+                "track": "errorbook"
+              },
+              {
+                "minute": 35.73431,
+                "track": "handback"
+              },
+              {
+                "minute": 35.741171,
+                "track": "coverage"
+              },
+              {
+                "minute": 39.457831,
+                "track": "coverage"
+              },
+              {
+                "minute": 39.464133,
+                "track": "errorbook"
+              },
+              {
+                "minute": 39.471095,
+                "track": "handback"
+              },
+              {
+                "minute": 39.477691,
+                "track": "coverage"
+              },
+              {
+                "minute": 39.483514,
+                "track": "errorbook"
+              },
+              {
+                "minute": 39.488633,
+                "track": "handback"
+              },
+              {
+                "minute": 42.709695,
+                "track": "coverage"
+              },
+              {
+                "minute": 42.715387,
+                "track": "coverage"
+              },
+              {
+                "minute": 42.720454,
+                "track": "coverage"
+              },
+              {
+                "minute": 42.726232,
+                "track": "errorbook"
+              },
+              {
+                "minute": 42.731274,
+                "track": "handback"
+              },
+              {
+                "minute": 42.73613,
+                "track": "coverage"
+              },
+              {
+                "minute": 42.74331,
+                "track": "errorbook"
+              },
+              {
+                "minute": 42.749851,
+                "track": "handback"
+              },
+              {
+                "minute": 43.846398,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.853147,
+                "track": "coverage"
+              },
+              {
+                "minute": 45.621344,
+                "track": "coverage"
+              },
+              {
+                "minute": 45.626157,
+                "track": "errorbook"
+              },
+              {
+                "minute": 45.632747,
+                "track": "handback"
+              },
+              {
+                "minute": 45.639559,
+                "track": "coverage"
+              },
+              {
+                "minute": 45.6464,
+                "track": "errorbook"
+              },
+              {
+                "minute": 45.653444,
+                "track": "handback"
+              }
+            ],
+            "snapshots": [
+              {
+                "minute": 4.260214,
+                "uses": 0,
+                "clips": 2
+              },
+              {
+                "minute": 7.372807,
+                "uses": 7065,
+                "clips": 6
+              },
+              {
+                "minute": 10.534476,
+                "uses": 29229,
+                "clips": 14
+              },
+              {
+                "minute": 13.699348,
+                "uses": 52135,
+                "clips": 26
+              },
+              {
+                "minute": 17.075316,
+                "uses": 97284,
+                "clips": 26
+              },
+              {
+                "minute": 20.260184,
+                "uses": 141536,
+                "clips": 38
+              },
+              {
+                "minute": 25.367169,
+                "uses": 193536,
+                "clips": 38
+              },
+              {
+                "minute": 28.62569,
+                "uses": 242936,
+                "clips": 48
+              },
+              {
+                "minute": 31.955994,
+                "uses": 293558,
+                "clips": 54
+              },
+              {
+                "minute": 35.419157,
+                "uses": 345766,
+                "clips": 64
+              },
+              {
+                "minute": 39.138553,
+                "uses": 403408,
+                "clips": 70
+              },
+              {
+                "minute": 42.436064,
+                "uses": 453536,
+                "clips": 76
+              },
+              {
+                "minute": 45.549547,
+                "uses": 500648,
+                "clips": 86
+              }
+            ]
+          },
+          {
+            "seed": 100,
+            "minutes": 43.1812,
+            "uses": 465149,
+            "batches": 21500,
+            "events": [
+              {
+                "minute": 4.01663,
+                "track": "coverage"
+              },
+              {
+                "minute": 4.023098,
+                "track": "coverage"
+              },
+              {
+                "minute": 5.104097,
+                "track": "errorbook"
+              },
+              {
+                "minute": 7.09934,
+                "track": "coverage"
+              },
+              {
+                "minute": 7.105668,
+                "track": "errorbook"
+              },
+              {
+                "minute": 7.111862,
+                "track": "coverage"
+              },
+              {
+                "minute": 10.122926,
+                "track": "coverage"
+              },
+              {
+                "minute": 10.129105,
+                "track": "errorbook"
+              },
+              {
+                "minute": 10.135551,
+                "track": "coverage"
+              },
+              {
+                "minute": 12.637297,
+                "track": "handback"
+              },
+              {
+                "minute": 12.643606,
+                "track": "coverage"
+              },
+              {
+                "minute": 12.6502,
+                "track": "errorbook"
+              },
+              {
+                "minute": 12.656075,
+                "track": "coverage"
+              },
+              {
+                "minute": 15.963693,
+                "track": "handback"
+              },
+              {
+                "minute": 15.969909,
+                "track": "handback"
+              },
+              {
+                "minute": 15.976169,
+                "track": "coverage"
+              },
+              {
+                "minute": 15.982295,
+                "track": "errorbook"
+              },
+              {
+                "minute": 15.98862,
+                "track": "coverage"
+              },
+              {
+                "minute": 15.99496,
+                "track": "coverage"
+              },
+              {
+                "minute": 19.146028,
+                "track": "handback"
+              },
+              {
+                "minute": 19.15245,
+                "track": "errorbook"
+              },
+              {
+                "minute": 19.158531,
+                "track": "coverage"
+              },
+              {
+                "minute": 19.164801,
+                "track": "coverage"
+              },
+              {
+                "minute": 19.17085,
+                "track": "errorbook"
+              },
+              {
+                "minute": 19.177094,
+                "track": "coverage"
+              },
+              {
+                "minute": 22.416714,
+                "track": "handback"
+              },
+              {
+                "minute": 22.42325,
+                "track": "handback"
+              },
+              {
+                "minute": 22.429513,
+                "track": "coverage"
+              },
+              {
+                "minute": 22.435672,
+                "track": "errorbook"
+              },
+              {
+                "minute": 22.441685,
+                "track": "coverage"
+              },
+              {
+                "minute": 22.447885,
+                "track": "coverage"
+              },
+              {
+                "minute": 27.535804,
+                "track": "handback"
+              },
+              {
+                "minute": 27.542255,
+                "track": "handback"
+              },
+              {
+                "minute": 27.548731,
+                "track": "errorbook"
+              },
+              {
+                "minute": 27.555082,
+                "track": "coverage"
+              },
+              {
+                "minute": 27.561042,
+                "track": "coverage"
+              },
+              {
+                "minute": 27.567212,
+                "track": "errorbook"
+              },
+              {
+                "minute": 27.5737,
+                "track": "coverage"
+              },
+              {
+                "minute": 27.579958,
+                "track": "coverage"
+              },
+              {
+                "minute": 29.092919,
+                "track": "errorbook"
+              },
+              {
+                "minute": 29.099166,
+                "track": "coverage"
+              },
+              {
+                "minute": 32.339487,
+                "track": "handback"
+              },
+              {
+                "minute": 32.345962,
+                "track": "handback"
+              },
+              {
+                "minute": 32.351982,
+                "track": "coverage"
+              },
+              {
+                "minute": 32.358069,
+                "track": "errorbook"
+              },
+              {
+                "minute": 32.364372,
+                "track": "coverage"
+              },
+              {
+                "minute": 32.370371,
+                "track": "coverage"
+              },
+              {
+                "minute": 35.651205,
+                "track": "handback"
+              },
+              {
+                "minute": 35.660173,
+                "track": "errorbook"
+              },
+              {
+                "minute": 35.668544,
+                "track": "coverage"
+              },
+              {
+                "minute": 35.676555,
+                "track": "coverage"
+              },
+              {
+                "minute": 35.762488,
+                "track": "errorbook"
+              },
+              {
+                "minute": 35.768752,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.023871,
+                "track": "handback"
+              },
+              {
+                "minute": 43.030307,
+                "track": "handback"
+              },
+              {
+                "minute": 43.036485,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.042911,
+                "track": "errorbook"
+              },
+              {
+                "minute": 43.049392,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.055846,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.062028,
+                "track": "errorbook"
+              },
+              {
+                "minute": 43.068309,
+                "track": "coverage"
+              }
+            ],
+            "snapshots": [
+              {
+                "minute": 5.67382,
+                "uses": 1450,
+                "clips": 3
+              },
+              {
+                "minute": 9.150698,
+                "uses": 11748,
+                "clips": 6
+              },
+              {
+                "minute": 12.45756,
+                "uses": 35746,
+                "clips": 9
+              },
+              {
+                "minute": 15.905926,
+                "uses": 60030,
+                "clips": 13
+              },
+              {
+                "minute": 19.220899,
+                "uses": 106401,
+                "clips": 25
+              },
+              {
+                "minute": 22.970384,
+                "uses": 163549,
+                "clips": 31
+              },
+              {
+                "minute": 26.222219,
+                "uses": 212897,
+                "clips": 31
+              },
+              {
+                "minute": 29.390804,
+                "uses": 261283,
+                "clips": 41
+              },
+              {
+                "minute": 32.494242,
+                "uses": 307979,
+                "clips": 47
+              },
+              {
+                "minute": 35.634704,
+                "uses": 355091,
+                "clips": 47
+              },
+              {
+                "minute": 38.933198,
+                "uses": 407949,
+                "clips": 53
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "episodes": 180,
+          "online": 25209,
+          "human": 5165,
+          "clips": 153,
+          "generated": 1836,
+          "uses": 969957,
+          "online_batches": 47500,
+          "with_generated": 44098,
+          "bc_batches": 2000,
+          "calibration_batches": 1000,
+          "demos": 7206,
+          "transitions": 34251,
+          "online_draws": 12160000,
+          "all_draws": 12928000,
+          "runs": [
+            {
+              "episodes": 96,
+              "online": 13456,
+              "human": 2328,
+              "clips": 92,
+              "generated": 1104,
+              "uses": 504808,
+              "online_batches": 24600,
+              "with_generated": 22598,
+              "bc_batches": 1000,
+              "calibration_batches": 500,
+              "demos": 7206,
+              "transitions": 21766,
+              "online_draws": 6297600,
+              "all_draws": 6681600,
+              "seed": 42,
+              "sessions": [
+                {
+                  "batches": 10600,
+                  "uses": 140860
+                },
+                {
+                  "batches": 14000,
+                  "uses": 363948
+                }
+              ]
+            },
+            {
+              "episodes": 84,
+              "online": 11753,
+              "human": 2837,
+              "clips": 61,
+              "generated": 732,
+              "uses": 465149,
+              "online_batches": 22900,
+              "with_generated": 21500,
+              "bc_batches": 1000,
+              "calibration_batches": 500,
+              "demos": 7206,
+              "transitions": 19691,
+              "online_draws": 5862400,
+              "all_draws": 6246400,
+              "seed": 100,
+              "sessions": [
+                {
+                  "batches": 22900,
+                  "uses": 465149
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "cable": {
+      "minutes": 40,
+      "intervention": [
+        {
+          "minute": 5,
+          "humanSteps": 630,
+          "steps": 1072,
+          "episodes": 17,
+          "percent": 58.76865671641791
+        },
+        {
+          "minute": 10,
+          "humanSteps": 710,
+          "steps": 1262,
+          "episodes": 19,
+          "percent": 56.25990491283677
+        },
+        {
+          "minute": 15,
+          "humanSteps": 482,
+          "steps": 1084,
+          "episodes": 21,
+          "percent": 44.464944649446494
+        },
+        {
+          "minute": 20,
+          "humanSteps": 348,
+          "steps": 996,
+          "episodes": 23,
+          "percent": 34.93975903614458
+        },
+        {
+          "minute": 25,
+          "humanSteps": 212,
+          "steps": 916,
+          "episodes": 23,
+          "percent": 23.14410480349345
+        },
+        {
+          "minute": 30,
+          "humanSteps": 13,
+          "steps": 891,
+          "episodes": 32,
+          "percent": 1.4590347923681257
+        },
+        {
+          "minute": 35,
+          "humanSteps": 36,
+          "steps": 1043,
+          "episodes": 37,
+          "percent": 3.451581975071908
+        },
+        {
+          "minute": 40,
+          "humanSteps": 18,
+          "steps": 932,
+          "episodes": 36,
+          "percent": 1.9313304721030042
+        }
+      ],
+      "success": [
+        {
+          "minute": 5,
+          "wins": 0,
+          "trials": 10,
+          "percent": 0.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            null
+          ]
+        },
+        {
+          "minute": 10,
+          "wins": 0,
+          "trials": 10,
+          "percent": 0.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            null
+          ]
+        },
+        {
+          "minute": 15,
+          "wins": 4,
+          "trials": 10,
+          "percent": 40.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            null
+          ]
+        },
+        {
+          "minute": 20,
+          "wins": 9,
+          "trials": 10,
+          "percent": 90.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            null
+          ]
+        },
+        {
+          "minute": 25,
+          "wins": 10,
+          "trials": 10,
+          "percent": 100.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            null
+          ]
+        },
+        {
+          "minute": 30,
+          "wins": 10,
+          "trials": 10,
+          "percent": 100.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            null
+          ]
+        },
+        {
+          "minute": 35,
+          "wins": 10,
+          "trials": 10,
+          "percent": 100.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            null
+          ]
+        },
+        {
+          "minute": 40,
+          "wins": 10,
+          "trials": 10,
+          "percent": 100.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            null
+          ]
+        }
+      ],
+      "latest": {
+        "minute": 40,
+        "wins": 10,
+        "trials": 10,
+        "percent": 100.0,
+        "review": false,
+        "flags": 0,
+        "runs": 1,
+        "seeds": [
+          null
+        ]
+      },
+      "usage": {
+        "clips": 8,
+        "transitions": 96,
+        "counts": {
+          "coverage": 5,
+          "errorbook": 2,
+          "handback": 1
+        },
+        "percent": {
+          "coverage": 62.5,
+          "errorbook": 25.0,
+          "handback": 12.5
+        },
+        "uses": 693152,
+        "batches": 29000,
+        "runs": 1,
+        "history": [
+          {
+            "seed": null,
+            "minutes": 40,
+            "uses": 693152,
+            "batches": 29000,
+            "events": [
+              {
+                "minute": 1.600592,
+                "track": "coverage"
+              },
+              {
+                "minute": 2.604423,
+                "track": "coverage"
+              },
+              {
+                "minute": 3.74892,
+                "track": "errorbook"
+              },
+              {
+                "minute": 3.754853,
+                "track": "coverage"
+              },
+              {
+                "minute": 4.804374,
+                "track": "errorbook"
+              },
+              {
+                "minute": 4.810219,
+                "track": "coverage"
+              },
+              {
+                "minute": 5.825395,
+                "track": "handback"
+              },
+              {
+                "minute": 5.831093,
+                "track": "coverage"
+              }
+            ],
+            "snapshots": [
+              {
+                "minute": 4.709383,
+                "uses": 6817,
+                "clips": 4
+              },
+              {
+                "minute": 8.761495,
+                "uses": 60364,
+                "clips": 8
+              },
+              {
+                "minute": 13.273615,
+                "uses": 175154,
+                "clips": 8
+              },
+              {
+                "minute": 17.753125,
+                "uses": 289138,
+                "clips": 8
+              },
+              {
+                "minute": 23.353116,
+                "uses": 417240,
+                "clips": 8
+              },
+              {
+                "minute": 28.865992,
+                "uses": 522826,
+                "clips": 8
+              },
+              {
+                "minute": 33.708458,
+                "uses": 601632,
+                "clips": 8
+              },
+              {
+                "minute": 39.052752,
+                "uses": 672404,
+                "clips": 8
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "episodes": 216,
+          "online": 8383,
+          "human": 2450,
+          "clips": 8,
+          "generated": 96,
+          "uses": 693152,
+          "online_batches": 38900,
+          "with_generated": 29000,
+          "bc_batches": 500,
+          "calibration_batches": 0,
+          "demos": 2999,
+          "transitions": 11478,
+          "online_draws": 9958400,
+          "all_draws": 10086400,
+          "runs": [
+            {
+              "episodes": 216,
+              "online": 8383,
+              "human": 2450,
+              "clips": 8,
+              "generated": 96,
+              "uses": 693152,
+              "online_batches": 38900,
+              "with_generated": 29000,
+              "bc_batches": 500,
+              "calibration_batches": 0,
+              "demos": 2999,
+              "transitions": 11478,
+              "online_draws": 9958400,
+              "all_draws": 10086400,
+              "seed": null,
+              "sessions": [
+                {
+                  "batches": 38900,
+                  "uses": 693152
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "screw": {
+      "minutes": 60,
+      "intervention": [
+        {
+          "minute": 5,
+          "humanSteps": 1282,
+          "steps": 1317,
+          "episodes": 6,
+          "percent": 97.3424449506454
+        },
+        {
+          "minute": 10,
+          "humanSteps": 1011,
+          "steps": 1708,
+          "episodes": 8,
+          "percent": 59.19203747072599
+        },
+        {
+          "minute": 15,
+          "humanSteps": 571,
+          "steps": 1130,
+          "episodes": 6,
+          "percent": 50.530973451327434
+        },
+        {
+          "minute": 20,
+          "humanSteps": 491,
+          "steps": 1689,
+          "episodes": 9,
+          "percent": 29.070455891059797
+        },
+        {
+          "minute": 25,
+          "humanSteps": 263,
+          "steps": 1620,
+          "episodes": 8,
+          "percent": 16.234567901234566
+        },
+        {
+          "minute": 30,
+          "humanSteps": 234,
+          "steps": 1352,
+          "episodes": 6,
+          "percent": 17.307692307692307
+        },
+        {
+          "minute": 35,
+          "humanSteps": 232,
+          "steps": 1879,
+          "episodes": 8,
+          "percent": 12.346993081426291
+        },
+        {
+          "minute": 40,
+          "humanSteps": 205,
+          "steps": 1872,
+          "episodes": 8,
+          "percent": 10.9508547008547
+        },
+        {
+          "minute": 45,
+          "humanSteps": 166,
+          "steps": 1735,
+          "episodes": 8,
+          "percent": 9.567723342939482
+        },
+        {
+          "minute": 50,
+          "humanSteps": 171,
+          "steps": 1935,
+          "episodes": 8,
+          "percent": 8.837209302325581
+        },
+        {
+          "minute": 55,
+          "humanSteps": 131,
+          "steps": 1578,
+          "episodes": 7,
+          "percent": 8.301647655259822
+        },
+        {
+          "minute": 60,
+          "humanSteps": 249,
+          "steps": 2148,
+          "episodes": 8,
+          "percent": 11.59217877094972
+        }
+      ],
+      "success": [
+        {
+          "minute": 5,
+          "wins": 0,
+          "trials": 10,
+          "percent": 0.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 10,
+          "wins": 0,
+          "trials": 10,
+          "percent": 0.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 15,
+          "wins": 0,
+          "trials": 10,
+          "percent": 0.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 20,
+          "wins": 3,
+          "trials": 10,
+          "percent": 30.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 25,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 30,
+          "wins": 3,
+          "trials": 10,
+          "percent": 30.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 35,
+          "wins": 4,
+          "trials": 10,
+          "percent": 40.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 40,
+          "wins": 4,
+          "trials": 10,
+          "percent": 40.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 45,
+          "wins": 5,
+          "trials": 10,
+          "percent": 50.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 50,
+          "wins": 5,
+          "trials": 10,
+          "percent": null,
+          "review": true,
+          "flags": 5,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 55,
+          "wins": 5,
+          "trials": 10,
+          "percent": null,
+          "review": true,
+          "flags": 5,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 60,
+          "wins": 8,
+          "trials": 20,
+          "percent": 40.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        }
+      ],
+      "latest": {
+        "minute": 60,
+        "wins": 8,
+        "trials": 20,
+        "percent": 40.0,
+        "review": false,
+        "flags": 0,
+        "runs": 1,
+        "seeds": [
+          42
+        ]
+      },
+      "usage": {
+        "clips": 87,
+        "transitions": 1044,
+        "counts": {
+          "coverage": 48,
+          "errorbook": 24,
+          "handback": 15
+        },
+        "percent": {
+          "coverage": 55.172413793103445,
+          "errorbook": 27.586206896551722,
+          "handback": 17.24137931034483
+        },
+        "uses": 680224,
+        "batches": 31800,
+        "runs": 1,
+        "history": [
+          {
+            "seed": 42,
+            "minutes": 62.0508,
+            "uses": 680224,
+            "batches": 31800,
+            "events": [
+              {
+                "minute": 2.933739,
+                "track": "coverage"
+              },
+              {
+                "minute": 2.939857,
+                "track": "coverage"
+              },
+              {
+                "minute": 4.169191,
+                "track": "errorbook"
+              },
+              {
+                "minute": 7.4342,
+                "track": "coverage"
+              },
+              {
+                "minute": 7.440814,
+                "track": "errorbook"
+              },
+              {
+                "minute": 7.447531,
+                "track": "coverage"
+              },
+              {
+                "minute": 7.454212,
+                "track": "coverage"
+              },
+              {
+                "minute": 11.56056,
+                "track": "errorbook"
+              },
+              {
+                "minute": 11.567961,
+                "track": "coverage"
+              },
+              {
+                "minute": 11.573894,
+                "track": "coverage"
+              },
+              {
+                "minute": 11.579661,
+                "track": "coverage"
+              },
+              {
+                "minute": 14.887409,
+                "track": "errorbook"
+              },
+              {
+                "minute": 14.893152,
+                "track": "coverage"
+              },
+              {
+                "minute": 14.898948,
+                "track": "errorbook"
+              },
+              {
+                "minute": 14.904759,
+                "track": "coverage"
+              },
+              {
+                "minute": 14.910599,
+                "track": "coverage"
+              },
+              {
+                "minute": 14.916188,
+                "track": "coverage"
+              },
+              {
+                "minute": 18.33936,
+                "track": "errorbook"
+              },
+              {
+                "minute": 18.345335,
+                "track": "coverage"
+              },
+              {
+                "minute": 18.351147,
+                "track": "errorbook"
+              },
+              {
+                "minute": 18.356878,
+                "track": "coverage"
+              },
+              {
+                "minute": 18.362701,
+                "track": "coverage"
+              },
+              {
+                "minute": 18.368383,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.355164,
+                "track": "errorbook"
+              },
+              {
+                "minute": 25.361011,
+                "track": "handback"
+              },
+              {
+                "minute": 25.367037,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.373014,
+                "track": "errorbook"
+              },
+              {
+                "minute": 25.379017,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.384906,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.390931,
+                "track": "errorbook"
+              },
+              {
+                "minute": 25.396757,
+                "track": "coverage"
+              },
+              {
+                "minute": 26.913366,
+                "track": "handback"
+              },
+              {
+                "minute": 26.919249,
+                "track": "coverage"
+              },
+              {
+                "minute": 30.078019,
+                "track": "handback"
+              },
+              {
+                "minute": 30.08391,
+                "track": "errorbook"
+              },
+              {
+                "minute": 30.089613,
+                "track": "coverage"
+              },
+              {
+                "minute": 30.095621,
+                "track": "coverage"
+              },
+              {
+                "minute": 30.10136,
+                "track": "errorbook"
+              },
+              {
+                "minute": 30.107242,
+                "track": "coverage"
+              },
+              {
+                "minute": 33.317945,
+                "track": "handback"
+              },
+              {
+                "minute": 33.323826,
+                "track": "handback"
+              },
+              {
+                "minute": 33.330021,
+                "track": "coverage"
+              },
+              {
+                "minute": 33.335684,
+                "track": "errorbook"
+              },
+              {
+                "minute": 33.341605,
+                "track": "coverage"
+              },
+              {
+                "minute": 33.347616,
+                "track": "coverage"
+              },
+              {
+                "minute": 36.54796,
+                "track": "handback"
+              },
+              {
+                "minute": 36.553845,
+                "track": "errorbook"
+              },
+              {
+                "minute": 36.55943,
+                "track": "coverage"
+              },
+              {
+                "minute": 36.565325,
+                "track": "coverage"
+              },
+              {
+                "minute": 36.571039,
+                "track": "errorbook"
+              },
+              {
+                "minute": 36.576857,
+                "track": "coverage"
+              },
+              {
+                "minute": 39.953072,
+                "track": "handback"
+              },
+              {
+                "minute": 39.958713,
+                "track": "handback"
+              },
+              {
+                "minute": 39.964436,
+                "track": "coverage"
+              },
+              {
+                "minute": 39.970071,
+                "track": "errorbook"
+              },
+              {
+                "minute": 39.975673,
+                "track": "coverage"
+              },
+              {
+                "minute": 39.981307,
+                "track": "coverage"
+              },
+              {
+                "minute": 42.955752,
+                "track": "handback"
+              },
+              {
+                "minute": 42.961536,
+                "track": "errorbook"
+              },
+              {
+                "minute": 42.967487,
+                "track": "coverage"
+              },
+              {
+                "minute": 42.973506,
+                "track": "coverage"
+              },
+              {
+                "minute": 42.979463,
+                "track": "coverage"
+              },
+              {
+                "minute": 45.904263,
+                "track": "handback"
+              },
+              {
+                "minute": 45.909928,
+                "track": "errorbook"
+              },
+              {
+                "minute": 45.915701,
+                "track": "coverage"
+              },
+              {
+                "minute": 45.921704,
+                "track": "errorbook"
+              },
+              {
+                "minute": 45.927485,
+                "track": "coverage"
+              },
+              {
+                "minute": 52.733001,
+                "track": "handback"
+              },
+              {
+                "minute": 52.738758,
+                "track": "handback"
+              },
+              {
+                "minute": 52.744472,
+                "track": "coverage"
+              },
+              {
+                "minute": 52.750279,
+                "track": "errorbook"
+              },
+              {
+                "minute": 52.75611,
+                "track": "coverage"
+              },
+              {
+                "minute": 52.76201,
+                "track": "coverage"
+              },
+              {
+                "minute": 52.767803,
+                "track": "errorbook"
+              },
+              {
+                "minute": 52.773474,
+                "track": "coverage"
+              },
+              {
+                "minute": 54.392319,
+                "track": "handback"
+              },
+              {
+                "minute": 54.398142,
+                "track": "coverage"
+              },
+              {
+                "minute": 57.744487,
+                "track": "handback"
+              },
+              {
+                "minute": 57.7503,
+                "track": "errorbook"
+              },
+              {
+                "minute": 57.756031,
+                "track": "coverage"
+              },
+              {
+                "minute": 57.761938,
+                "track": "coverage"
+              },
+              {
+                "minute": 57.767534,
+                "track": "errorbook"
+              },
+              {
+                "minute": 57.773067,
+                "track": "coverage"
+              },
+              {
+                "minute": 60.158007,
+                "track": "handback"
+              },
+              {
+                "minute": 60.164053,
+                "track": "coverage"
+              },
+              {
+                "minute": 60.170098,
+                "track": "errorbook"
+              },
+              {
+                "minute": 60.175898,
+                "track": "coverage"
+              }
+            ],
+            "snapshots": [
+              {
+                "minute": 3.839497,
+                "uses": 0,
+                "clips": 2
+              },
+              {
+                "minute": 6.944223,
+                "uses": 6480,
+                "clips": 3
+              },
+              {
+                "minute": 9.813102,
+                "uses": 14815,
+                "clips": 7
+              },
+              {
+                "minute": 14.220578,
+                "uses": 44160,
+                "clips": 11
+              },
+              {
+                "minute": 17.299087,
+                "uses": 67976,
+                "clips": 17
+              },
+              {
+                "minute": 20.423738,
+                "uses": 91376,
+                "clips": 23
+              },
+              {
+                "minute": 23.500187,
+                "uses": 134588,
+                "clips": 23
+              },
+              {
+                "minute": 27.420131,
+                "uses": 191476,
+                "clips": 33
+              },
+              {
+                "minute": 30.051067,
+                "uses": 227876,
+                "clips": 33
+              },
+              {
+                "minute": 32.767445,
+                "uses": 266044,
+                "clips": 39
+              },
+              {
+                "minute": 35.680734,
+                "uses": 306630,
+                "clips": 45
+              },
+              {
+                "minute": 38.31306,
+                "uses": 346696,
+                "clips": 51
+              },
+              {
+                "minute": 41.133947,
+                "uses": 389492,
+                "clips": 57
+              },
+              {
+                "minute": 43.852726,
+                "uses": 430780,
+                "clips": 62
+              },
+              {
+                "minute": 46.724876,
+                "uses": 473420,
+                "clips": 67
+              },
+              {
+                "minute": 49.304486,
+                "uses": 512550,
+                "clips": 67
+              },
+              {
+                "minute": 52.118984,
+                "uses": 551732,
+                "clips": 67
+              },
+              {
+                "minute": 54.761082,
+                "uses": 591876,
+                "clips": 77
+              },
+              {
+                "minute": 57.421275,
+                "uses": 631734,
+                "clips": 77
+              },
+              {
+                "minute": 60.288308,
+                "uses": 673802,
+                "clips": 87
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "episodes": 92,
+          "online": 20471,
+          "human": 5091,
+          "clips": 87,
+          "generated": 1044,
+          "uses": 680224,
+          "online_batches": 33500,
+          "with_generated": 31800,
+          "bc_batches": 1000,
+          "calibration_batches": 500,
+          "demos": 11207,
+          "transitions": 32722,
+          "online_draws": 8576000,
+          "all_draws": 8960000,
+          "runs": [
+            {
+              "episodes": 92,
+              "online": 20471,
+              "human": 5091,
+              "clips": 87,
+              "generated": 1044,
+              "uses": 680224,
+              "online_batches": 33500,
+              "with_generated": 31800,
+              "bc_batches": 1000,
+              "calibration_batches": 500,
+              "demos": 11207,
+              "transitions": 32722,
+              "online_draws": 8576000,
+              "all_draws": 8960000,
+              "seed": 42,
+              "sessions": [
+                {
+                  "batches": 33500,
+                  "uses": 680224
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "toy": {
+      "minutes": 60,
+      "intervention": [
+        {
+          "minute": 5,
+          "humanSteps": 1161,
+          "steps": 1175,
+          "episodes": 5,
+          "percent": 98.80851063829788
+        },
+        {
+          "minute": 10,
+          "humanSteps": 1285,
+          "steps": 1733,
+          "episodes": 7,
+          "percent": 74.14887478361223
+        },
+        {
+          "minute": 15,
+          "humanSteps": 250,
+          "steps": 1762,
+          "episodes": 7,
+          "percent": 14.188422247446084
+        },
+        {
+          "minute": 20,
+          "humanSteps": 204,
+          "steps": 1831,
+          "episodes": 7,
+          "percent": 11.141452758055708
+        },
+        {
+          "minute": 25,
+          "humanSteps": 142,
+          "steps": 1594,
+          "episodes": 6,
+          "percent": 8.90840652446675
+        },
+        {
+          "minute": 30,
+          "humanSteps": 49,
+          "steps": 1574,
+          "episodes": 6,
+          "percent": 3.1130876747141043
+        },
+        {
+          "minute": 35,
+          "humanSteps": 154,
+          "steps": 1407,
+          "episodes": 5,
+          "percent": 10.945273631840797
+        },
+        {
+          "minute": 40,
+          "humanSteps": 216,
+          "steps": 1902,
+          "episodes": 7,
+          "percent": 11.35646687697161
+        },
+        {
+          "minute": 45,
+          "humanSteps": 80,
+          "steps": 1654,
+          "episodes": 6,
+          "percent": 4.836759371221282
+        },
+        {
+          "minute": 50,
+          "humanSteps": 52,
+          "steps": 1829,
+          "episodes": 7,
+          "percent": 2.8430836522689993
+        },
+        {
+          "minute": 55,
+          "humanSteps": 98,
+          "steps": 1626,
+          "episodes": 6,
+          "percent": 6.027060270602706
+        },
+        {
+          "minute": 60,
+          "humanSteps": 3,
+          "steps": 941,
+          "episodes": 4,
+          "percent": 0.3188097768331562
+        }
+      ],
+      "success": [
+        {
+          "minute": 5,
+          "wins": 0,
+          "trials": 10,
+          "percent": 0.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 10,
+          "wins": 0,
+          "trials": 10,
+          "percent": 0.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 15,
+          "wins": 1,
+          "trials": 10,
+          "percent": 10.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 20,
+          "wins": 4,
+          "trials": 10,
+          "percent": 40.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 25,
+          "wins": 9,
+          "trials": 10,
+          "percent": 90.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 30,
+          "wins": 4,
+          "trials": 10,
+          "percent": 40.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 35,
+          "wins": 35,
+          "trials": 40,
+          "percent": null,
+          "review": true,
+          "flags": 5,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 40,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 45,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 50,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 55,
+          "wins": 20,
+          "trials": 20,
+          "percent": 100.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            42
+          ]
+        },
+        {
+          "minute": 60,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        }
+      ],
+      "latest": {
+        "minute": 55,
+        "wins": 20,
+        "trials": 20,
+        "percent": 100.0,
+        "review": false,
+        "flags": 0,
+        "runs": 1,
+        "seeds": [
+          42
+        ]
+      },
+      "usage": {
+        "clips": 88,
+        "transitions": 1056,
+        "counts": {
+          "coverage": 46,
+          "errorbook": 23,
+          "handback": 19
+        },
+        "percent": {
+          "coverage": 52.27272727272727,
+          "errorbook": 26.136363636363637,
+          "handback": 21.59090909090909
+        },
+        "uses": 575815,
+        "batches": 27100,
+        "runs": 1,
+        "history": [
+          {
+            "seed": 42,
+            "minutes": 61.0013,
+            "uses": 575815,
+            "batches": 27100,
+            "events": [
+              {
+                "minute": 3.034809,
+                "track": "coverage"
+              },
+              {
+                "minute": 3.039874,
+                "track": "coverage"
+              },
+              {
+                "minute": 6.850487,
+                "track": "errorbook"
+              },
+              {
+                "minute": 6.8551,
+                "track": "coverage"
+              },
+              {
+                "minute": 10.793208,
+                "track": "errorbook"
+              },
+              {
+                "minute": 10.798336,
+                "track": "coverage"
+              },
+              {
+                "minute": 10.802913,
+                "track": "coverage"
+              },
+              {
+                "minute": 10.80754,
+                "track": "coverage"
+              },
+              {
+                "minute": 14.109685,
+                "track": "handback"
+              },
+              {
+                "minute": 14.114573,
+                "track": "errorbook"
+              },
+              {
+                "minute": 14.119468,
+                "track": "coverage"
+              },
+              {
+                "minute": 14.124777,
+                "track": "errorbook"
+              },
+              {
+                "minute": 14.129966,
+                "track": "coverage"
+              },
+              {
+                "minute": 14.134562,
+                "track": "coverage"
+              },
+              {
+                "minute": 16.580745,
+                "track": "handback"
+              },
+              {
+                "minute": 16.58574,
+                "track": "errorbook"
+              },
+              {
+                "minute": 16.590827,
+                "track": "coverage"
+              },
+              {
+                "minute": 16.595515,
+                "track": "coverage"
+              },
+              {
+                "minute": 19.911485,
+                "track": "handback"
+              },
+              {
+                "minute": 19.916268,
+                "track": "errorbook"
+              },
+              {
+                "minute": 19.921138,
+                "track": "coverage"
+              },
+              {
+                "minute": 19.925794,
+                "track": "coverage"
+              },
+              {
+                "minute": 19.930305,
+                "track": "errorbook"
+              },
+              {
+                "minute": 19.935141,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.157579,
+                "track": "handback"
+              },
+              {
+                "minute": 25.162417,
+                "track": "handback"
+              },
+              {
+                "minute": 25.167218,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.171724,
+                "track": "errorbook"
+              },
+              {
+                "minute": 25.177069,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.181552,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.186564,
+                "track": "errorbook"
+              },
+              {
+                "minute": 25.191346,
+                "track": "coverage"
+              },
+              {
+                "minute": 26.74491,
+                "track": "handback"
+              },
+              {
+                "minute": 26.749718,
+                "track": "coverage"
+              },
+              {
+                "minute": 29.963604,
+                "track": "handback"
+              },
+              {
+                "minute": 29.968796,
+                "track": "errorbook"
+              },
+              {
+                "minute": 29.973956,
+                "track": "coverage"
+              },
+              {
+                "minute": 29.978494,
+                "track": "coverage"
+              },
+              {
+                "minute": 29.983165,
+                "track": "errorbook"
+              },
+              {
+                "minute": 29.988226,
+                "track": "coverage"
+              },
+              {
+                "minute": 33.463418,
+                "track": "handback"
+              },
+              {
+                "minute": 33.468088,
+                "track": "handback"
+              },
+              {
+                "minute": 33.473298,
+                "track": "coverage"
+              },
+              {
+                "minute": 33.478296,
+                "track": "errorbook"
+              },
+              {
+                "minute": 33.483165,
+                "track": "coverage"
+              },
+              {
+                "minute": 33.487584,
+                "track": "coverage"
+              },
+              {
+                "minute": 38.744787,
+                "track": "handback"
+              },
+              {
+                "minute": 38.750077,
+                "track": "handback"
+              },
+              {
+                "minute": 38.754874,
+                "track": "errorbook"
+              },
+              {
+                "minute": 38.759825,
+                "track": "coverage"
+              },
+              {
+                "minute": 38.764386,
+                "track": "coverage"
+              },
+              {
+                "minute": 38.769147,
+                "track": "errorbook"
+              },
+              {
+                "minute": 38.774405,
+                "track": "coverage"
+              },
+              {
+                "minute": 38.779215,
+                "track": "coverage"
+              },
+              {
+                "minute": 40.377694,
+                "track": "errorbook"
+              },
+              {
+                "minute": 40.382648,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.744288,
+                "track": "handback"
+              },
+              {
+                "minute": 43.749362,
+                "track": "handback"
+              },
+              {
+                "minute": 43.754257,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.759186,
+                "track": "errorbook"
+              },
+              {
+                "minute": 43.764188,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.768696,
+                "track": "coverage"
+              },
+              {
+                "minute": 47.028525,
+                "track": "handback"
+              },
+              {
+                "minute": 47.033782,
+                "track": "errorbook"
+              },
+              {
+                "minute": 47.039025,
+                "track": "coverage"
+              },
+              {
+                "minute": 47.044086,
+                "track": "coverage"
+              },
+              {
+                "minute": 47.048904,
+                "track": "errorbook"
+              },
+              {
+                "minute": 47.053973,
+                "track": "coverage"
+              },
+              {
+                "minute": 52.179055,
+                "track": "handback"
+              },
+              {
+                "minute": 52.183939,
+                "track": "handback"
+              },
+              {
+                "minute": 52.188679,
+                "track": "coverage"
+              },
+              {
+                "minute": 52.193958,
+                "track": "errorbook"
+              },
+              {
+                "minute": 52.199136,
+                "track": "coverage"
+              },
+              {
+                "minute": 52.20349,
+                "track": "coverage"
+              },
+              {
+                "minute": 52.208778,
+                "track": "errorbook"
+              },
+              {
+                "minute": 52.213753,
+                "track": "coverage"
+              },
+              {
+                "minute": 53.812302,
+                "track": "handback"
+              },
+              {
+                "minute": 53.817647,
+                "track": "coverage"
+              },
+              {
+                "minute": 57.074854,
+                "track": "handback"
+              },
+              {
+                "minute": 57.079932,
+                "track": "errorbook"
+              },
+              {
+                "minute": 57.084906,
+                "track": "coverage"
+              },
+              {
+                "minute": 57.089467,
+                "track": "coverage"
+              },
+              {
+                "minute": 57.094742,
+                "track": "errorbook"
+              },
+              {
+                "minute": 57.099729,
+                "track": "coverage"
+              },
+              {
+                "minute": 60.584162,
+                "track": "handback"
+              },
+              {
+                "minute": 60.589266,
+                "track": "coverage"
+              },
+              {
+                "minute": 60.594006,
+                "track": "errorbook"
+              },
+              {
+                "minute": 60.598842,
+                "track": "coverage"
+              }
+            ],
+            "snapshots": [
+              {
+                "minute": 3.932121,
+                "uses": 0,
+                "clips": 2
+              },
+              {
+                "minute": 6.891717,
+                "uses": 0,
+                "clips": 4
+              },
+              {
+                "minute": 9.775299,
+                "uses": 8090,
+                "clips": 4
+              },
+              {
+                "minute": 12.651406,
+                "uses": 21040,
+                "clips": 8
+              },
+              {
+                "minute": 15.643965,
+                "uses": 40722,
+                "clips": 14
+              },
+              {
+                "minute": 18.515568,
+                "uses": 61808,
+                "clips": 18
+              },
+              {
+                "minute": 21.319051,
+                "uses": 79891,
+                "clips": 24
+              },
+              {
+                "minute": 24.352299,
+                "uses": 103265,
+                "clips": 24
+              },
+              {
+                "minute": 27.673184,
+                "uses": 144553,
+                "clips": 34
+              },
+              {
+                "minute": 30.56336,
+                "uses": 172009,
+                "clips": 40
+              },
+              {
+                "minute": 34.295058,
+                "uses": 217691,
+                "clips": 46
+              },
+              {
+                "minute": 37.177235,
+                "uses": 252973,
+                "clips": 46
+              },
+              {
+                "minute": 40.239727,
+                "uses": 295379,
+                "clips": 54
+              },
+              {
+                "minute": 42.911392,
+                "uses": 332351,
+                "clips": 56
+              },
+              {
+                "minute": 45.807777,
+                "uses": 366957,
+                "clips": 62
+              },
+              {
+                "minute": 48.68506,
+                "uses": 406659,
+                "clips": 68
+              },
+              {
+                "minute": 51.331732,
+                "uses": 440095,
+                "clips": 68
+              },
+              {
+                "minute": 54.231631,
+                "uses": 479563,
+                "clips": 78
+              },
+              {
+                "minute": 59.461667,
+                "uses": 551635,
+                "clips": 84
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "episodes": 74,
+          "online": 19262,
+          "human": 3698,
+          "clips": 88,
+          "generated": 1056,
+          "uses": 575815,
+          "online_batches": 32700,
+          "with_generated": 27100,
+          "bc_batches": 1000,
+          "calibration_batches": 500,
+          "demos": 13750,
+          "transitions": 34068,
+          "online_draws": 8371200,
+          "all_draws": 8755200,
+          "runs": [
+            {
+              "episodes": 74,
+              "online": 19262,
+              "human": 3698,
+              "clips": 88,
+              "generated": 1056,
+              "uses": 575815,
+              "online_batches": 32700,
+              "with_generated": 27100,
+              "bc_batches": 1000,
+              "calibration_batches": 500,
+              "demos": 13750,
+              "transitions": 34068,
+              "online_draws": 8371200,
+              "all_draws": 8755200,
+              "seed": 42,
+              "sessions": [
+                {
+                  "batches": 32700,
+                  "uses": 575815
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "trash": {
+      "minutes": 40,
+      "intervention": [
+        {
+          "minute": 5,
+          "humanSteps": 743,
+          "steps": 768,
+          "episodes": 12,
+          "percent": 96.74479166666667
+        },
+        {
+          "minute": 10,
+          "humanSteps": 666,
+          "steps": 1058,
+          "episodes": 15,
+          "percent": 62.948960302457465
+        },
+        {
+          "minute": 15,
+          "humanSteps": 231,
+          "steps": 1179,
+          "episodes": 14,
+          "percent": 19.59287531806616
+        },
+        {
+          "minute": 20,
+          "humanSteps": 186,
+          "steps": 883,
+          "episodes": 11,
+          "percent": 21.064552661381654
+        },
+        {
+          "minute": 25,
+          "humanSteps": 214,
+          "steps": 1351,
+          "episodes": 14,
+          "percent": 15.840118430792005
+        },
+        {
+          "minute": 30,
+          "humanSteps": 206,
+          "steps": 1304,
+          "episodes": 14,
+          "percent": 15.797546012269938
+        },
+        {
+          "minute": 35,
+          "humanSteps": 144,
+          "steps": 1335,
+          "episodes": 15,
+          "percent": 10.786516853932584
+        },
+        {
+          "minute": 40,
+          "humanSteps": 53,
+          "steps": 1284,
+          "episodes": 16,
+          "percent": 4.127725856697819
+        }
+      ],
+      "success": [
+        {
+          "minute": 5,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 10,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 15,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 20,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 25,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 30,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 35,
+          "wins": null,
+          "trials": 0,
+          "percent": null,
+          "review": false,
+          "flags": 0,
+          "runs": 0,
+          "seeds": []
+        },
+        {
+          "minute": 40,
+          "wins": 19,
+          "trials": 20,
+          "percent": 95.0,
+          "review": false,
+          "flags": 0,
+          "runs": 1,
+          "seeds": [
+            null
+          ]
+        }
+      ],
+      "latest": {
+        "minute": 40,
+        "wins": 19,
+        "trials": 20,
+        "percent": 95.0,
+        "review": false,
+        "flags": 0,
+        "runs": 1,
+        "seeds": [
+          null
+        ]
+      },
+      "usage": {
+        "clips": 71,
+        "transitions": 852,
+        "counts": {
+          "coverage": 38,
+          "errorbook": 18,
+          "handback": 15
+        },
+        "percent": {
+          "coverage": 53.521126760563384,
+          "errorbook": 25.35211267605634,
+          "handback": 21.12676056338028
+        },
+        "uses": 602021,
+        "batches": 25000,
+        "runs": 1,
+        "history": [
+          {
+            "seed": null,
+            "minutes": 50.3919,
+            "uses": 602021,
+            "batches": 25000,
+            "events": [
+              {
+                "minute": 1.836288,
+                "track": "coverage"
+              },
+              {
+                "minute": 2.91285,
+                "track": "coverage"
+              },
+              {
+                "minute": 4.465583,
+                "track": "errorbook"
+              },
+              {
+                "minute": 4.469909,
+                "track": "coverage"
+              },
+              {
+                "minute": 5.486447,
+                "track": "coverage"
+              },
+              {
+                "minute": 10.96626,
+                "track": "errorbook"
+              },
+              {
+                "minute": 10.97055,
+                "track": "coverage"
+              },
+              {
+                "minute": 10.974816,
+                "track": "errorbook"
+              },
+              {
+                "minute": 10.97909,
+                "track": "coverage"
+              },
+              {
+                "minute": 12.446268,
+                "track": "coverage"
+              },
+              {
+                "minute": 12.450613,
+                "track": "coverage"
+              },
+              {
+                "minute": 15.644428,
+                "track": "handback"
+              },
+              {
+                "minute": 15.648293,
+                "track": "handback"
+              },
+              {
+                "minute": 15.652313,
+                "track": "errorbook"
+              },
+              {
+                "minute": 15.656653,
+                "track": "coverage"
+              },
+              {
+                "minute": 15.660769,
+                "track": "errorbook"
+              },
+              {
+                "minute": 15.664837,
+                "track": "coverage"
+              },
+              {
+                "minute": 20.980404,
+                "track": "handback"
+              },
+              {
+                "minute": 20.984628,
+                "track": "handback"
+              },
+              {
+                "minute": 20.988739,
+                "track": "coverage"
+              },
+              {
+                "minute": 20.992741,
+                "track": "errorbook"
+              },
+              {
+                "minute": 20.996631,
+                "track": "coverage"
+              },
+              {
+                "minute": 21.000652,
+                "track": "coverage"
+              },
+              {
+                "minute": 21.005035,
+                "track": "errorbook"
+              },
+              {
+                "minute": 21.009341,
+                "track": "coverage"
+              },
+              {
+                "minute": 22.493754,
+                "track": "coverage"
+              },
+              {
+                "minute": 22.498102,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.759096,
+                "track": "handback"
+              },
+              {
+                "minute": 25.763062,
+                "track": "handback"
+              },
+              {
+                "minute": 25.767014,
+                "track": "errorbook"
+              },
+              {
+                "minute": 25.77127,
+                "track": "coverage"
+              },
+              {
+                "minute": 25.775221,
+                "track": "errorbook"
+              },
+              {
+                "minute": 25.77946,
+                "track": "coverage"
+              },
+              {
+                "minute": 31.075048,
+                "track": "handback"
+              },
+              {
+                "minute": 31.079131,
+                "track": "handback"
+              },
+              {
+                "minute": 31.083396,
+                "track": "coverage"
+              },
+              {
+                "minute": 31.08725,
+                "track": "errorbook"
+              },
+              {
+                "minute": 31.091297,
+                "track": "coverage"
+              },
+              {
+                "minute": 31.095458,
+                "track": "coverage"
+              },
+              {
+                "minute": 31.099663,
+                "track": "errorbook"
+              },
+              {
+                "minute": 31.103493,
+                "track": "coverage"
+              },
+              {
+                "minute": 32.585836,
+                "track": "coverage"
+              },
+              {
+                "minute": 32.589948,
+                "track": "coverage"
+              },
+              {
+                "minute": 35.761702,
+                "track": "handback"
+              },
+              {
+                "minute": 35.766246,
+                "track": "handback"
+              },
+              {
+                "minute": 35.770833,
+                "track": "errorbook"
+              },
+              {
+                "minute": 35.774881,
+                "track": "coverage"
+              },
+              {
+                "minute": 35.778957,
+                "track": "errorbook"
+              },
+              {
+                "minute": 35.782752,
+                "track": "coverage"
+              },
+              {
+                "minute": 40.882074,
+                "track": "handback"
+              },
+              {
+                "minute": 40.886553,
+                "track": "handback"
+              },
+              {
+                "minute": 40.890948,
+                "track": "coverage"
+              },
+              {
+                "minute": 40.89473,
+                "track": "errorbook"
+              },
+              {
+                "minute": 40.898316,
+                "track": "coverage"
+              },
+              {
+                "minute": 40.902204,
+                "track": "coverage"
+              },
+              {
+                "minute": 40.906672,
+                "track": "errorbook"
+              },
+              {
+                "minute": 40.910608,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.402636,
+                "track": "handback"
+              },
+              {
+                "minute": 43.406943,
+                "track": "coverage"
+              },
+              {
+                "minute": 43.411424,
+                "track": "errorbook"
+              },
+              {
+                "minute": 43.415692,
+                "track": "coverage"
+              },
+              {
+                "minute": 46.855719,
+                "track": "handback"
+              },
+              {
+                "minute": 46.860281,
+                "track": "coverage"
+              },
+              {
+                "minute": 46.864276,
+                "track": "errorbook"
+              },
+              {
+                "minute": 46.868789,
+                "track": "coverage"
+              },
+              {
+                "minute": 46.872607,
+                "track": "coverage"
+              },
+              {
+                "minute": 46.876954,
+                "track": "coverage"
+              },
+              {
+                "minute": 50.314611,
+                "track": "handback"
+              },
+              {
+                "minute": 50.318749,
+                "track": "errorbook"
+              },
+              {
+                "minute": 50.322485,
+                "track": "coverage"
+              },
+              {
+                "minute": 50.326264,
+                "track": "coverage"
+              }
+            ],
+            "snapshots": [
+              {
+                "minute": 5.967076,
+                "uses": 3930,
+                "clips": 5
+              },
+              {
+                "minute": 10.716931,
+                "uses": 38003,
+                "clips": 5
+              },
+              {
+                "minute": 14.837933,
+                "uses": 95567,
+                "clips": 11
+              },
+              {
+                "minute": 20.300816,
+                "uses": 173021,
+                "clips": 17
+              },
+              {
+                "minute": 24.073507,
+                "uses": 226867,
+                "clips": 27
+              },
+              {
+                "minute": 27.925313,
+                "uses": 280895,
+                "clips": 33
+              },
+              {
+                "minute": 31.867292,
+                "uses": 337341,
+                "clips": 41
+              },
+              {
+                "minute": 35.523229,
+                "uses": 386533,
+                "clips": 43
+              },
+              {
+                "minute": 39.448034,
+                "uses": 440769,
+                "clips": 49
+              },
+              {
+                "minute": 43.574648,
+                "uses": 500699,
+                "clips": 61
+              }
+            ]
+          }
+        ],
+        "inputs": {
+          "episodes": 127,
+          "online": 10426,
+          "human": 2512,
+          "clips": 71,
+          "generated": 852,
+          "uses": 602021,
+          "online_batches": 26800,
+          "with_generated": 25000,
+          "bc_batches": 1000,
+          "calibration_batches": 500,
+          "demos": 4241,
+          "transitions": 15519,
+          "online_draws": 6860800,
+          "all_draws": 7244800,
+          "runs": [
+            {
+              "episodes": 127,
+              "online": 10426,
+              "human": 2512,
+              "clips": 71,
+              "generated": 852,
+              "uses": 602021,
+              "online_batches": 26800,
+              "with_generated": 25000,
+              "bc_batches": 1000,
+              "calibration_batches": 500,
+              "demos": 4241,
+              "transitions": 15519,
+              "online_draws": 6860800,
+              "all_draws": 7244800,
+              "seed": null,
+              "sessions": [
+                {
+                  "batches": 26800,
+                  "uses": 602021
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "totals": {
+    "clips": 407,
+    "transitions": 4884,
+    "uses": 3521169,
+    "batches": 156998,
+    "runs": 6,
+    "counts": {
+      "coverage": 215,
+      "errorbook": 106,
+      "handback": 86
+    },
+    "inputs": {
+      "episodes": 689,
+      "online": 83751,
+      "human": 18916,
+      "clips": 407,
+      "generated": 4884,
+      "uses": 3521169,
+      "online_batches": 179400,
+      "with_generated": 156998,
+      "bc_batches": 5500,
+      "calibration_batches": 2500,
+      "demos": 39403,
+      "transitions": 128038,
+      "online_draws": 45926400,
+      "all_draws": 47974400
+    }
+  },
+  "methodology": {
+    "intervention": "Human-controlled steps divided by all steps in training episodes completed in each five-minute interval. Peg insertion pools two runs by step count.",
+    "success": "Autonomous trials from complete evaluation batches, pooled by trial count at each checkpoint. Missing or flagged checkpoints have no plotted percentage.",
+    "review": "A review flag means at least one trial was labelled successful while gripper feedback stayed at or above 0.95 for the entire recorded trial. The recorded counts are retained.",
+    "usage": "Unique 12-transition clips published to learner replay. Repeat draws contribute to the lower bound on transition uses. Data covers two peg runs and one run per other task.",
+    "limits": "Publication and sampling do not isolate the effect of any individual family. The first four tasks used zero-lead recovery. Trash Can used 16 zero-lead and two nominal two-step recovery templates. A template cannot precede the start of its episode. Cable publication stopped early while replay continued.",
+    "data_share": "Count each demonstration dataset once, all steps from completed online training episodes once, and the 12 transitions in each published clip. Human intervention steps are included in online steps. Evaluation trials and offline viewer examples are excluded.",
+    "replay_share": "Uses divided by online draws. Count each session through its last complete block of 100 minibatches of 256 transitions, including real-only updates. Repeated draws count again. Later partial blocks are omitted. The exposure of every individual clip is unknown.",
+    "all_draws": "Online draws plus 256 times the sum of behavior cloning warm-up and critic calibration batches, which contain only demonstrations.",
+    "history": "Time plots use saved milestone counters. More frequent batch logs supply the replay totals. The real-episode and publication counts cover the full training records and can extend beyond the evaluation plots.",
+    "pooling": "Peg runs share the same demonstrations. Add raw counts, deduplicate the shared demonstrations, then compute percentages. Task totals already contain all runs. The human column is a subset of online.",
+    "trash": "The 40-minute checkpoint had two complete autonomous batches for one policy, with 9 and 10 successes out of 10. Five interrupted batches were excluded. The lid-closing task uses a closed gripper and operator success labels. Earlier evaluation points are unavailable. Step counts cover all completed training episodes. Publication and learner counters extend beyond the 40-minute chart.",
+    "seeds": "A null seed means no explicit training seed was verified in the run metadata."
+  }
+}

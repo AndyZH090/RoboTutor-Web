@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RoboTutor · Learning from human corrections</title>
-<meta name="description" content="RoboTutor turns human interventions into short practice sequences in an action-conditioned world model. Explore four real UR5 tasks, paired predictions and the training logs.">
+<meta name="description" content="RoboTutor turns human interventions into short practice sequences in an action-conditioned world model. Explore five real UR5 tasks, paired predictions and the training logs.">
 <meta name="theme-color" content="#f8faf8"><meta name="referrer" content="no-referrer">
 <meta property="og:title" content="RoboTutor · Learning from human corrections">
 <meta property="og:description" content="How one intervention can teach a robot where to move, when to correct and how to resume control.">
 <meta property="og:image" content="https://andyzh090.github.io/RoboTutor-Web/study/replays/peg.jpg">
 <link rel="icon" href="figures/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="study/manrope.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="study/project.css">
+<link rel="stylesheet" href="study/project.css?v=trash1">
 <link rel="stylesheet" href="study/plots.css?v=shares1">
-<link rel="stylesheet" href="study/cameras.css">
-<script defer src="study/cameras.js"></script>
-<script defer src="study/catalog.js"></script>
+<link rel="stylesheet" href="study/cameras.css?v=trash1">
+<script defer src="study/cameras.js?v=trash1"></script>
+<script defer src="study/trash_20261224/catalog.js"></script>
 <script defer src="study/toy.js"></script>
 <script defer src="study/geometry.js"></script>
-<script defer src="study/shares.js"></script>
-<script defer src="study/results.js?v=shares1"></script>
-<script defer src="study/project.js"></script>
+<script defer src="study/trash_20261224/films.js"></script>
+<script defer src="study/trash_20261224/screen.js"></script>
+<script defer src="study/trash_20261224/shares.js"></script>
+<script defer src="study/results.js?v=trash1"></script>
+<script defer src="study/project.js?v=trash1"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to research</a>
@@ -41,15 +43,15 @@
   <figure class="arm"><img src="study/arm.svg" alt="Schematic of alternative paths for placing the red collar on the peg" width="630" height="445" fetchpriority="high"></figure>
 </section>
 <section id="tasks" class="wrap tasks">
-  <div class="line"><h2>Four tasks on a real UR5</h2><span>Choose a task to compare two training episodes</span></div>
+  <div class="line"><h2>Five tasks on a real UR5</h2><span>Choose a task to compare two training episodes</span></div>
   <div id="task-reel" class="reel" aria-label="Recorded tasks"></div>
-  <noscript><p>Enable JavaScript for interactive results and video controls. <a href="study/checkpoints.csv">Download the data</a>.</p></noscript>
+  <noscript><p>Enable JavaScript for interactive results and video controls. <a href="study/trash_20261224/checkpoints.csv">Download the data</a>.</p></noscript>
   <div class="episodes" id="episodes" hidden>
     <div class="line"><div><p class="eyebrow" id="challenge"></p><h3 id="epTitle"></h3></div><button id="collapse" class="close" aria-label="Close episode comparison">×</button></div>
     <div class="pair" id="pair"></div>
     <div class="line sync"><div class="row"><button id="play-pair" class="button dark">Play both</button><label>Speed <select id="rate" aria-label="Episode playback speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select></label></div><div class="row legend"><span class="dot orange">Human control</span><span class="dot teal">Policy control</span></div></div>
     <p id="episode-note" class="fine"></p>
-    <div class="row resources"><a href="#gallery" id="to-demo">See the action change ↓</a><a href="#results" id="to-result">Check all trials ↓</a><a href="study/outcomes.json" download>Episode records ↓</a></div>
+    <div class="row resources"><a href="#gallery" id="to-demo">See the action change ↓</a><a href="#results" id="to-result">Check all trials ↓</a><a href="study/trash_20261224/outcomes.json" download>Episode records ↓</a></div>
   </div>
 </section>
 </div>
@@ -86,7 +88,7 @@
     <div><h2 id="cameras-title">What the robot sees</h2>
       <p class="intro">The wrist camera follows the gripper. The fixed camera shows the surrounding workspace. Each pair captures the same step on the real robot.</p>
     </div>
-    <button class="button dark" id="camera-zip" hidden>Download all 8 photos <span aria-hidden="true">↓</span></button>
+    <button class="button dark" id="camera-zip" hidden>Download all 10 photos <span aria-hidden="true">↓</span></button>
   </div>
   <div class="subline camera-help"><span>Select a photo to enlarge both views.</span><span id="camera-status" role="status">Original JPEGs · 640 × 480</span></div>
   <div class="camera-grid">
@@ -146,6 +148,20 @@
       </div>
       <p class="camera-action">The rabbit is held above the open drawer.</p>
     </article>
+    <article class="camera-case">
+      <div class="line camera-case-title"><h3>Trash can</h3><span>Training episode 126 · Step 42</span></div>
+      <div class="camera-pair">
+        <figure>
+          <a class="camera-photo" href="study/cameras/trash-can-wrist.jpg" aria-label="Enlarge Trash can camera pair from the wrist camera"><img loading="lazy" width="640" height="480" src="study/cameras/trash-can-wrist.jpg" alt="Closed fingertips press the red patch on the partly open lid"></a>
+          <figcaption>Wrist camera<a href="study/cameras/trash-can-wrist.jpg" download aria-label="Download Trash can wrist camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+        <figure>
+          <a class="camera-photo" href="study/cameras/trash-can-fixed.jpg" aria-label="Enlarge Trash can camera pair from the fixed camera"><img loading="lazy" width="640" height="480" src="study/cameras/trash-can-fixed.jpg" alt="The gripper pushes the hinged lid down toward the rim of the bin"></a>
+          <figcaption>Fixed camera<a href="study/cameras/trash-can-fixed.jpg" download aria-label="Download Trash can fixed camera JPEG">JPG ↓</a></figcaption>
+        </figure>
+      </div>
+      <p class="camera-action">The gripper presses the red patch to close the lid.</p>
+    </article>
   </div>
 </section>
 <dialog id="camera-dialog" aria-labelledby="camera-title">
@@ -186,12 +202,12 @@
     </details>
     <details class="fold" id="files"><summary>Download individual videos and data</summary><div id="download-list"></div></details>
   </article>
-  <div class="subline"><span>TCP plots integrate commands. Trails estimate gripper position in the camera image.</span><a href="archive-20261215.html#gallery">Earlier film archive ↗</a></div>
+  <div class="subline"><span>TCP plots integrate commands. Image trails follow the visible point named in the viewer.</span><a href="archive-20261215.html#gallery">Earlier film archive ↗</a></div>
 </div></section>
 <section class="wrap section results" id="results">
   <p class="eyebrow">04 &nbsp; / &nbsp; Experiments</p>
   <h2>How often did a person step in?</h2>
-  <p class="intro">On all four tasks, people controlled more than half of the steps in the first five minutes and less than 12% in the last five. We also tested saved policies without help to see how often the robot could finish each task on its own.</p>
+  <p class="intro">Across all five tasks, people controlled more than half of the steps in the first five minutes and less than 12% in the last five minutes shown. We also tested saved policies without help to see how often the robot could finish each task on its own.</p>
   <div class="choices" id="result-tasks" role="group" aria-label="Results task"></div>
   <div class="exp-grid">
     <div class="result-text"><p class="eyebrow" id="run-scope"></p><h3 id="result-name"></h3><p id="result-story"></p><dl id="result-facts"></dl>
@@ -204,7 +220,7 @@
   <details class="fold"><summary>Checkpoint counts and evaluation protocol</summary>
     <p>Intervention is the fraction of human-controlled steps in episodes completed during each five-minute interval. Each autonomous test batch contains ten trials. Repeated tests of a policy are pooled by trial count. Runs and evaluation times differ across tasks. These curves describe RoboTutor training. Measuring the contribution of augmentation would require a controlled comparison.</p>
     <div class="table" id="checks"></div><p class="fine">A gap marks an untested checkpoint or a point needing review. Where gripper feedback is available, a success label with an open gripper throughout the trial flags the checkpoint. The data file retains the counts.</p>
-    <div class="resources"><a href="study/checkpoints.csv" download>All checkpoints · CSV ↓</a><a href="study/data-notes.md">Protocol and review flags ↗</a></div>
+    <div class="resources"><a href="study/trash_20261224/checkpoints.csv" download>All checkpoints · CSV ↓</a><a href="study/data-notes.md">Protocol and review flags ↗</a></div>
   </details>
 </section>
 <section id="training-usage" class="tint"><div class="wrap section">
@@ -213,7 +229,7 @@
   <div class="usage"><div class="line"><h3 id="usage-title">Generated share by task</h3><div class="choices" id="usage-tabs" role="group" aria-label="Training data view"><button data-view="shares" aria-pressed="true">Data share</button><button data-view="clips" aria-pressed="false">Clip mix</button><button data-view="history" aria-pressed="false">Replay over time</button></div></div>
     <div id="usage-plot"></div>
     <p class="fine" id="usage-note" aria-live="polite"></p>
-    <div class="resources share-links"><a href="study/training-shares.csv" download>Download counts and shares · CSV ↓</a><a href="study/training-results.json" download>Full data · JSON ↓</a></div>
+    <div class="resources share-links"><a href="study/trash_20261224/training-shares.csv" download>Download counts and shares · CSV ↓</a><a href="study/trash_20261224/training-results.json" download>Full data · JSON ↓</a></div>
   </div>
   <details class="fold" id="share-counts"><summary>Data sources and calculations for each task</summary>
     <p><strong>Dataset share.</strong> One transition represents one action and the resulting observation. We divide generated transitions by the sum of demonstration steps, real steps in completed training episodes and published generated steps. Each generated clip supplies 12 steps. The two peg runs share one demonstration set. Human takeovers already count as real steps.</p>
@@ -224,11 +240,11 @@
   </details>
   <details class="fold"><summary>How to read the three clip families</summary>
     <p>Clip mix divides each family’s count by all generated clips in its task. Replay over time shows cumulative publication and sampling milestones for a single run. Batch counters can extend past the last plotted milestone.</p>
-    <p>The logged recovery variant starts at takeover. The earlier-start examples above show a separate offline construction. Training used a learned Q-value gate. In the offline screening examples we compare mean absolute RGB differences in the fixed camera over frames 1–12, scaled by 255. The cable examples use the prediction under the original actions as a reference. The other tasks use the corresponding recording.</p>
+    <p>Most recovery clips start at takeover. In Trash can, one training sample starts two steps earlier. The other four tasks illustrate that timing change with offline examples. Training used a learned Q-value gate. In the offline screening examples we compare mean absolute RGB differences in the fixed camera over frames 1–12, scaled by 255. The cable examples use the prediction under the original actions as a reference. The other tasks use the corresponding recording.</p>
     <div class="resources"><a href="archive-20261215.html#screw-archive">Training predictions from screw assembly ↗</a><a href="study/data-notes.md">Protocol and review flags ↗</a></div>
   </details>
 </div></section>
 </main>
-<footer><div class="wrap line"><a class="brand" href="#top"><img src="figures/mark.svg" alt="" width="30" height="30">RoboTutor</a><div class="resources"><a download href="study/checkpoints.csv">Results CSV ↓</a><a download href="study/training-shares.csv">Data shares ↓</a><a download href="study/training-results.json">Training data ↓</a><a href="archive-20261215.html">Archive ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
+<footer><div class="wrap line"><a class="brand" href="#top"><img src="figures/mark.svg" alt="" width="30" height="30">RoboTutor</a><div class="resources"><a download href="study/trash_20261224/checkpoints.csv">Results CSV ↓</a><a download href="study/trash_20261224/training-shares.csv">Data shares ↓</a><a download href="study/trash_20261224/training-results.json">Training data ↓</a><a href="archive-20261215.html">Archive ↗</a><a href="#top">Back to top ↑</a></div></div></footer>
 </body>
 </html>

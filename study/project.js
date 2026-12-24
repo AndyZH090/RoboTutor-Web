@@ -5,15 +5,17 @@
   const set = (id, text) => $(id).textContent = text;
   const {replay, films} = window.RESEARCH;
   films.toy = window.ROBOTUTOR_TOY;
-  const tasks = ['peg','cable','screw','toy'];
+  films.trash = window.ROBOTUTOR_TRASH;
+  const tasks = ['peg','cable','screw','toy','trash'];
   const title = k => k === 'toy' ? 'PutToy' : replay[k].title;
-  const challenges = {peg:'Precision alignment',cable:'Deformable cable',screw:'Multi-stage assembly',toy:'Soft grasp and placement'};
+  const challenges = {peg:'Precision alignment',cable:'Deformable cable',screw:'Multi-stage assembly',toy:'Soft grasp and placement',trash:'Hinged lid closure'};
   const covers={cable:'grasp.jpg',toy:'rabbit.jpg'};
   const featured={
     peg:['earlier','See the turn before takeover'],
     cable:['coverage','Compare two cable routes'],
     screw:['handback','Watch control return near the hole'],
-    toy:['handback','Inspect the drawer push']
+    toy:['handback','Inspect the drawer push'],
+    trash:['earlier','See the two-step head start']
   };
   const modes = {
     coverage: ['Correction augmentation','Vary the route','M4 27 Q27 -13 51 27','M4 27 L51 27'],
@@ -44,7 +46,7 @@
   const anchor = location.hash.slice(1);
   const legacyMode = modeKeys.find(k=>anchor === k || anchor.startsWith(k+'-')) ||
     (/^(visual-consistency|visual-threshold|critic-evidence|rejected-comparison)-/.test(anchor) ? 'safety' : null);
-  let task = tasks.includes(query.get('task')) ? query.get('task') : anchor.endsWith('-cable') ? 'cable' : 'peg';
+  let task = tasks.includes(query.get('task')) ? query.get('task') : anchor.endsWith('-cable') ? 'cable' : legacyMode || query.has('segment') ? 'peg' : 'trash';
   let mode = legacyMode || (modeKeys.includes(query.get('family')) ? query.get('family') : 'coverage');
   let trails = query.get('trails') === '1';
   const selected = {};
@@ -219,7 +221,10 @@
     if(state.playing)movie.play().catch(()=>{});
     $('trails').hidden=!item.tracked;
     $('trails').setAttribute('aria-pressed',!!(trails&&item.tracked));
-    set('trails',trails&&item.tracked?'Hide trails':'Gripper trails');
+    const trailName=task==='trash' && mode==='earlier' ? 'Lid trails' : 'Gripper trails';
+    set('trails',trails&&item.tracked?'Hide trails':trailName);
+    const trailNote=trails&&item.tracked ? item.tracked.description || 'The dots estimate gripper position in the camera view.' : '';
+    set('key',[$('key').dataset.layout,trailNote].filter(Boolean).join(' '));
   }
   $('retry').onclick=()=>{setVideo();movie.play().catch(()=>{})};
   $('trails').onclick=()=>{trails=!trails;setVideo(true);syncUrl()};
@@ -240,12 +245,14 @@
       if(Array.isArray(part.downloads))part.downloads.forEach(d=>add(d.path,d.label));
       else for(const [key,path] of Object.entries(part.downloads||{}))add(path,label+(labels[key]||key));
     }
+    add(item.method?.src,'Key frame and TCP paths · WebP');
     add(item.evidence_json,'Example data · JSON');
   }
   function describe(item,idx){
     const safety=mode==='safety', training=item.source==='training_archive'||(task==='toy'&&mode==='coverage');
-    const frame=mode==='handback' ? 2 : 6;
-    const point={handback:'Handback',earlier:'Takeover',coverage:'Midpoint',safety:'Peak gap'};
+    const peak=mode==='coverage' && task==='trash' && item.method?.frame;
+    const frame=peak || (item.boundary_frame ?? (mode==='handback' ? 2 : 6));
+    const point={handback:'Handback',earlier:'Takeover',coverage:peak?'Peak gap':'Midpoint',safety:'Peak gap'};
     $('moment').dataset.frame=frame;
     set('moment','F'+frame+' · '+point[mode]);
     set('source',safety?'Offline image check':training?'Training sample':'Offline prediction');
@@ -274,13 +281,15 @@
         row.textContent=text.replace(/: /g,' · ').replace(/; /g,' · ').replace(/  +/g,' · ');
         metrics.append(row);
       }
-      set('scope',training?'The learner received this prediction. Only the alternative was generated, so the detail panel compares it directly with the recording.':
+      set('scope',training && task==='trash' ? (mode==='coverage'?'The learner received this prediction. Only the recorded motion ran on the robot.':'Step change compares the movement vectors just before and after F2. A lower value means a smoother local transition.'):
+          training?'The learner received this prediction. Only the alternative was generated, so the detail panel compares it directly with the recording.':
           mode==='handback'?'The red circle marks the return to policy control. A smaller command jump describes local continuity. The final positions can differ.':
-          mode==='earlier'?'This example shifts the correction ahead of takeover. In the logged runs, recovery practice began at takeover.':
+          mode==='earlier'?'This offline example moves the correction earlier. Recovery practice for this task began at takeover in the logged runs.':
           'The robot executed the recorded actions. Both predictions start from the same observation.');
       set('key',training?'Top row · Recording and training prediction. Bottom row · Detail and TCP paths.':
         'Top row · Recording and prediction with original actions. Bottom row · Alternative prediction and TCP paths.');
     }
+    $('key').dataset.layout=$('key').textContent;
     $('sequence').hidden=!item.strip;
     if(item.strip){
       $('frame-strip').src=item.preview||item.strip;
